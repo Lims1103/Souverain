@@ -2,7 +2,7 @@
    IMPORTANT pour chaque future version : changer le nom du cache
    ci-dessous (ex. souverain-v86, souverain-v87...). C'est ce changement
    qui declenche la mise a jour automatique dans l'appli installee. */
-const CACHE = 'souverain-v9-1';
+const CACHE = 'souverain-v95-1';
 const FICHIERS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
