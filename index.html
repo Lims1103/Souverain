@@ -634,7 +634,7 @@ img,svg,canvas{max-width:100%}
   .scene3d{height:200px}
 }
 
-/* ---------- v10.5 Multijoueur Supabase, matchmaking automatique ---------- */
+/* ---------- v10.5 Multijoueur en ligne, matchmaking automatique ---------- */
 #multiBtn{border:1px solid rgba(62,198,184,.55);color:#b9f2ea;border-radius:11px;
   padding:7px 11px;font-weight:800;background:rgba(10,40,44,.75);white-space:nowrap}
 #multiBtn:hover{border-color:var(--teal)}
@@ -681,12 +681,21 @@ img,svg,canvas{max-width:100%}
 .mpChat b{color:var(--gold2)} .mpFeed{color:var(--mut)} .mpFeed b{color:var(--txt)}
 .mpActions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mpActions .btn{min-height:46px}
-.mpSql{width:100%;height:180px;resize:vertical;background:#050d18;color:#bfe3d8;
-  border:1px solid var(--line2);border-radius:12px;padding:10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace}
-.mpSteps{margin:8px 0;padding-left:20px;color:var(--mut);font-size:13.5px;line-height:1.65}
-.mpSteps b{color:var(--txt)}
-.mpWarn{border:1px solid rgba(229,96,90,.5);background:rgba(80,18,16,.35);color:#ffd9d6;
-  border-radius:11px;padding:10px 12px;font-size:13px;line-height:1.55;margin:10px 0}
+.mpAvatar{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:none;
+  border-radius:50%;color:#fff;font-weight:900;font-size:12px;letter-spacing:.02em;
+  border:2px solid rgba(255,255,255,.75);text-shadow:0 1px 2px rgba(0,0,0,.55);vertical-align:middle}
+.mpAvatar.sm{width:22px;height:22px;font-size:10px;border-width:1.5px}
+.mpBadge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:800;
+  color:#eaf6ff;background:rgba(20,60,80,.85);border:1px solid rgba(62,198,184,.65);vertical-align:middle}
+.mpBadge.off{color:#c7d3e2;border-color:rgba(150,170,195,.5);background:rgba(40,55,75,.85)}
+.mpPlayer .nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.country.human{stroke-width:1.5}
+#mpLabels{pointer-events:none}
+#mpLabels .mpTagName{fill:#fff;font-family:"Manrope",sans-serif;font-weight:900;letter-spacing:.01em;
+  paint-order:stroke;stroke:rgba(3,9,18,.88);stroke-width:3.4px;stroke-linejoin:round}
+#mpLabels .mpTagInit{fill:#fff;font-family:"Manrope",sans-serif;font-weight:900;text-anchor:middle;
+  paint-order:stroke;stroke:rgba(3,9,18,.45);stroke-width:1.6px}
+#legend{max-height:52vh;overflow-y:auto}
 @media (max-width:640px){
   body.mp-on #tutorialBtn,body.mp-on #installBtn{display:none!important}
   body.mp-on #nextBtn{padding:7px 8px;font-size:13px}
@@ -874,12 +883,12 @@ img,svg,canvas{max-width:100%}
     <p class="lead">Janvier 2027. Prenez la tête d'un pays : taxation détaillée, programmes par ministère, 46 lois, ministres que vous choisissez,
       capitale et hémicycle en 3D, CRS face à la foule, front de guerre — et une <b style="color:var(--txt)">carte vivante</b> où bateaux de commerce,
       avions, trains, tempêtes et offensives bougent en direct, pendant que <b style="color:var(--txt)">167 autres nations pilotées par l'IA</b>
-      négocient, réarment, s'allient et parfois se font la guerre. <b style="color:var(--gold2)">Nouveau v10.5 :</b> <b style="color:var(--txt)">multijoueur Supabase jusqu'à 15 humains, sans aucun code</b> —
+      négocient, réarment, s'allient et parfois se font la guerre. <b style="color:var(--gold2)">Nouveau v10.5 :</b> <b style="color:var(--txt)">multijoueur en ligne jusqu'à 15 humains, sans aucun code</b> —
       appuie sur « Rechercher une partie » et le matchmaking automatique t'envoie dans le monde public où il y a le plus de personnes ;
       si tous les mondes sont pleins, un nouveau monde s'ouvre et se remplit à son tour. Un pays unique par joueur, lancement automatique,
       entrée possible en partie en cours, tchat en direct, diplomatie / guerre / pactes synchronisés, mois commun quand tout le monde est prêt,
-      absent en IA temporaire. Le jeu reste sur GitHub / itch.io, Supabase garde seulement les mondes, les joueurs, les actions et l'état partagé ;
-      connexion Supabase officielle déjà intégrée au jeu : les joueurs n'ont rien à coller, juste Rechercher une partie. Mode démo locale sans compte pour tester le remplissage, SQL complet et guide intégrés au bouton 🔎 Multijoueur.
+      absent en IA temporaire. <b style="color:var(--txt)">Chaque pays gouverné par un humain affiche le pseudo de son joueur</b> :
+      sur la carte, dans sa fiche, en diplomatie, en guerre, dans le tchat et les actualités — tu sais toujours qui gouverne quoi.
       Toujours la v10.1 : bouton 🏠 Menu, rue mobilisée en guerre, monde plus vivant, attaques IA avec avertissements, appels OPEX,
       bouton Installer intelligent, guerres réalistes et frappe nucléaire cinématique.</p>
     <div id="saveStart"></div>
@@ -924,7 +933,7 @@ img,svg,canvas{max-width:100%}
   </div>
 </div>
 
-<div id="multiWrap" role="dialog" aria-label="Multijoueur Supabase, matchmaking automatique, 15 joueurs maximum par monde">
+<div id="multiWrap" role="dialog" aria-label="Multijoueur en ligne, matchmaking automatique, 15 joueurs maximum par monde">
   <div id="multiCard">
     <div class="over">Nouveau v10.5 · Multijoueur en ligne · aucun code</div>
     <h2>🔎 Rechercher une partie <span class="verPill">15 max / monde</span></h2>
@@ -932,108 +941,43 @@ img,svg,canvas{max-width:100%}
       <b style="color:var(--txt)">Rechercher une partie</b>, et tu arrives automatiquement dans le monde public
       où il y a <b style="color:var(--txt)">le plus de personnes</b> (15 humains maximum). Si tous les mondes sont pleins,
       un <b style="color:var(--txt)">nouveau monde s'ouvre</b> et se remplit à son tour. Chacun gouverne un pays différent
-      parmi les 168, les autres pays restent pilotés par l'IA. Le jeu reste sur GitHub / itch.io :
-      <b style="color:var(--txt)">Supabase garde seulement les mondes, les joueurs, les actions et l'état partagé</b>,
-      pas le code du jeu.</p>
-    <div id="mpStatus" class="mpStatus">✅ Supabase est déjà configuré dans le jeu : choisis ton pseudo et ton pays, puis appuie sur Rechercher une partie. Rien à coller, aucun code — ou teste d'abord la démo locale sans compte.</div>
+      parmi les 168, les autres pays restent pilotés par l'IA. Dès qu'un joueur prend un pays,
+      <b style="color:var(--txt)">son pseudo s'affiche sur ce pays</b> : sur la carte, dans sa fiche, en diplomatie,
+      en guerre, dans le tchat et les actualités.</p>
+    <div id="mpStatus" class="mpStatus">Choisis ton pseudo et ton pays, puis appuie sur Rechercher une partie. Aucun code, aucun compte — ou teste d'abord la démo locale.</div>
 
     <div id="mpHome">
-      <div class="mpGrid">
-        <div class="mpBox">
-          <h3>🎮 Ton joueur</h3>
-          <div class="mpField"><label for="mpPseudo">Pseudo unique dans ton monde (2 à 24 caractères)</label>
-            <input class="txtIn" id="mpPseudo" maxlength="24" placeholder="Ex. Liam" autocomplete="nickname"></div>
-          <div class="mpField"><label for="mpCountry">Ton pays (un seul joueur par pays)</label>
-            <select id="mpCountry"></select></div>
-          <div class="mpBtns">
-            <button type="button" class="btn primary" id="mpSearchBtn">🔎 Rechercher une partie</button>
-          </div>
-          <div class="mpBtns">
-            <button type="button" class="btn" id="mpDemoBtn">🧪 Tester en démo locale (sans compte)</button>
-          </div>
-          <div id="mpCountryChoice" class="mpChoice hidden">
-            <div id="mpCountryChoiceText"></div>
-            <div class="mpField"><label for="mpFreeCountry">Pays libres dans ce monde</label>
-              <select id="mpFreeCountry"></select></div>
-            <div class="mpBtns">
-              <button type="button" class="btn primary" id="mpJoinFreeBtn">🌍 Entrer dans ce monde avec ce pays</button>
-            </div>
-            <div class="mpBtns">
-              <button type="button" class="btn" id="mpKeepCountryBtn">↩️ Non, je garde mon pays : chercher un autre monde</button>
-            </div>
-          </div>
-          <p class="note" style="margin:9px 0 0">Comment ça se remplit : tu es placé dans le monde public
-            le plus rempli qui n'est pas plein, la partie démarre automatiquement dès 2 joueurs prêts,
-            et les suivants rejoignent la partie en cours tant qu'il reste de la place. Si ton pays est déjà pris
-            dans le monde le plus rempli, on te proposera les pays libres de ce monde.
-            La démo simule ce remplissage sur cet appareil avec des joueurs fictifs clairement étiquetés.
-            Pour jouer avec de vrais joueurs sur d'autres téléphones, appuie simplement sur Rechercher une partie : la connexion Supabase officielle est déjà intégrée au jeu, les joueurs n'ont rien à coller.</p>
+      <div class="mpBox" style="max-width:520px;margin:0 auto">
+        <h3>🎮 Ton joueur</h3>
+        <div class="mpField"><label for="mpPseudo">Pseudo unique dans ton monde (2 à 24 caractères) — affiché sur ton pays</label>
+          <input class="txtIn" id="mpPseudo" maxlength="24" placeholder="Ex. Liam" autocomplete="nickname"></div>
+        <div class="mpField"><label for="mpCountry">Ton pays (un seul joueur par pays)</label>
+          <select id="mpCountry"></select></div>
+        <div class="mpBtns">
+          <button type="button" class="btn primary" id="mpSearchBtn">🔎 Rechercher une partie</button>
         </div>
-
-        <div class="mpBox">
-          <h3>🗄️ Supabase : déjà configuré ✅</h3>
-          <p class="note" style="margin:0 0 4px">L'URL et la clé publique officielles sont
-            <b style="color:var(--txt)">déjà intégrées au jeu</b> : les joueurs n'ont
-            <b style="color:var(--txt)">rien à coller</b>, ils appuient directement sur Rechercher une partie.
-            Les champs ci-dessous sont <b style="color:var(--txt)">avancés et optionnels</b> :
-            seulement si tu veux changer de projet Supabase.</p>
-          <div class="mpField"><label for="mpUrl">URL du projet (Project URL) — avancé, déjà remplie</label>
-            <input class="txtIn" id="mpUrl" placeholder="https://xxxxxxxx.supabase.co" autocomplete="off" inputmode="url"></div>
-          <div class="mpField"><label for="mpKey">Clé publique anon / publishable — avancé, déjà remplie</label>
-            <input class="txtIn" id="mpKey" placeholder="sb_publishable_… ou eyJ…" autocomplete="off"></div>
-          <div class="mpBtns">
-            <button type="button" class="btn primary" id="mpTestBtn">🔌 Tester la connexion</button>
-            <button type="button" class="btn" id="mpSaveCfgBtn">💾 Enregistrer sur cet appareil</button>
-          </div>
-          <div class="mpBtns">
-            <button type="button" class="btn" id="mpResetCfgBtn">↩️ Revenir à la configuration officielle</button>
-          </div>
-          <div class="mpWarn">⛔ Ne mets <b>jamais</b> la clé <b>service_role</b> ou <b>secret</b> dans le jeu :
-            c'est la clé maître de ta base. Seule la clé publique <b>anon / publishable</b> va ici.</div>
-          <p class="note" style="margin:0">La clé publishable est publique par design : elle peut être dans le jeu,
-            et les règles SQL empêchent de modifier directement les données des autres.
-            Un changement avancé n'est gardé que dans ce navigateur ; le bouton ↩️ ci-dessus
-            remet la configuration officielle intégrée.</p>
+        <div class="mpBtns">
+          <button type="button" class="btn" id="mpDemoBtn">🧪 Tester en démo locale (sans compte)</button>
         </div>
+        <div id="mpCountryChoice" class="mpChoice hidden">
+          <div id="mpCountryChoiceText"></div>
+          <div class="mpField"><label for="mpFreeCountry">Pays libres dans ce monde</label>
+            <select id="mpFreeCountry"></select></div>
+          <div class="mpBtns">
+            <button type="button" class="btn primary" id="mpJoinFreeBtn">🌍 Entrer dans ce monde avec ce pays</button>
+          </div>
+          <div class="mpBtns">
+            <button type="button" class="btn" id="mpKeepCountryBtn">↩️ Non, je garde mon pays : chercher un autre monde</button>
+          </div>
+        </div>
+        <p class="note" style="margin:9px 0 0">Comment ça se remplit : tu es placé dans le monde public
+          le plus rempli qui n'est pas plein, la partie démarre automatiquement dès 2 joueurs prêts,
+          et les suivants rejoignent la partie en cours tant qu'il reste de la place. Si ton pays est déjà pris
+          dans le monde le plus rempli, on te proposera les pays libres de ce monde.
+          Ton pays prend ta couleur et ton pseudo s'affiche dessus sur la carte principale, comme pour
+          chaque joueur humain : on voit immédiatement qui gouverne quel pays, qui est en ligne et qui est absent.
+          La démo simule ce remplissage sur cet appareil avec des joueurs fictifs clairement étiquetés.</p>
       </div>
-
-      <div class="secT">Comment ça marche sur Supabase — rien à faire pour les joueurs</div>
-      <ol class="mpSteps">
-        <li><b>Joueurs : rien à coller, aucun compte, aucun code.</b> Pseudo, pays, puis
-          <b>Rechercher une partie</b> : l'URL et la clé publique officielles sont déjà intégrées au jeu.</li>
-        <li><b>Liam, une seule fois, seulement si le test échoue :</b> appuie sur <b>Tester la connexion</b> ci-dessus.
-          Si le message dit que les fonctions Souverain sont introuvables, le SQL n'a pas encore été exécuté sur ton projet :
-          va sur <b>supabase.com</b>, ouvre ton projet, puis dans le menu de gauche <b>SQL Editor</b> (éditeur SQL),
-          puis <b>New query</b> (nouvelle requête).</li>
-        <li>Copie le SQL complet ci-dessous avec le bouton <b>📋 Copier le SQL complet</b>, colle-le
-          <b>en entier, sans rien supprimer</b> (les lignes qui commencent par <b>--</b> sont des commentaires ignorés,
-          et la fonction <b>souverain_matchmake</b> est indispensable : c'est elle qui place les joueurs dans le monde
-          le plus rempli, 15 maximum), puis clique <b>Run</b> (exécuter).
-          Il crée les tables <b>souverain_rooms, souverain_players, souverain_actions, souverain_messages</b>,
-          les règles de sécurité RLS et les fonctions contrôlées anti-triche.</li>
-        <li>Reviens ici et appuie sur <b>Tester la connexion</b> : elle doit répondre
-          « réussie · matchmaking automatique actif ». Ensuite, <b>Rechercher une partie</b> marche directement
-          pour tout le monde. Si tu avais collé un ancien SQL, recolle celui-ci par-dessus dans SQL Editor,
-          il met tout à jour.</li>
-        <li>La partie <b>démarre automatiquement</b> dès 2 joueurs prêts dans la salle d'attente (l'hôte peut aussi
-          lancer sans attendre), et les joueurs suivants rejoignent la partie en cours tant qu'il reste de la place.
-          Si ton pays est déjà pris dans le monde le plus rempli, on te propose les pays libres de ce monde,
-          ou de garder ton pays et chercher un autre monde.</li>
-        <li>En partie : le mois avance quand <b>tout le monde en ligne est prêt</b>, ou quand l'hôte force.
-          Un joueur absent ne bloque pas : son pays passe en IA temporaire, et en appuyant de nouveau sur
-          <b>Rechercher une partie</b> sur le même appareil, il retrouve automatiquement son monde et son pays.</li>
-      </ol>
-      <p class="note">Limites honnêtes de la v10.5 : matchmaking, présence, tchat, diplomatie / guerre / pactes synchronisés
-        et mois commun sont partagés et versionnés dans Supabase. L'économie et l'armée de chacun restent gérées
-        sur son appareil, et les pays IA sont simulés localement : de petits écarts entre écrans restent possibles.
-        L'étape suivante sera un état officiel complet tenu par l'hôte. Le projet gratuit Supabase peut se mettre
-        en pause après environ 7 jours sans activité : relance-le depuis son tableau de bord si besoin.</p>
-      <div class="mpBtns">
-        <button type="button" class="btn primary" id="mpCopySqlBtn">📋 Copier le SQL complet</button>
-        <button type="button" class="btn" id="mpDownloadSqlBtn">⬇ Télécharger souverain-v105-matchmaking.sql</button>
-        <button type="button" class="btn" id="mpToggleSqlBtn">👀 Voir / masquer le SQL</button>
-      </div>
-      <textarea id="mpSql" class="mpSql hidden" readonly aria-label="SQL Supabase complet à copier"></textarea>
     </div>
 
     <div id="mpRoom" class="hidden">
@@ -1084,9 +1028,8 @@ img,svg,canvas{max-width:100%}
           <button type="button" class="btn" data-mp-action="peace">🏳️ Proposer la paix</button>
           <button type="button" class="btn" data-mp-action="diplo_message" style="grid-column:1/-1">✉️ Envoyer le message diplomatique</button>
         </div>
-        <p class="note" style="margin-top:8px">Chaque action est vérifiée par Supabase (ton pays, cible valide,
-          type autorisé), enregistrée avec un numéro de version d'état, puis appliquée chez tous les joueurs.
-          Personne ne peut modifier directement les chiffres d'un autre.</p>
+        <p class="note" style="margin-top:8px">Chaque action est vérifiée avant d'être appliquée chez tous les joueurs
+          (ton pays, cible valide, type autorisé). Personne ne peut modifier directement les chiffres d'un autre.</p>
       </div>
 
       <div class="mpGrid" style="margin-top:6px">
@@ -1114,678 +1057,6 @@ img,svg,canvas{max-width:100%}
   </div>
 </div>
 
-<script type="text/plain" id="multiSqlSource">
--- ============================================================
--- SOUVERAIN v10.5 — Multijoueur Supabase, matchmaking automatique
--- (15 joueurs maximum par monde, aucun code de salon)
--- À coller EN ENTIER dans Supabase : SQL Editor > New query > Run
--- Le jeu reste sur GitHub / itch.io. Supabase garde seulement
--- les mondes, les joueurs, les actions, les messages et l'état partagé.
--- Comment ça marche : le joueur appuie sur « Rechercher une partie »,
--- la fonction souverain_matchmake le place automatiquement dans le
--- monde public non plein où il y a le plus de personnes ; si tous les
--- mondes sont pleins (ou s'il n'y en a aucun), un nouveau monde
--- s'ouvre et se remplit à son tour. Aucun code à créer ni à partager.
--- Ne mets JAMAIS la clé service_role / secret dans le jeu :
--- seule la clé publique anon / publishable est utilisée.
--- ============================================================
-
-create extension if not exists pgcrypto;
-
-create table if not exists public.souverain_rooms (
-  id uuid primary key default gen_random_uuid(),
-  -- Identifiant interne du monde, généré par le serveur : les joueurs
-  -- ne le voient jamais et n'ont aucun code à entrer.
-  code text not null unique check (code ~ '^SOUV-[A-Z0-9]{4,8}$'),
-  name text,
-  is_public boolean not null default true,
-  capacity int not null default 15 check (capacity between 2 and 15),
-  status text not null default 'lobby' check (status in ('lobby','playing','finished')),
-  month int not null default 0 check (month >= 0 and month <= 1200),
-  state_version bigint not null default 1,
-  shared_state jsonb not null default '{"wars":[],"pacts":[],"last_action":null}'::jsonb,
-  settings jsonb not null default '{}'::jsonb,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-
--- Migration douce si l'ancien SQL v10.5 (salons par code) avait déjà
--- été exécuté : on ajoute les colonnes du matchmaking sans rien perdre.
-alter table public.souverain_rooms add column if not exists name text;
-alter table public.souverain_rooms add column if not exists is_public boolean not null default true;
-alter table public.souverain_rooms add column if not exists capacity int not null default 15;
-do $$
-begin
-  alter table public.souverain_rooms
-    add constraint souverain_rooms_capacity_chk check (capacity between 2 and 15);
-exception when duplicate_object then null;
-end $$;
-
--- Numérotation des mondes publics : Monde 1, Monde 2, Monde 3…
-create sequence if not exists public.souverain_world_seq;
-update public.souverain_rooms
-   set name = 'Monde ' || nextval('public.souverain_world_seq')::text
- where name is null;
-
-create table if not exists public.souverain_players (
-  id uuid primary key default gen_random_uuid(),
-  room_id uuid not null references public.souverain_rooms(id) on delete cascade,
-  client_id text not null check (char_length(client_id) between 16 and 80),
-  pseudo text not null check (char_length(pseudo) between 2 and 24),
-  country_id text not null check (char_length(country_id) between 1 and 16),
-  is_host boolean not null default false,
-  ready boolean not null default false,
-  online boolean not null default true,
-  last_seen timestamptz not null default now(),
-  joined_at timestamptz not null default now(),
-  unique (room_id, client_id),
-  unique (room_id, country_id)
-);
-
-create table if not exists public.souverain_actions (
-  id bigint generated always as identity primary key,
-  room_id uuid not null references public.souverain_rooms(id) on delete cascade,
-  player_id uuid references public.souverain_players(id) on delete set null,
-  type text not null check (type in
-    ('declare_war','peace','alliance','trade_pact','break_pact',
-     'sanctions','lift_sanctions','diplo_message','month_advance','game_start')),
-  actor_country text not null,
-  target_country text,
-  payload jsonb not null default '{}'::jsonb check (pg_column_size(payload) < 4000),
-  state_version bigint not null,
-  created_at timestamptz not null default now()
-);
-
-create table if not exists public.souverain_messages (
-  id bigint generated always as identity primary key,
-  room_id uuid not null references public.souverain_rooms(id) on delete cascade,
-  player_id uuid references public.souverain_players(id) on delete set null,
-  pseudo text not null,
-  country_id text not null,
-  body text not null check (char_length(body) between 1 and 500),
-  created_at timestamptz not null default now()
-);
-
-create index if not exists souverain_players_room_idx
-  on public.souverain_players(room_id, joined_at);
-create index if not exists souverain_actions_room_idx
-  on public.souverain_actions(room_id, id desc);
-create index if not exists souverain_messages_room_idx
-  on public.souverain_messages(room_id, id desc);
-create index if not exists souverain_rooms_match_idx
-  on public.souverain_rooms(is_public, status, created_at);
--- Pseudo unique dans chaque monde (insensible à la casse). Si d'anciens
--- doublons empêchent l'index, le contrôle dans souverain_matchmake
--- (sous verrou) reste la règle pour toutes les nouvelles entrées.
-do $$
-begin
-  create unique index if not exists souverain_players_pseudo_unique_idx
-    on public.souverain_players(room_id, lower(pseudo));
-exception when others then null;
-end $$;
-
--- ---------- Sécurité : aucun accès direct aux tables ----------
--- RLS activée + politiques explicites de refus pour anon/authenticated.
--- Tout passe par les fonctions RPC ci-dessous (security definer),
--- qui vérifient le joueur, son pays, le maximum de 15 joueurs par
--- monde et les types d'actions autorisés. Un joueur ne peut donc pas
--- modifier directement les chiffres ou le pays d'un autre.
-alter table public.souverain_rooms    enable row level security;
-alter table public.souverain_players  enable row level security;
-alter table public.souverain_actions  enable row level security;
-alter table public.souverain_messages enable row level security;
-
-drop policy if exists "souverain aucun acces direct" on public.souverain_rooms;
-drop policy if exists "souverain aucun acces direct" on public.souverain_players;
-drop policy if exists "souverain aucun acces direct" on public.souverain_actions;
-drop policy if exists "souverain aucun acces direct" on public.souverain_messages;
-create policy "souverain aucun acces direct" on public.souverain_rooms
-  for all to anon, authenticated using (false) with check (false);
-create policy "souverain aucun acces direct" on public.souverain_players
-  for all to anon, authenticated using (false) with check (false);
-create policy "souverain aucun acces direct" on public.souverain_actions
-  for all to anon, authenticated using (false) with check (false);
-create policy "souverain aucun acces direct" on public.souverain_messages
-  for all to anon, authenticated using (false) with check (false);
-
-revoke all on public.souverain_rooms, public.souverain_players,
-  public.souverain_actions, public.souverain_messages from anon, authenticated;
-
--- Realtime prêt pour l'avenir (le jeu synchronise par interrogation
--- toutes les 3 secondes via les RPC, ce qui évite d'ouvrir la
--- lecture directe des tables).
-do $$
-begin
-  begin
-    alter publication supabase_realtime add table
-      public.souverain_rooms, public.souverain_players,
-      public.souverain_actions, public.souverain_messages;
-  exception when duplicate_object then null;
-  end;
-end $$;
-
--- Anciens salons par code : supprimés. Il n'y a plus ni création ni
--- entrée par code, seulement le matchmaking automatique ci-dessous.
-drop function if exists public.souverain_create_room(text,text,text,text,jsonb);
-drop function if exists public.souverain_join_room(text,text,text,text);
-
--- ---------- Fonction interne : lancement automatique ----------
--- Dès qu'au moins 2 joueurs sont en ligne dans la salle d'attente et
--- que tous les joueurs en ligne sont prêts (on est prêt automatiquement
--- en entrant), la partie démarre toute seule. Les joueurs suivants
--- rejoignent ensuite la partie en cours tant qu'il reste de la place.
-create or replace function public.souverain_maybe_autostart(p_room_id uuid)
-returns void
-language plpgsql security definer set search_path = public
-as $$
-declare
-  v_status text; v_online int; v_ready int;
-  v_host public.souverain_players%rowtype; v_version bigint;
-begin
-  select status into v_status from public.souverain_rooms where id = p_room_id;
-  if v_status is distinct from 'lobby' then return; end if;
-  select count(*) filter (where online),
-         count(*) filter (where online and ready)
-    into v_online, v_ready
-    from public.souverain_players where room_id = p_room_id;
-  if v_online < 2 or v_ready < v_online then return; end if;
-
-  update public.souverain_rooms
-     set status = 'playing', state_version = state_version + 1, updated_at = now()
-   where id = p_room_id and status = 'lobby'
-   returning state_version into v_version;
-  if v_version is null then return; end if;
-  update public.souverain_players set ready = false where room_id = p_room_id;
-  select * into v_host from public.souverain_players
-   where room_id = p_room_id and online order by is_host desc, joined_at limit 1;
-  insert into public.souverain_actions(room_id, player_id, type, actor_country, state_version)
-  values (p_room_id, v_host.id, 'game_start', v_host.country_id, v_version);
-end $$;
-revoke all on function public.souverain_maybe_autostart(uuid) from public, anon, authenticated;
-
--- ---------- Fonction interne : état complet d'un monde ----------
-create or replace function public.souverain_room_json(p_room_id uuid, p_client_id text)
-returns jsonb
-language plpgsql security definer set search_path = public
-as $$
-declare v_room public.souverain_rooms%rowtype; v_result jsonb; v_count int;
-begin
-  select * into v_room from public.souverain_rooms where id = p_room_id;
-  if not found then raise exception 'MONDE_INTROUVABLE'; end if;
-
-  -- Présence : hors ligne après 60 secondes sans signe de vie.
-  update public.souverain_players
-     set online = (last_seen > now() - interval '60 seconds')
-   where room_id = p_room_id;
-
-  -- Si l'hôte est absent, le joueur en ligne le plus ancien devient hôte.
-  if not exists (select 1 from public.souverain_players
-                  where room_id = p_room_id and is_host and online) then
-    update public.souverain_players set is_host = false where room_id = p_room_id;
-    update public.souverain_players set is_host = true
-     where id = (select id from public.souverain_players
-                  where room_id = p_room_id and online
-                  order by joined_at limit 1);
-  end if;
-
-  -- Lancement automatique si assez de joueurs prêts.
-  perform public.souverain_maybe_autostart(p_room_id);
-  select * into v_room from public.souverain_rooms where id = p_room_id;
-  select count(*) into v_count from public.souverain_players where room_id = p_room_id;
-
-  select jsonb_build_object(
-    'room', jsonb_build_object(
-      'id', v_room.id, 'code', v_room.code,
-      'name', coalesce(v_room.name, 'Monde public'),
-      'is_public', v_room.is_public, 'capacity', v_room.capacity,
-      'player_count', v_count,
-      'status', v_room.status, 'month', v_room.month,
-      'state_version', v_room.state_version, 'shared_state', v_room.shared_state,
-      'settings', v_room.settings, 'created_at', v_room.created_at),
-    'players', coalesce((
-      select jsonb_agg(jsonb_build_object(
-        'pseudo', p.pseudo, 'country_id', p.country_id,
-        'is_host', p.is_host, 'ready', p.ready, 'online', p.online,
-        'is_me', p.client_id = p_client_id,
-        'last_seen', p.last_seen, 'joined_at', p.joined_at)
-        order by p.joined_at)
-      from public.souverain_players p where p.room_id = p_room_id), '[]'::jsonb),
-    'actions', coalesce((
-      select jsonb_agg(to_jsonb(a) order by a.id)
-      from (select id, type, actor_country, target_country, payload,
-                   state_version, created_at
-              from public.souverain_actions
-             where room_id = p_room_id order by id desc limit 100) a), '[]'::jsonb),
-    'messages', coalesce((
-      select jsonb_agg(to_jsonb(m) order by m.id)
-      from (select id, pseudo, country_id, body, created_at
-              from public.souverain_messages
-             where room_id = p_room_id order by id desc limit 80) m), '[]'::jsonb)
-  ) into v_result;
-  return v_result;
-end $$;
-revoke all on function public.souverain_room_json(uuid, text) from public, anon, authenticated;
-
-create or replace function public.souverain_ping()
-returns jsonb language sql security definer set search_path = public
-as $$ select jsonb_build_object('ok', true, 'version', 'v10.5',
-  'matchmaking', true, 'capacity', 15, 'server_time', now()) $$;
-
--- ---------- Matchmaking automatique (le cœur du système) ----------
--- Un seul appel, aucun code :
---   1. si cet appareil a déjà une place dans un monde public non
---      terminé, on la lui rend (reprise automatique, même pays) ;
---   2. sinon on rejoint le monde public non plein (15 max) où il y a
---      le plus de personnes, salle d'attente ou partie en cours ;
---   3. si ce monde a déjà pris le pays demandé, on répond
---      needs_country_choice avec les pays pris : le jeu propose les
---      pays libres de ce monde, ou de garder son pays et chercher un
---      autre monde (p_keep_country = true) ;
---   4. si tous les mondes sont pleins ou s'il n'y en a aucun, un
---      nouveau monde s'ouvre automatiquement et se remplira ensuite.
--- Le verrou consultatif sérialise les entrées : deux joueurs qui
--- cherchent une partie en même temps ne peuvent jamais prendre la
--- même dernière place ni le même pays (anti double place), en plus
--- des contraintes uniques (room_id, client_id) et (room_id, country_id).
-create or replace function public.souverain_matchmake(
-  p_client_id text, p_pseudo text, p_country_id text,
-  p_settings jsonb default '{}'::jsonb,
-  p_room_id uuid default null,
-  p_keep_country boolean default false)
-returns jsonb language plpgsql security definer set search_path = public
-as $$
-declare
-  v_room public.souverain_rooms%rowtype;
-  v_count int := 0;
-  v_created boolean := false;
-  v_taken jsonb;
-  v_code text;
-  v_try int;
-begin
-  if char_length(trim(coalesce(p_pseudo, ''))) < 2 then
-    raise exception 'PSEUDO_TROP_COURT';
-  end if;
-  if coalesce(trim(p_country_id), '') = '' then
-    raise exception 'PAYS_INVALIDE';
-  end if;
-  if char_length(coalesce(p_client_id, '')) < 16 then
-    raise exception 'JOUEUR_INTROUVABLE';
-  end if;
-
-  perform pg_advisory_xact_lock(hashtext('souverain_matchmaking_v105'));
-
-  -- 1) Reprise automatique de sa place (même appareil, même pays).
-  select r.* into v_room
-    from public.souverain_rooms r
-    join public.souverain_players p on p.room_id = r.id
-   where p.client_id = p_client_id and r.is_public
-     and r.status in ('lobby', 'playing')
-   order by r.updated_at desc
-   limit 1;
-  if found then
-    if exists (select 1 from public.souverain_players
-                where room_id = v_room.id and client_id <> p_client_id
-                  and lower(pseudo) = lower(left(trim(p_pseudo), 24))) then
-      raise exception 'PSEUDO_DEJA_PRIS';
-    end if;
-    update public.souverain_players
-       set pseudo = left(trim(p_pseudo), 24), online = true, last_seen = now(),
-           ready = case when v_room.status = 'lobby' then true else ready end
-     where room_id = v_room.id and client_id = p_client_id;
-    update public.souverain_rooms set updated_at = now() where id = v_room.id;
-    return public.souverain_room_json(v_room.id, p_client_id)
-      || jsonb_build_object('match',
-           jsonb_build_object('resumed', true, 'created', false));
-  end if;
-  -- Place dans un monde terminé : on la libère avant de rechercher.
-  delete from public.souverain_players p
-   using public.souverain_rooms r
-   where p.room_id = r.id and p.client_id = p_client_id
-     and r.status = 'finished';
-
-  if p_room_id is not null then
-    -- 2a) Entrée dans un monde précis, après choix d'un pays libre
-    --     dans le monde le plus rempli (réponse needs_country_choice).
-    select * into v_room from public.souverain_rooms
-     where id = p_room_id and is_public for update;
-    if not found then raise exception 'MONDE_INTROUVABLE'; end if;
-    if v_room.status = 'finished' then raise exception 'MONDE_TERMINE'; end if;
-    select count(*) into v_count
-      from public.souverain_players where room_id = v_room.id;
-    if v_count >= v_room.capacity then raise exception 'MONDE_PLEIN'; end if;
-    if exists (select 1 from public.souverain_players
-                where room_id = v_room.id and country_id = p_country_id) then
-      raise exception 'PAYS_DEJA_PRIS';
-    end if;
-  else
-    -- 2b) Le monde public non plein avec le plus de personnes.
-    --     Les mondes sans activité depuis plus de 7 jours sont ignorés
-    --     (mondes abandonnés) : un nouveau monde s'ouvrira à la place.
-    select r.* into v_room
-      from public.souverain_rooms r
-      left join public.souverain_players p on p.room_id = r.id
-     where r.is_public and r.status in ('lobby', 'playing')
-       and r.updated_at > now() - interval '7 days'
-       and (not coalesce(p_keep_country, false) or not exists (
-              select 1 from public.souverain_players px
-               where px.room_id = r.id and px.country_id = p_country_id))
-     group by r.id
-    having count(p.id) < r.capacity
-     order by count(p.id) desc, r.created_at asc
-     limit 1;
-
-    if found then
-      select count(*) into v_count
-        from public.souverain_players where room_id = v_room.id;
-      -- 3) Pays déjà pris dans le monde le plus rempli : le jeu
-      --    proposera les pays libres de ce monde.
-      if exists (select 1 from public.souverain_players
-                  where room_id = v_room.id and country_id = p_country_id) then
-        select coalesce(jsonb_agg(country_id order by country_id), '[]'::jsonb)
-          into v_taken
-          from public.souverain_players where room_id = v_room.id;
-        return jsonb_build_object(
-          'needs_country_choice', true,
-          'room', jsonb_build_object(
-            'id', v_room.id, 'name', coalesce(v_room.name, 'Monde public'),
-            'status', v_room.status, 'capacity', v_room.capacity,
-            'player_count', v_count),
-          'taken_countries', v_taken);
-      end if;
-    else
-      -- 4) Tous les mondes sont pleins (ou aucun monde) : un nouveau
-      --    monde s'ouvre automatiquement et se remplira ensuite.
-      v_created := true;
-      v_count := 0;
-      for v_try in 1..10 loop
-        v_code := 'SOUV-' || upper(substr(
-          md5(random()::text || clock_timestamp()::text || v_try::text), 1, 8));
-        begin
-          insert into public.souverain_rooms(code, name, is_public, capacity, settings)
-          values (v_code,
-                  'Monde ' || nextval('public.souverain_world_seq')::text,
-                  true, 15, coalesce(p_settings, '{}'::jsonb))
-          returning * into v_room;
-          exit;
-        exception when unique_violation then
-          if v_try = 10 then raise; end if;
-        end;
-      end loop;
-    end if;
-  end if;
-
-  -- Pseudo unique dans le monde choisi.
-  if exists (select 1 from public.souverain_players
-              where room_id = v_room.id
-                and lower(pseudo) = lower(left(trim(p_pseudo), 24))) then
-    raise exception 'PSEUDO_DEJA_PRIS';
-  end if;
-
-  -- Entrée dans le monde : prêt automatiquement en salle d'attente
-  -- (lancement auto dès 2 joueurs prêts), entrée immédiate si la
-  -- partie est déjà en cours.
-  insert into public.souverain_players(
-    room_id, client_id, pseudo, country_id, is_host, ready, online, last_seen)
-  values (v_room.id, p_client_id, left(trim(p_pseudo), 24), p_country_id,
-          v_created or v_count = 0, v_room.status = 'lobby', true, now());
-  update public.souverain_rooms set updated_at = now() where id = v_room.id;
-
-  return public.souverain_room_json(v_room.id, p_client_id)
-    || jsonb_build_object('match',
-         jsonb_build_object('resumed', false, 'created', v_created));
-exception when unique_violation then
-  if exists (select 1 from public.souverain_players
-              where room_id = v_room.id
-                and lower(pseudo) = lower(left(trim(p_pseudo), 24))
-                and client_id <> p_client_id) then
-    raise exception 'PSEUDO_DEJA_PRIS';
-  end if;
-  raise exception 'PAYS_DEJA_PRIS';
-end $$;
-
-create or replace function public.souverain_get_room(p_code text, p_client_id text)
-returns jsonb language plpgsql security definer set search_path = public
-as $$
-declare v_room_id uuid;
-begin
-  select id into v_room_id from public.souverain_rooms where code = upper(trim(p_code));
-  if v_room_id is null then raise exception 'MONDE_INTROUVABLE'; end if;
-  -- Seuls les membres du monde peuvent lire son état.
-  if not exists (select 1 from public.souverain_players
-                  where room_id = v_room_id and client_id = p_client_id) then
-    raise exception 'JOUEUR_INTROUVABLE';
-  end if;
-  update public.souverain_players set online = true, last_seen = now()
-   where room_id = v_room_id and client_id = p_client_id;
-  -- Signe d'activité du monde (au plus une écriture par heure) pour
-  -- que le matchmaking ne le prenne pas pour un monde abandonné.
-  update public.souverain_rooms set updated_at = now()
-   where id = v_room_id and updated_at < now() - interval '1 hour';
-  return public.souverain_room_json(v_room_id, p_client_id);
-end $$;
-
-create or replace function public.souverain_set_ready(
-  p_code text, p_client_id text, p_ready boolean)
-returns jsonb language plpgsql security definer set search_path = public
-as $$
-declare v_room_id uuid;
-begin
-  select id into v_room_id from public.souverain_rooms where code = upper(trim(p_code));
-  if v_room_id is null then raise exception 'MONDE_INTROUVABLE'; end if;
-  update public.souverain_players
-     set ready = p_ready, online = true, last_seen = now()
-   where room_id = v_room_id and client_id = p_client_id;
-  if not found then raise exception 'JOUEUR_INTROUVABLE'; end if;
-  return public.souverain_room_json(v_room_id, p_client_id);
-end $$;
-
-create or replace function public.souverain_set_country(
-  p_code text, p_client_id text, p_country_id text)
-returns jsonb language plpgsql security definer set search_path = public
-as $$
-declare v_room public.souverain_rooms%rowtype;
-begin
-  select * into v_room from public.souverain_rooms where code = upper(trim(p_code));
-  if not found then raise exception 'MONDE_INTROUVABLE'; end if;
-  if v_room.status <> 'lobby' then raise exception 'PARTIE_DEJA_LANCEE'; end if;
-  update public.souverain_players
-     set country_id = p_country_id, online = true, last_seen = now()
-   where room_id = v_room.id and client_id = p_client_id;
-  if not found then raise exception 'JOUEUR_INTROUVABLE'; end if;
-  return public.souverain_room_json(v_room.id, p_client_id);
-exception when unique_violation then raise exception 'PAYS_DEJA_PRIS';
-end $$;
-
--- Lancement manuel par l'hôte (sans attendre d'autres joueurs).
--- Le lancement automatique dès 2 joueurs prêts reste la règle normale ;
--- si la partie a déjà démarré toute seule, on renvoie simplement l'état.
-create or replace function public.souverain_start_room(p_code text, p_client_id text)
-returns jsonb language plpgsql security definer set search_path = public
-as $$
-declare v_room public.souverain_rooms%rowtype; v_me public.souverain_players%rowtype;
-begin
-  select * into v_room from public.souverain_rooms where code = upper(trim(p_code));
-  if not found then raise exception 'MONDE_INTROUVABLE'; end if;
-  select * into v_me from public.souverain_players
-   where room_id = v_room.id and client_id = p_client_id;
-  if not found then raise exception 'JOUEUR_INTROUVABLE'; end if;
-  if v_room.status = 'playing' then
-    return public.souverain_room_json(v_room.id, p_client_id);
-  end if;
-  if not v_me.is_host then raise exception 'HOTE_SEULEMENT'; end if;
-  update public.souverain_rooms
-     set status = 'playing', state_version = state_version + 1, updated_at = now()
-   where id = v_room.id returning * into v_room;
-  update public.souverain_players set ready = false where room_id = v_room.id;
-  insert into public.souverain_actions(room_id, player_id, type, actor_country, state_version)
-  values (v_room.id, v_me.id, 'game_start', v_me.country_id, v_room.state_version);
-  return public.souverain_room_json(v_room.id, p_client_id);
-end $$;
-
-create or replace function public.souverain_send_message(
-  p_code text, p_client_id text, p_body text)
-returns jsonb language plpgsql security definer set search_path = public
-as $$
-declare v_room_id uuid; v_me public.souverain_players%rowtype;
-begin
-  select id into v_room_id from public.souverain_rooms where code = upper(trim(p_code));
-  if v_room_id is null then raise exception 'MONDE_INTROUVABLE'; end if;
-  select * into v_me from public.souverain_players
-   where room_id = v_room_id and client_id = p_client_id;
-  if not found then raise exception 'JOUEUR_INTROUVABLE'; end if;
-  if char_length(trim(p_body)) < 1 then raise exception 'MESSAGE_VIDE'; end if;
-  insert into public.souverain_messages(room_id, player_id, pseudo, country_id, body)
-  values (v_room_id, v_me.id, v_me.pseudo, v_me.country_id, left(trim(p_body), 500));
-  update public.souverain_players set online = true, last_seen = now() where id = v_me.id;
-  return public.souverain_room_json(v_room_id, p_client_id);
-end $$;
-
-create or replace function public.souverain_send_action(
-  p_code text, p_client_id text, p_type text,
-  p_target_country text, p_payload jsonb default '{}'::jsonb)
-returns jsonb language plpgsql security definer set search_path = public
-as $$
-declare
-  v_room public.souverain_rooms%rowtype;
-  v_me public.souverain_players%rowtype;
-  v_state jsonb; v_list jsonb; v_kind text;
-begin
-  select * into v_room from public.souverain_rooms where code = upper(trim(p_code));
-  if not found then raise exception 'MONDE_INTROUVABLE'; end if;
-  if v_room.status <> 'playing' then raise exception 'PARTIE_PAS_LANCEE'; end if;
-  select * into v_me from public.souverain_players
-   where room_id = v_room.id and client_id = p_client_id;
-  if not found then raise exception 'JOUEUR_INTROUVABLE'; end if;
-  if p_type not in ('declare_war','peace','alliance','trade_pact','break_pact',
-                    'sanctions','lift_sanctions','diplo_message') then
-    raise exception 'ACTION_INTERDITE';
-  end if;
-  if p_target_country is null or p_target_country = v_me.country_id then
-    raise exception 'CIBLE_INVALIDE';
-  end if;
-
-  v_state := v_room.shared_state;
-  if p_type = 'declare_war' then
-    select coalesce(jsonb_agg(e), '[]'::jsonb) into v_list
-      from jsonb_array_elements(coalesce(v_state->'wars', '[]'::jsonb)) e
-     where not ((e->>'a' = v_me.country_id and e->>'b' = p_target_country)
-             or (e->>'a' = p_target_country and e->>'b' = v_me.country_id));
-    v_state := jsonb_set(v_state, '{wars}',
-      v_list || jsonb_build_array(jsonb_build_object(
-        'a', v_me.country_id, 'b', p_target_country)));
-  elsif p_type = 'peace' then
-    select coalesce(jsonb_agg(e), '[]'::jsonb) into v_list
-      from jsonb_array_elements(coalesce(v_state->'wars', '[]'::jsonb)) e
-     where not ((e->>'a' = v_me.country_id and e->>'b' = p_target_country)
-             or (e->>'a' = p_target_country and e->>'b' = v_me.country_id));
-    v_state := jsonb_set(v_state, '{wars}', v_list);
-  elsif p_type in ('alliance','trade_pact') then
-    v_kind := case when p_type = 'alliance' then 'alliance' else 'trade' end;
-    select coalesce(jsonb_agg(e), '[]'::jsonb) into v_list
-      from jsonb_array_elements(coalesce(v_state->'pacts', '[]'::jsonb)) e
-     where not (e->>'kind' = v_kind and
-       ((e->>'a' = v_me.country_id and e->>'b' = p_target_country)
-     or (e->>'a' = p_target_country and e->>'b' = v_me.country_id)));
-    v_state := jsonb_set(v_state, '{pacts}',
-      v_list || jsonb_build_array(jsonb_build_object(
-        'a', v_me.country_id, 'b', p_target_country, 'kind', v_kind)));
-  elsif p_type = 'break_pact' then
-    v_kind := coalesce(p_payload->>'kind', 'alliance');
-    select coalesce(jsonb_agg(e), '[]'::jsonb) into v_list
-      from jsonb_array_elements(coalesce(v_state->'pacts', '[]'::jsonb)) e
-     where not (e->>'kind' = v_kind and
-       ((e->>'a' = v_me.country_id and e->>'b' = p_target_country)
-     or (e->>'a' = p_target_country and e->>'b' = v_me.country_id)));
-    v_state := jsonb_set(v_state, '{pacts}', v_list);
-  end if;
-
-  v_state := jsonb_set(v_state, '{last_action}', jsonb_build_object(
-    'type', p_type, 'actor', v_me.country_id, 'target', p_target_country, 'at', now()));
-
-  update public.souverain_rooms
-     set shared_state = v_state, state_version = state_version + 1, updated_at = now()
-   where id = v_room.id returning * into v_room;
-  insert into public.souverain_actions(
-    room_id, player_id, type, actor_country, target_country, payload, state_version)
-  values (v_room.id, v_me.id, p_type, v_me.country_id, p_target_country,
-          coalesce(p_payload, '{}'::jsonb), v_room.state_version);
-  update public.souverain_players set online = true, last_seen = now() where id = v_me.id;
-  return public.souverain_room_json(v_room.id, p_client_id);
-end $$;
-
-create or replace function public.souverain_advance_month(
-  p_code text, p_client_id text, p_force boolean default false)
-returns jsonb language plpgsql security definer set search_path = public
-as $$
-declare
-  v_room public.souverain_rooms%rowtype;
-  v_me public.souverain_players%rowtype;
-  v_online int; v_ready int;
-begin
-  select * into v_room from public.souverain_rooms where code = upper(trim(p_code));
-  if not found then raise exception 'MONDE_INTROUVABLE'; end if;
-  if v_room.status <> 'playing' then raise exception 'PARTIE_PAS_LANCEE'; end if;
-  select * into v_me from public.souverain_players
-   where room_id = v_room.id and client_id = p_client_id;
-  if not found then raise exception 'JOUEUR_INTROUVABLE'; end if;
-
-  update public.souverain_players
-     set online = (last_seen > now() - interval '60 seconds')
-   where room_id = v_room.id;
-  select count(*) filter (where online),
-         count(*) filter (where online and ready)
-    into v_online, v_ready
-    from public.souverain_players where room_id = v_room.id;
-
-  -- L'hôte peut forcer ; sinon il faut que tous les joueurs en ligne
-  -- aient appuyé sur « Prêt ». Un joueur absent ne bloque pas la partie :
-  -- son pays est piloté par l'IA en attendant son retour.
-  if p_force and not v_me.is_host then raise exception 'HOTE_SEULEMENT'; end if;
-  if not p_force and v_ready < v_online then
-    raise exception 'PAS_TOUT_LE_MONDE_PRET';
-  end if;
-
-  update public.souverain_rooms
-     set month = month + 1, state_version = state_version + 1, updated_at = now()
-   where id = v_room.id returning * into v_room;
-  update public.souverain_players set ready = false where room_id = v_room.id;
-  insert into public.souverain_actions(room_id, player_id, type, actor_country, state_version)
-  values (v_room.id, v_me.id, 'month_advance', v_me.country_id, v_room.state_version);
-  return public.souverain_room_json(v_room.id, p_client_id);
-end $$;
-
-create or replace function public.souverain_leave_room(p_code text, p_client_id text)
-returns jsonb language plpgsql security definer set search_path = public
-as $$
-declare v_room_id uuid;
-begin
-  select id into v_room_id from public.souverain_rooms where code = upper(trim(p_code));
-  if v_room_id is null then raise exception 'MONDE_INTROUVABLE'; end if;
-  -- On garde la place et le pays réservés pour la reprise : en appuyant
-  -- de nouveau sur « Rechercher une partie » sur cet appareil, le joueur
-  -- retrouve automatiquement son monde et son pays. En attendant, seul
-  -- le statut passe hors ligne (pays en IA temporaire).
-  update public.souverain_players set online = false, ready = false,
-         last_seen = now() - interval '2 minutes'
-   where room_id = v_room_id and client_id = p_client_id;
-  return public.souverain_room_json(v_room_id, p_client_id);
-end $$;
-
--- Seules ces fonctions sont appelables avec la clé publique.
-grant execute on function public.souverain_ping() to anon, authenticated;
-grant execute on function public.souverain_matchmake(text,text,text,jsonb,uuid,boolean) to anon, authenticated;
-grant execute on function public.souverain_get_room(text,text) to anon, authenticated;
-grant execute on function public.souverain_set_ready(text,text,boolean) to anon, authenticated;
-grant execute on function public.souverain_set_country(text,text,text) to anon, authenticated;
-grant execute on function public.souverain_start_room(text,text) to anon, authenticated;
-grant execute on function public.souverain_send_message(text,text,text) to anon, authenticated;
-grant execute on function public.souverain_send_action(text,text,text,text,jsonb) to anon, authenticated;
-grant execute on function public.souverain_advance_month(text,text,boolean) to anon, authenticated;
-grant execute on function public.souverain_leave_room(text,text) to anon, authenticated;
-
--- Nettoyage optionnel des vieux mondes (à lancer à la main de temps en temps) :
--- delete from public.souverain_rooms where updated_at < now() - interval '30 days';
-</script>
 <div id="modalWrap"><div id="modal"></div></div>
 <div id="toasts"></div>
 <input type="file" id="importFile" accept=".json,application/json" class="hidden">
@@ -2555,7 +1826,7 @@ function aiTick(){
       c.mil=clamp(c.mil+gain,4,100);
       if(th.who===S.player)
         say("Défense","🛡️",c.name+" réarme face à "+C[S.player].name,
-          c.leader+" annonce un plan de réarmement : « Nous ne serons pas pris au dépourvu. » Votre montée en puissance inquiète "+c.capital+".",2);
+          leaderOf(id)+" annonce un plan de réarmement : « Nous ne serons pas pris au dépourvu. » Votre montée en puissance inquiète "+c.capital+".",2);
       else if(th.who)
         say("Défense","🛡️",c.name+" renforce son armée",
           "Inquiet du réarmement de "+C[th.who].name+", "+c.capital+" augmente son budget de défense et commande de nouveaux équipements.",1);
@@ -2576,7 +1847,7 @@ function aiTick(){
       if(prey&&!atWar&&Math.random()<(S.difficulty===2?0.34:0.20)){
         startWar(id,prey,"expansion");
         say("Conflit","⚔️",c.name+" envahit "+C[prey].name+" !",
-          "Les chars de "+c.name+" ont franchi la frontière à l'aube. "+c.leader+" parle d'« opération de sécurisation », le monde parle d'agression. Les chancelleries condamnent.",3);
+          "Les chars de "+c.name+" ont franchi la frontière à l'aube. "+leaderOf(id)+" parle d'« opération de sécurisation », le monde parle d'agression. Les chancelleries condamnent.",3);
         if(prey===S.player)toast("⚔️ "+c.name+" vous attaque !","Mobilisez : votre armée et vos alliés feront la différence.","bad");
         return;
       }
@@ -2604,7 +1875,7 @@ function aiTick(){
       if(rp>46&&S.alliances.indexOf(id)<0&&Math.random()<0.14){
         S.alliances.push(id);addRel(id,S.player,9);
         say("Diplomatie","🕊️",c.name+" rejoint votre camp",
-          c.leader+" officialise un pacte de défense mutuelle avec "+C[S.player].name+". Un signal fort envoyé à vos rivaux.",2);
+          leaderOf(id)+" officialise un pacte de défense mutuelle avec "+C[S.player].name+". Un signal fort envoyé à vos rivaux.",2);
         toast("🕊️ Nouvelle alliance",c.name+" vous soutiendra en cas de guerre.","good");
       }else if(S.wars.length&&Math.random()<0.5){
         var w=pick(S.wars);
@@ -2613,7 +1884,7 @@ function aiTick(){
       }else{
         c.stab=clamp(c.stab+1.6,0,97);
         say("Société","🌱",c.name+" investit dans l'école et la santé",
-          "Le gouvernement de "+c.leader+" dévoile un plan social ambitieux, salué par les ONG.",1);
+          "Le gouvernement de "+leaderOf(id)+" dévoile un plan social ambitieux, salué par les ONG.",1);
       }
       return;
     }
@@ -2647,7 +1918,7 @@ function aiTick(){
       }else{
         c.stab=clamp(c.stab+rnd(0.5,2),0,97);
         say("Politique","🏛️",c.name+" serre la vis",
-          c.leader+" renforce le contrôle des médias et de l'opposition au nom de la « stabilité nationale ».",1);
+          leaderOf(id)+" renforce le contrôle des médias et de l'opposition au nom de la « stabilité nationale ».",1);
       }
       return;
     }
@@ -3755,7 +3026,7 @@ function diplo(action,target){
       toast("⚠️ Ultimatum accepté","+"+fmtMd(tribute)+" dans vos caisses.","good");
     }else{
       pushNews("Diplomatie","⚠️",t.name+" rejette votre ultimatum",
-        t.leader+" dénonce des « méthodes de voyou » et resserre les rangs autour de son drapeau.",2);
+        leaderOf(target)+" dénonce des « méthodes de voyou » et resserre les rangs autour de son drapeau.",2);
       toast("⚠️ Ultimatum rejeté",t.name+" ne plie pas. Relations dégradées.","bad");
     }
   }
@@ -3949,7 +3220,7 @@ function doSpy(missionKey,target){
   }else if(caught){
     addRel(S.player,target,-17);S.agents=Math.max(1,S.agents-1);S.ind.popu=clamp(S.ind.popu-2.5,2,96);
     pushNews("Espionnage","🚨","Espions de "+C[S.player].name+" capturés en "+t.name+" !",
-      "Le réseau est démantelé, les agents expulsés ou emprisonnés. "+t.leader+" dénonce une « agression inacceptable » et rappelle son ambassadeur.",3);
+      "Le réseau est démantelé, les agents expulsés ou emprisonnés. "+leaderOf(target)+" dénonce une « agression inacceptable » et rappelle son ambassadeur.",3);
     toast("🚨 Mission compromise","Vos agents sont capturés en "+t.name+". Relations −17, un agent perdu.","bad");
   }else{
     toast("🕵️ Mission échouée","Vos agents rentrent bredouilles de "+t.name+", sans être repérés.","bad");
@@ -7018,7 +6289,13 @@ function capitalHtml(){
       +(info.level<3&&(!st||st.done)?' <b>'+info.label+'</b> : effets et bâtiment renforcés en 3D.':"")
       +'</span></span>'
       +'<span class="cost">1 ⚡<span>'+(info.level>=3?"—":fmtMd(cost)+' · '+info.months+' mois')+'</span></span></button>'}).join("");
-  return '<div class="secT">🏙️ Votre capitale en 3D — '+esc(p.capital)+'</div>'
+  var meCap=(typeof mpMe==="function"&&typeof MP!=="undefined"&&MP.room)?mpMe():null;
+  return (meCap?'<div class="kv" style="margin-bottom:9px"><span>'+mpAvatarHtml(meCap,true)
+      +' 👤 Dirigeant de '+esc(p.name)+'</span><b>'+esc(meCap.pseudo)
+      +' · '+esc(mpWorldName())+' · '+MP.players.length+'/'+mpCapacity()
+      +' joueurs humains</b></div>':"")
+    +'<div class="secT">🏙️ Votre capitale en 3D — '+esc(p.capital)
+    +(meCap?' · dirigée par 👤 '+esc(meCap.pseudo):"")+'</div>'
     +sceneHtml("capitale",p.capital+" — "+weatherHtml(),
       "Criminalité "+fmt(crime)+"/100 · capitales n°"+cr.rank+"/"+cr.total+" · glissez pour tourner")
     +'<div class="grid2">'
@@ -7225,10 +6502,10 @@ function maybeShowTutorial(){
       body:"Ta partie solo continue sans recommencer — mêmes sauvegardes, et une partie multi ne l'écrasera jamais.\n\n"
         +"🔎 RECHERCHER UNE PARTIE : bouton 🔎 Multijoueur sur l'écran d'accueil, pseudo, pays, et c'est tout. Pas de code de salon : le matchmaking automatique t'envoie dans le monde public où il y a le plus de personnes (15 humains maximum, un seul joueur par pays parmi les 168, les autres pays en IA). Si tous les mondes sont pleins, un nouveau monde s'ouvre et se remplit à son tour.\n\n"
         +"🚀 LANCEMENT AUTOMATIQUE : la partie démarre toute seule dès 2 joueurs prêts dans la salle d'attente, et les suivants rejoignent la partie en cours tant qu'il reste de la place. Si ton pays est déjà pris dans le monde le plus rempli, on te propose les pays libres de ce monde, ou de garder ton pays et chercher un autre monde.\n\n"
-        +"🗄️ SUPABASE, EN CLAIR : le jeu reste sur GitHub / itch.io, on ne met pas son code sur Supabase. Supabase garde seulement les mondes, les joueurs, les actions, les messages et l'état partagé versionné. L'URL et la clé publique officielles sont déjà intégrées au jeu : les joueurs n'ont rien à coller, juste Rechercher une partie. L'écran Multi contient le guide pas à pas et le SQL complet, à exécuter une seule fois par Liam dans Supabase → SQL Editor → New query → Run si le test de connexion dit que les fonctions sont introuvables.\n\n"
-        +"🔐 ANTI-TRICHE : jamais la clé service_role / secret dans le jeu, seulement la clé publique anon / publishable. Les règles RLS refusent toute écriture directe : chaque action passe par une fonction contrôlée qui vérifie ton pays, la cible et le type d'action, et le matchmaking est verrouillé contre les doubles places. Personne ne modifie les chiffres des autres.\n\n"
+                +"👤 TON PSEUDO SUR TON PAYS : dès qu'un joueur prend un pays, tout est personnalisé pour lui — son pseudo et sa couleur sur la carte principale, dirigeant = son pseudo dans la fiche du pays, en diplomatie, en guerre, dans le tchat, les actualités et les notifications, avec son statut en ligne ou absent. Tu sais toujours qui gouverne quoi.\n\n"
+                +"🔐 RIEN À CONFIGURER : aucun code, aucun compte, rien à coller. Pseudo, pays, Rechercher une partie : le jeu s'occupe du reste, et personne ne peut modifier les chiffres d'un autre joueur.\n\n"
         +"💬 EN PARTIE : présence en direct, tchat du monde, diplomatie / guerre / pactes / sanctions synchronisés chez tous les joueurs, mois commun quand tout le monde en ligne est prêt (ou quand l'hôte force). Un joueur absent ne bloque pas : son pays passe en IA temporaire, et en appuyant de nouveau sur Rechercher une partie sur le même appareil, il retrouve son monde et son pays.\n\n"
-        +"🧪 SANS COMPTE : le mode démo locale simule le remplissage d'un monde avec des joueurs fictifs étiquetés, pour tester tout l'écran sans toucher au vrai multi. Honnêtement : le vrai multi entre téléphones nécessite que le SQL ait été exécuté une fois sur le projet Supabase officiel (bouton Tester la connexion dans l'écran Multi pour vérifier) ; l'économie de chacun reste locale en v10.5, de petits écarts d'IA entre écrans restent possibles.",
+                +"🧪 SANS COMPTE : le mode démo locale simule le remplissage d'un monde avec des joueurs fictifs étiquetés, pour tester tout l'écran — pseudos sur la carte compris — sans toucher au vrai multi. L'économie de chacun reste locale en v10.5, de petits écarts d'IA entre écrans restent possibles.",
       choices:[
         {t:"🔎 Ouvrir l'écran Multijoueur",s:"Rechercher une partie automatiquement, ou tester la démo locale.",
          fn:function(){if(typeof mpOpen==="function")mpOpen()}},
@@ -12855,7 +12132,7 @@ function renderStartSaves(){
 }
 function saveGame(kind,name,silent){
   if(!S)return false;
-  if(S.v105&&S.v105.multi){if(!silent)toast("🌐 Partie multijoueur","La partie multi vit dans ton monde Supabase : elle n'écrase pas ta sauvegarde solo.","good");return false}
+  if(S.v105&&S.v105.multi){if(!silent)toast("🌐 Partie multijoueur","La partie multi vit dans ton monde en ligne : elle n'écrase pas ta sauvegarde solo.","good");return false}
   if(!silent&&typeof sfxContext==="function")sfxContext("save");
   var entry;
   try{entry=serializeGame()}catch(e){entry=null}
@@ -12979,6 +12256,7 @@ function buildMap(){
     lg.appendChild(t);
   });
   var anim=document.createElementNS(svgNS,"g");anim.id="animLayer";g.appendChild(anim);
+  var mpl=document.createElementNS(svgNS,"g");mpl.id="mpLabels";g.appendChild(mpl);
   applyView();refreshMap();
   if(typeof rebuildMapAnimations==="function")rebuildMapAnimations(true);
   if(typeof startMapAnimationLoop==="function")startMapAnimationLoop();
@@ -12997,6 +12275,11 @@ function applyView(){
   if(labels){labels.style.opacity=view.k>0.8?String(clamp((view.k-0.8)*2.4,0,0.85)):0;
     var fs=(10.5/Math.pow(view.k,0.62)).toFixed(1);
     for(var i=0;i<labels.children.length;i++)labels.children[i].setAttribute("font-size",fs);}
+  var mpl=$("#mpLabels");
+  if(mpl){var sc=(1/Math.pow(view.k,0.62)).toFixed(3);
+    for(var j=0;j<mpl.children.length;j++){var tg=mpl.children[j];
+      tg.setAttribute("transform","translate("+tg.getAttribute("data-x")+" "
+        +tg.getAttribute("data-y")+") scale("+sc+")");}}
 }
 function mixColor(c1,c2,t){
   function h(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
@@ -13018,6 +12301,12 @@ function countryColor(id){
   }
   if(S&&id===S.player)return "#d9a94a";
   var mode=S?UI.mode:"politique";
+  var hum=(typeof mpHumanOf==="function")?mpHumanOf(id):null;
+  if(hum&&mode==="politique"){
+    if(S&&S.wars.some(function(w){return (w.a===S.player&&w.b===id)||(w.b===S.player&&w.a===id)}))
+      return mixColor(mpPlayerColor(hum),"#c0392b",0.45);
+    return mixColor(mpPlayerColor(hum),"#16283d",hum.online?0.12:0.45);
+  }
   if(mode==="politique"){
     if(!S)return mixColor("#33506e","#4a6f96",(hash(id)%40)/40);
     if(S.alliances.indexOf(id)>=0)return "#2e8f83";
@@ -13039,12 +12328,74 @@ function countryColor(id){
   if(mode==="alliances")return BLOC_COLORS[c.bloc]||"#54687f";
   return "#46586e";
 }
+function renderMpMapTags(){
+  var mpl=$("#mpLabels");if(!mpl)return;
+  var players=(typeof MP!=="undefined"&&MP.room&&MP.players)?MP.players:[];
+  var sig=players.map(function(p){return p.country_id+"|"+p.pseudo+"|"+(p.online?1:0)
+    +"|"+(p.is_me?1:0)}).join(";");
+  if(sig===mpl.getAttribute("data-sig"))return;
+  mpl.setAttribute("data-sig",sig);
+  while(mpl.firstChild)mpl.removeChild(mpl.firstChild);
+  players.forEach(function(pl,idx){
+    var m=MAP[pl.country_id];if(!m)return;
+    /* voisins proches (ex. Europe) : décaler le nom pour éviter
+       que les pseudos se recouvrent sur la carte principale */
+    var near=0;
+    for(var q=0;q<idx;q++){var mq=MAP[players[q].country_id];
+      if(mq&&Math.abs(mq.x-m.x)<78&&Math.abs(mq.y-m.y)<30)near++}
+    var nameDy=[4,-17,23,-36,42,-55,61][near%7];
+    var col=mpPlayerColor(pl);
+    var g=document.createElementNS(svgNS,"g");
+    g.setAttribute("class","mpTag");
+    g.setAttribute("data-x",m.x);g.setAttribute("data-y",m.y-4);
+    var circ=document.createElementNS(svgNS,"circle");
+    circ.setAttribute("r","10");circ.setAttribute("fill",col);
+    circ.setAttribute("stroke",pl.is_me?"#f0c979":"#ffffff");
+    circ.setAttribute("stroke-width",pl.is_me?"2.4":"1.8");
+    if(!pl.online)circ.setAttribute("opacity","0.55");
+    g.appendChild(circ);
+    var init=document.createElementNS(svgNS,"text");
+    init.setAttribute("class","mpTagInit");init.setAttribute("y","3.4");
+    init.setAttribute("font-size","8.5");
+    init.textContent=mpInitials(pl.pseudo);
+    g.appendChild(init);
+    var dot=document.createElementNS(svgNS,"circle");
+    dot.setAttribute("cx","7.5");dot.setAttribute("cy","-7.5");dot.setAttribute("r","3.4");
+    dot.setAttribute("fill",pl.online?"#3ec97f":"#8a9bb0");
+    dot.setAttribute("stroke","#071627");dot.setAttribute("stroke-width","1.2");
+    g.appendChild(dot);
+    if(nameDy!==4){
+      var link=document.createElementNS(svgNS,"line");
+      link.setAttribute("x1","8");link.setAttribute("y1","0");
+      link.setAttribute("x2","12");link.setAttribute("y2",String(nameDy-3));
+      link.setAttribute("stroke",col);link.setAttribute("stroke-width","1.6");
+      link.setAttribute("opacity","0.85");
+      g.appendChild(link);
+    }
+    var name=document.createElementNS(svgNS,"text");
+    name.setAttribute("class","mpTagName");
+    name.setAttribute("x","13");name.setAttribute("y",String(nameDy));
+    name.setAttribute("font-size","12");
+    var label=pl.pseudo.length>16?pl.pseudo.slice(0,15)+"…":pl.pseudo;
+    name.textContent=label+(pl.is_me?" (toi)":"");
+    g.appendChild(name);
+    mpl.appendChild(g);
+  });
+  applyView();
+}
 function refreshMap(){
   Object.keys(pathEls).forEach(function(id){
     pathEls[id].setAttribute("fill",countryColor(id));
     pathEls[id].classList.toggle("player",!!(S&&id===S.player));
     pathEls[id].classList.toggle("selected",UI.selected===id||(!S&&UI.pickId===id));
+    var hum=(typeof mpHumanOf==="function")?mpHumanOf(id):null;
+    pathEls[id].classList.toggle("human",!!hum);
+    if(hum&&id!==((S&&S.player)||null)){
+      pathEls[id].style.stroke=mpPlayerColor(hum);
+      pathEls[id].style.strokeWidth="1.5";
+    }else{pathEls[id].style.stroke="";pathEls[id].style.strokeWidth=""}
   });
+  renderMpMapTags();
   renderLegend();
   if(typeof refreshMapAnimations==="function")refreshMapAnimations(false);
 }
@@ -13060,6 +12411,14 @@ function renderLegend(){
   else if(UI.mode==="techno")items=[["#9a7fd4","Haute technologie"],["#2c3e55","Technologie faible"]];
   else if(UI.mode==="democratie")items=[["#5b9bd5","Démocratie"],["#8a2e2e","Autoritaire"]];
   else items=[["#3f6fb5","UE · OTAN"],["#b5533c","BRICS"],["#3d9970","ASEAN"],["#c9a24a","Golfe"],["#54687f","Non aligné"]];
+  if(typeof MP!=="undefined"&&MP.room&&MP.players&&MP.players.length){
+    items.push(["#3ec6b8","👤 Pays de joueurs humains :"]);
+    MP.players.forEach(function(pl){
+      items.push([mpPlayerColor(pl),"👤 "+esc(pl.pseudo)
+        +(pl.is_me?" (toi)":"")+" — "+esc(mpCountryName(pl.country_id))
+        +" · "+(pl.online?"en ligne":"absent")]);
+    });
+  }
   el.innerHTML=items.map(function(i){
     return '<div class="li"><span class="sw" style="background:'+i[0]+'"></span>'+i[1]+'</div>'}).join("");
 }
@@ -13068,8 +12427,11 @@ function showTooltip(id,ev){
   if(EXCLUDED[id]){tt.style.display="none";return}
   var c=C[id];if(!c)return;
   var extra=S&&id!==S.player?"<span>Relations : "+signed(rel(S.player,id))+" · "+c.bloc+"</span>":"";
+  var hum=(typeof mpHumanOf==="function")?mpHumanOf(id):null;
   tt.innerHTML="<b>"+flag(c.iso)+" "+esc(typeof v95DisplayName==="function"&&S?v95DisplayName(id):c.name)
-    +"</b><span>PIB "+fmtMd(c.gdp)+" · "+fmtPop(c.pop)
+    +"</b>"+(hum?"<span>👤 Dirigeant : <b>"+esc(hum.pseudo)+"</b> · joueur humain"
+      +(hum.is_me?" (toi)":"")+" · "+(hum.online?"en ligne":"absent, IA temporaire")+"</span>":"")
+    +"<span>PIB "+fmtMd(c.gdp)+" · "+fmtPop(c.pop)
     +(c.owner&&S?" · territoire annexé, pas un État indépendant":"")+"</span>"+extra;
   tt.style.display="block";moveTooltip(ev);
 }
@@ -13190,7 +12552,9 @@ function renderTop(){
   var p=C[S.player],fin=monthlyFinance();
   $("#brandFlag").textContent=flag(p.iso);
   $("#brandName").textContent=p.name.toUpperCase();
-  $("#brandSub").textContent=S.parties[S.partyIdx].name+" · mandat "+S.term;
+  var meTop=(typeof mpMe==="function"&&typeof MP!=="undefined"&&MP.room)?mpMe():null;
+  $("#brandSub").textContent=S.parties[S.partyIdx].name+" · mandat "+S.term
+    +(meTop?" · 👤 "+meTop.pseudo:"");
   $("#dateMain").textContent=MONTHS[S.month];
   $("#dateYear").textContent=S.year+" · mois "+(S.turn+1)+"/120";
   var stats=[
@@ -13219,10 +12583,12 @@ function renderInspector(){
     :S.wars.some(function(w){return (w.a===S.player&&w.b===id)||(w.b===S.player&&w.a===id)})?"⚔️ En guerre contre vous"
     :S.sanctions.indexOf(id)>=0?"🚫 Sous vos sanctions":c.bloc;
   var foreign=(c.owner&&c.owner!==S.player&&typeof v95ForeignEntry==="function")?v95ForeignEntry(id):null;
-  el.innerHTML='<div class="row"><h3>'+flag(c.iso)+' '+esc(typeof v95DisplayName==="function"?v95DisplayName(id):c.name)+'</h3><div class="spacer"></div>' 
+  var humI=(typeof mpHumanOf==="function")?mpHumanOf(id):null;
+  el.innerHTML='<div class="row"><h3>'+(humI?mpAvatarHtml(humI)+" ":"")+flag(c.iso)+' '+esc(typeof v95DisplayName==="function"?v95DisplayName(id):c.name)+mpBadgeHtml(id)+'</h3><div class="spacer"></div>' 
     +'<button id="inspClose" style="width:32px;height:32px;border:1px solid var(--line);border-radius:9px;color:var(--mut)" aria-label="Fermer">✕</button></div>'
     +'<div class="cap">Capitale : '+esc(c.capital)
-    +(c.owner?' · Administration de '+esc(C[c.owner].name):' · Dirigeant : '+esc(c.leader))
+    +(c.owner?' · Administration de '+esc(C[c.owner].name)
+      :' · Dirigeant : '+(humI?'👤 <b style="color:var(--txt)">'+esc(humI.pseudo)+'</b> (joueur humain, '+(humI.online?'en ligne':'absent — IA temporaire')+')':esc(c.leader)))
     +'<br>'+esc(status)
     +(c.nuke?' · ☢️ Puissance nucléaire':'')+'</div>'
     +'<div class="grid3">'
@@ -13233,8 +12599,10 @@ function renderInspector(){
     +'<div style="margin-top:11px"><div class="row" style="font-size:12.5px"><b>Relations avec vous</b>'
     +'<div class="spacer"></div><span style="color:var(--mut)">'+relLabel(r)+' ('+signed(r)+')</span></div>'
     +'<div class="relBar"><i style="left:'+clamp((r+100)/2,1,99)+'%"></i></div>'
-    +'<div class="note">Doctrine IA estimée : <b style="color:var(--txt)">'+PERSONA_INFO[c.persona][0]+'</b> — '
-    +PERSONA_INFO[c.persona][1]+(c.spied>0?' <span class="warn">Renseignements frais : stabilité '+fmt(c.stab)+'/100.</span>':"")+'</div></div>'
+    +'<div class="note">'+(humI?mpDoctrineHtml(id)
+      :'Doctrine IA estimée : <b style="color:var(--txt)">'+PERSONA_INFO[c.persona][0]+'</b> — '
+      +PERSONA_INFO[c.persona][1])
+    +(c.spied>0?' <span class="warn">Renseignements frais : stabilité '+fmt(c.stab)+'/100.</span>':"")+'</div></div>'
     +(foreign?'<div class="note" style="margin-top:10px">🏴 <b style="color:var(--txt)">'+esc(c.name)
       +' n\'existe plus comme État indépendant.</b> Impossible de lui donner ou vendre du matériel, '
       +'de signer un accord ou de l\'espionner directement : tout passe par '+esc(C[c.owner].name)
@@ -13345,7 +12713,7 @@ function panelOverview(){
   var myIdx=top.indexOf(S.player);
   var rankHtml=top.map(function(id,i){
     return '<div class="rankRow'+(id===S.player?" me":"")+'"><span class="rk">'+(i+1)+'</span>'
-      +'<span>'+flag(C[id].iso)+' '+esc(C[id].name)+'</span>'
+      +'<span>'+flag(C[id].iso)+' '+esc(C[id].name)+esc(mpSuffix(id))+'</span>'
       +'<span class="sc">'+fmt(powerScore(id),1)+'</span></div>'}).join("");
   if(myIdx<0)rankHtml+='<div class="rankRow me"><span class="rk">'+rank+'</span><span>'
     +flag(p.iso)+' '+esc(p.name)+' (vous)</span><span class="sc">'+fmt(powerScore(S.player),1)+'</span></div>';
@@ -13708,7 +13076,9 @@ function targetPicker(current){
     .sort(function(a,b){return C[b].gdp-C[a].gdp});
   return '<select id="targetSelect" aria-label="Choisir un pays cible">'
     +ids.map(function(id){
+      var h=mpHumanOf(id);
       return '<option value="'+id+'"'+(id===current?" selected":"")+'>'+flag(C[id].iso)+' '+esc(C[id].name)
+        +(h?' — 👤 Dirigeant : '+esc(h.pseudo)+' ('+(h.online?'en ligne':'absent')+')':'')
         +' — relations '+signed(rel(S.player,id))+'</option>'}).join("")+'</select>';
 }
 function panelDiplo(){
@@ -13739,20 +13109,25 @@ function panelDiplo(){
       +'<span class="cost"'+(danger?' style="color:var(--red)"':"")+'>'+cost+'</span></button>';
   }
   var allies=S.alliances.length?S.alliances.map(function(id){
-    return '<span class="chip on">'+flag(C[id].iso)+' '+esc(C[id].name)
+    return '<span class="chip on">'+flag(C[id].iso)+' '+esc(C[id].name)+esc(mpSuffix(id))
       +' <button data-break="alliance:'+id+'" aria-label="Rompre le pacte avec '+esc(C[id].name)
       +'" style="margin-left:5px;color:var(--red);font-weight:900;min-width:28px;min-height:28px">✕</button></span>'}).join(" ")
     :'<span class="note">Aucun allié pour l\'instant. Visez des pays amis (+38 de relations minimum).</span>';
   var trades=S.trade.length?S.trade.map(function(id){
-    return '<span class="chip">'+flag(C[id].iso)+' '+esc(C[id].name)
+    return '<span class="chip">'+flag(C[id].iso)+' '+esc(C[id].name)+esc(mpSuffix(id))
       +' <button data-break="trade:'+id+'" aria-label="Rompre l\'accord commercial avec '+esc(C[id].name)
       +'" style="margin-left:5px;color:var(--red);font-weight:900;min-width:28px;min-height:28px">✕</button></span>'}).join(" ")
     :'<span class="note">Aucun accord commercial.</span>';
+  var humD=mpHumanOf(target);
   return '<div class="secT">🎯 Pays ciblé — ou cliquez sur la carte</div>'+targetPicker(target)
-    +'<div class="card" style="margin-top:11px"><div class="row"><b style="font-size:16px">'+flag(t.iso)+' '+esc(t.name)+'</b>'
+    +'<div class="card" style="margin-top:11px"><div class="row"><b style="font-size:16px">'
+    +(humD?mpAvatarHtml(humD,true)+" ":"")+flag(t.iso)+' '+esc(t.name)+mpBadgeHtml(target)+'</b>'
     +'<div class="spacer"></div><span class="note">'+esc(t.bloc)+'</span></div>'
-    +'<div class="note" style="margin-top:3px">Dirigeant : '+esc(t.leader)+' · Doctrine IA : <b style="color:var(--txt)">'
-    +PERSONA_INFO[t.persona][0]+'</b> · PIB '+fmtMd(t.gdp)+' · Armée '+fmt(t.mil)+'/100'+(t.nuke?" · ☢️ nucléaire":"")+'</div>'
+    +'<div class="note" style="margin-top:3px">Capitale : '+esc(t.capital)+' · Dirigeant : '
+    +(humD?'👤 <b style="color:var(--txt)">'+esc(humD.pseudo)+'</b> (joueur humain, '+(humD.online?'en ligne':'absent — IA temporaire')+')':esc(t.leader))
+    +(humD?'':' · Doctrine IA : <b style="color:var(--txt)">'+PERSONA_INFO[t.persona][0]+'</b>')
+    +' · PIB '+fmtMd(t.gdp)+' · Armée '+fmt(t.mil)+'/100'+(t.nuke?" · ☢️ nucléaire":"")+'</div>'
+    +(humD?'<div class="note" style="margin-top:3px">'+mpDoctrineHtml(target)+'</div>':"")
     +'<div class="row" style="font-size:12.5px;margin-top:9px"><b>Relations</b><div class="spacer"></div>'
     +'<span style="color:var(--mut)">'+relLabel(r)+' ('+signed(r)+')</span></div>'
     +'<div class="relBar"><i style="left:'+clamp((r+100)/2,1,99)+'%"></i></div></div>'
@@ -13792,7 +13167,8 @@ function spyV7Html(){
     .sort(function(x,y){return rel(S.player,x)-rel(S.player,y)}).slice(0,5);
   var rows=rivals.map(function(id){
     var c=C[id];
-    return '<div class="kv"><span>'+flag(c.iso)+' '+esc(c.name)+' · '+PERSONA_INFO[c.persona][0]+'</span>'
+      return '<div class="kv"><span>'+flag(c.iso)+' '+esc(c.name)+esc(mpSuffix(id))
+        +(mpHumanOf(id)?'':' · '+PERSONA_INFO[c.persona][0])+'</span>'
       +'<b>relations '+signed(rel(S.player,id))+' · armée '+fmt(c.mil)
       +(c.spied>0?' · <span class="warn">renseignements frais</span>':"")+'</b></div>'}).join("");
   return '<div class="grid2" style="margin-top:12px">'
@@ -13827,6 +13203,7 @@ function panelSpy(){
     +'<button class="btn sm" id="counterBtn" '+(S.ap<1?"disabled":"")+'>🛡️ Renforcer le contre-espionnage (1 ⚡)</button></div>'
     +'<div class="secT">🎯 Cible — ou cliquez sur la carte</div>'+targetPicker(target)
     +'<p class="note" style="margin:9px 0">Cible : <b style="color:var(--txt)">'+flag(t.iso)+' '+esc(t.name)+'</b>'
+    +' · dirigeant : '+esc(leaderOf(target))+esc(mpHumanOf(target)?' (joueur humain)':'')
     +' · technologie '+fmt(t.tech)+'/100 · relations '+signed(rel(S.player,target))
     +'. Un échec peut coûter un agent et un scandale diplomatique.</p>'
     +missions
@@ -14520,7 +13897,7 @@ function v101WorldWarsTick(){
     if(rel(id,chosen.a)>42)addRel(id,chosen.b,-5);
   });
   pushNews("Conflit","⚔️",A.name+" entre en guerre contre "+B.name+" !",
-    "Offensive à l'aube, frappes sur les dépôts et colonnes blindées aux frontières. "+A.leader+" parle de « sécurité nationale », "+B.capital+" appelle ses alliés et la communauté internationale. Réfugiés, sanctions et hausse de l'énergie sont attendus.",3);
+    "Offensive à l'aube, frappes sur les dépôts et colonnes blindées aux frontières. "+leaderOf(chosen.a)+" parle de « sécurité nationale », "+B.capital+" appelle ses alliés et la communauté internationale. Réfugiés, sanctions et hausse de l'énergie sont attendus.",3);
   toast("⚔️ Nouvelle guerre sur la carte",A.name+" contre "+B.name+" — suivez le front en rouge sur la carte.","bad");
 }
 /* ---------- Menaces et attaques contre le joueur ---------- */
@@ -14565,7 +13942,7 @@ function v101ThreatsTick(){
       t.warnedTurn=S.turn;
       pushNews("Défense",t.level>=68?"🚨":"⚠️",
         (t.level>=68?"Alerte maximale : ":"Montée des tensions avec ")+c.name,
-        "Vos services ("+intel+") signalent mobilisations, exercices près des voies d'approche et discours hostiles de "+c.leader+". Niveau de menace estimé : "+fmt(t.level)+"/100. Diplomatie, alliances, mobilisation et alerte peuvent faire reculer l'agresseur — onglet Diplomatie.",t.level>=68?3:2);
+        "Vos services ("+intel+") signalent mobilisations, exercices près des voies d'approche et discours hostiles de "+leaderOf(id)+". Niveau de menace estimé : "+fmt(t.level)+"/100. Diplomatie, alliances, mobilisation et alerte peuvent faire reculer l'agresseur — onglet Diplomatie.",t.level>=68?3:2);
       if(t.level>=62)toast("🚨 Menace d'attaque : "+c.name,
         "Niveau "+fmt(t.level)+"/100. Ouvrez Diplomatie pour désamorcer ou préparer la défense.","bad");
     }
@@ -14586,7 +13963,7 @@ function v101ThreatsTick(){
       v.mobilization.support=clamp(v.mobilization.support+14,0,100);
       v.mobilization.alert=Math.max(v.mobilization.alert,3);
       pushNews("Conflit","🚨",C[id2].name+" attaque "+C[S.player].name+" !",
-        "Frappes et offensive terrestre à l'aube : "+C[id2].leader+" a choisi la guerre. La population se mobilise, les alliés sont appelés, l'état-major demande des ordres immédiats.",3);
+        "Frappes et offensive terrestre à l'aube : "+leaderOf(id2)+" a choisi la guerre. La population se mobilise, les alliés sont appelés, l'état-major demande des ordres immédiats.",3);
       queueModal({sfx:"war",over:"Agression",priority:"critical",key:"v101-attack-"+id2+"-"+S.turn,
         title:"🚨 "+C[id2].name+" vous attaque !",
         body:"L'attaque que vos services redoutaient a commencé. Front ouvert, alertes dans les grandes villes, volontaires devant les casernes.\n\nVos alliés ("+(S.alliances.length?S.alliances.map(function(x){return C[x].name}).join(", "):"aucun pacte signé")+") peuvent fournir armes, renseignement et couverture. Votre mobilisation actuelle : "+fmt(v.mobilization.level)+"/100, soutien de la rue : "+fmt(v.mobilization.support)+"/100.",
@@ -14678,7 +14055,7 @@ function v101HelpModal(offer){
   queueModal({sfx:"event",over:"Appel à l'aide militaire",priority:"major",
     key:"v101-help-"+offer.country+"-"+offer.turn,
     title:"📞 "+c.name+" vous appelle à l'aide",
-    body:c.leader+" vous appelle en urgence : "+offer.enemy+" gagnent du terrain, des villes tombent et l'armée de "+c.name+" recule (stabilité "+fmt(c.stab)+"/100, urgence "+fmt(offer.urgency)+"/100).\n\n"
+    body:leaderOf(offer.country)+" vous appelle en urgence : "+offer.enemy+" gagnent du terrain, des villes tombent et l'armée de "+c.name+" recule (stabilité "+fmt(c.stab)+"/100, urgence "+fmt(offer.urgency)+"/100).\n\n"
       +"Comme en Afghanistan autrefois, on vous demande une intervention extérieure : protéger la capitale, former l'armée locale, frapper les insurgés et stabiliser le pays. Mandat, pertes, coût et opinion publique seront à assumer — mais un succès fera de "+c.name+" un allié fidèle.",
     choices:[
       {t:"🪖 Déployer une force expéditionnaire (mandat 12 mois)",
@@ -14794,7 +14171,7 @@ function v101HelpTick(){
   v.pendingHelp=offer;
   v.nextHelpTurn=S.turn+irnd(9,16);
   pushNews("Diplomatie","📞",C[offer.country].name+" demande une intervention",
-    C[offer.country].leader+" appelle "+C[S.player].capital+" à l'aide contre "+offer.enemy+". Répondez dans la fenêtre de décision ou les onglets Armée / Diplomatie.",3);
+    leaderOf(offer.country)+" appelle "+C[S.player].capital+" à l'aide contre "+offer.enemy+". Répondez dans la fenêtre de décision ou les onglets Armée / Diplomatie.",3);
   v101HelpModal(offer);
 }
 function v101ProposeHelp(id){
@@ -14830,7 +14207,7 @@ function v101WithdrawMission(country){
          addRel(country,S.player,-10);
          S.ind.popu=clamp(S.ind.popu+(ms.opinion<50?2:-2),2,96);
          pushNews("Conflit","↩️","Retrait de "+C[country].name,
-           "Vos derniers soldats quittent le pays. "+C[country].leader+" dénonce un abandon, vos familles respirent.",2);
+           "Vos derniers soldats quittent le pays. "+leaderOf(country)+" dénonce un abandon, vos familles respirent.",2);
          renderAll();autosave();
        }},
       {t:"🪖 Non, terminer le mandat",s:"La mission continue jusqu'à son terme ou la stabilisation.",
@@ -14950,7 +14327,7 @@ var V101_ACTIONS=[
  {k:"carteConflits",panel:"news",ic:"🗺️",n:"Point carte : tous les conflits en cours",ap:1,costPct:0.01,cd:3,
   s:"Résumé clair des fronts, menaces et missions pour décider sans rater une guerre.",
   fn:function(){var v=ensureV101();
-    var fronts=S.wars.map(function(w){return C[w.a].name+" ⚔️ "+C[w.b].name}).join(" · ");
+    var fronts=S.wars.map(function(w){return C[w.a].name+mpSuffix(w.a)+" ⚔️ "+C[w.b].name+mpSuffix(w.b)}).join(" · ");
     return fronts?("Fronts actifs : "+fronts+"."):"Aucune guerre active ce mois-ci, mais le scénario « "+v.scenario.label+" » peut basculer."}}
 ];
 function doV101Action(spec){
@@ -14990,7 +14367,8 @@ function v101WarListHtml(){
   if(!S.wars.length)return '<p class="note">Aucune guerre active ce mois-ci. Le scénario de la partie peut changer la donne : surveillez les menaces dans Diplomatie.</p>';
   return S.wars.map(function(w){
     var mine=w.a===S.player||w.b===S.player;
-    return '<div class="kv"><span>'+(mine?"🚨":"⚔️")+' '+esc(C[w.a].name)+' → '+esc(C[w.b].name)+'</span>'
+    return '<div class="kv"><span>'+(mine?"🚨":"⚔️")+' '+esc(C[w.a].name)+esc(mpSuffix(w.a))
+      +' → '+esc(C[w.b].name)+esc(mpSuffix(w.b))+'</span>'
       +'<b>'+(w.months||0)+' mois · front '+(w.score>8?"avantage "+esc(C[w.a].name):w.score<-8?"avantage "+esc(C[w.b].name):"équilibré")+'</b></div>';
   }).join("");
 }
@@ -15000,7 +14378,7 @@ function v101PendingHelpHtml(){
   var c=C[o.country];
   return '<div class="alertCard" style="border-color:rgba(240,201,121,.65);background:rgba(120,86,20,.20)">'
     +'<div class="t" style="color:var(--gold2)">📞 Appel à l\'aide : '+flag(c.iso)+' '+esc(c.name)+'</div>'
-    +'<p class="note" style="margin:4px 0 9px">'+esc(c.leader)+' demande votre aide contre <b style="color:var(--txt)">'
+    +'<p class="note" style="margin:4px 0 9px">'+esc(leaderOf(o.country))+' demande votre aide contre <b style="color:var(--txt)">'
     +esc(o.enemy)+'</b> (urgence '+fmt(o.urgency)+'/100, stabilité '+fmt(c.stab)+'/100). Choisissez le format de l\'intervention, type OPEX.</p>'
     +'<div class="row" style="gap:7px;flex-wrap:wrap">'
     +'<button class="btn sm primary" data-v101="help:full" style="min-height:44px">🪖 Déployer (12 mois)</button>'
@@ -15051,10 +14429,13 @@ function v101ThreatsHtml(){
     var c=C[id],lvl=v.threats[id].level;
     return '<div class="card" style="margin-bottom:9px"><div class="l">'
       +(lvl>=68?"🚨 Menace très élevée":lvl>=52?"⚠️ Menace élevée":"👀 À surveiller")+'</div>'
-      +'<div class="v" style="font-size:17px">'+flag(c.iso)+' '+esc(c.name)+' — '+fmt(lvl)+'/100</div>'
+      +'<div class="v" style="font-size:17px">'+flag(c.iso)+' '+esc(c.name)+esc(mpSuffix(id))+' — '+fmt(lvl)+'/100</div>'
       +'<div class="bar '+(lvl>=62?"red":lvl>=46?"gold":"")+'"><i style="width:'+clamp(lvl,0,100)+'%"></i></div>'
-      +'<div class="d">Relations '+signed(rel(S.player,id))+' · armée '+fmt(c.mil)+'/100 · doctrine '
-      +esc((PERSONA_INFO[c.persona]||[c.persona])[0])+'. Une attaque reste aléatoire : désamorcer, dissuader ou sanctionner change les probabilités.</div>'
+      +'<div class="d">Dirigeant : '+esc(leaderOf(id))
+      +(mpHumanOf(id)?' (joueur humain, '+(mpHumanOf(id).online?'en ligne':'absent')+')':'')
+      +' · relations '+signed(rel(S.player,id))+' · armée '+fmt(c.mil)+'/100'
+      +(mpHumanOf(id)?'':' · doctrine '+esc((PERSONA_INFO[c.persona]||[c.persona])[0]))
+      +'. Une attaque reste aléatoire : désamorcer, dissuader ou sanctionner change les probabilités.</div>'
       +'<div class="row" style="gap:7px;flex-wrap:wrap;margin-top:8px">'
       +'<button class="btn sm primary" data-v101="threat:'+id+':calm" style="min-height:42px">🕊️ Désamorcer (1 ⚡)</button>'
       +'<button class="btn sm" data-v101="threat:'+id+':border" style="min-height:42px">🛡️ Renforcer la frontière (1 ⚡)</button>'
@@ -16544,27 +15925,26 @@ document.addEventListener("DOMContentLoaded",function(){
 });
 
 /* ============================================================
-   v10.5 — Multijoueur Supabase, matchmaking automatique,
+   v10.5 — Multijoueur en ligne, matchmaking automatique,
    15 joueurs maximum par monde, aucun code de salon.
-   URL + clé publishable officielles intégrées par défaut (la clé
-   publishable est publique par design, les règles RLS protègent
-   les données) : les joueurs n'ont rien à coller. Les champs de
-   l'écran Multi restent avancés/optionnels pour changer de projet.
+   La connexion au serveur du jeu est intégrée au code et n'est
+   jamais affichée aux joueurs : aucun champ, aucun guide,
+   aucune information technique dans l'interface.
    « Rechercher une partie » place le joueur dans le monde public
    non plein où il y a le plus de personnes ; si tous les mondes
    sont pleins, un nouveau monde s'ouvre et se remplit à son tour.
-   Le jeu reste sur GitHub / itch.io. Supabase garde seulement
-   mondes, joueurs, actions, messages et état partagé versionné.
-   Accès uniquement par fonctions RPC contrôlées (voir le SQL
-   intégré à l'écran Multi) : aucune écriture directe dans les
-   tables, donc pas de modification des chiffres des autres.
+   Personnalisation : chaque pays gouverné par un humain affiche
+   le pseudo de son joueur partout (carte, fiche, diplomatie,
+   guerre, tchat, actualités, notifications), avec sa couleur,
+   son avatar à initiales et son statut en ligne / absent.
    Sauvegardes solo inchangées (mêmes clés souverain.v7.*) :
    une partie multi n'écrase jamais la sauvegarde solo.
    ============================================================ */
 var MP={room:null,players:[],actions:[],messages:[],demo:false,inGame:false,
   timer:null,syncing:false,applied:{},lastMsgId:0,armedAction:null,armedAt:0,
-  targetSig:"",announcedStart:false,busy:false,pendingMatch:null,knownPlayers:null};
-var MP_CFG_KEY="souverain.v105.supabase";
+  targetSig:"",announcedStart:false,busy:false,pendingMatch:null,knownPlayers:null,
+  presence:{},playersSig:""};
+var MP_CFG_KEY="souverain.v105.multi";
 var MP_DEFAULT_URL="https://btmdkbrlbzsjoqcfdivv.supabase.co";
 var MP_DEFAULT_KEY="sb_publishable_W3LKdOHO-oHiOEx0u9wkVw_zTq7nOjU";
 var MP_CLIENT_KEY="souverain.v105.clientId";
@@ -16599,68 +15979,20 @@ function mpClientId(){
   return id;
 }
 function mpConfig(){
-  /* Configuration officielle intégrée par défaut : les joueurs n'ont
-     rien à coller. Un changement avancé enregistré sur cet appareil
-     (champs optionnels de l'écran Multi) remplace ces valeurs,
-     seulement s'il est non vide : une ancienne configuration vide
-     sauvegardée avant cette version ne casse rien. */
+  /* Connexion intégrée au jeu, jamais affichée. Seul le pseudo du
+     joueur est mémorisé sur cet appareil pour le pré-remplir. */
   var cfg={url:MP_DEFAULT_URL,key:MP_DEFAULT_KEY,pseudo:""};
   try{var raw=window.localStorage.getItem(MP_CFG_KEY);
-    if(raw){var p=JSON.parse(raw);if(p){
-      if(p.url)cfg.url=p.url;
-      if(p.key)cfg.key=p.key;
-      if(p.pseudo)cfg.pseudo=p.pseudo;
-    }}}catch(e){}
-  var u=mpEl("mpUrl"),k=mpEl("mpKey"),ps=mpEl("mpPseudo");
-  if(u&&u.value.trim())cfg.url=u.value.trim();
-  if(k&&k.value.trim())cfg.key=k.value.trim();
+    if(raw){var p=JSON.parse(raw);if(p&&p.pseudo)cfg.pseudo=p.pseudo}}catch(e){}
+  var ps=mpEl("mpPseudo");
   if(ps&&ps.value.trim())cfg.pseudo=ps.value.trim();
-  cfg.url=cfg.url.replace(/\/+$/,"");
   return cfg;
 }
 function mpSaveConfig(silent){
   var cfg=mpConfig();
-  /* On ne stocke que l'écart par rapport à la configuration
-     officielle intégrée : si les valeurs par défaut changent dans
-     une future version, cet appareil suivra automatiquement. */
-  var stored={url:cfg.url===MP_DEFAULT_URL?"":cfg.url,
-    key:cfg.key===MP_DEFAULT_KEY?"":cfg.key,pseudo:cfg.pseudo};
-  try{window.localStorage.setItem(MP_CFG_KEY,JSON.stringify(stored))}catch(e){}
-  if(!silent)mpStatus(cfg.url===MP_DEFAULT_URL&&cfg.key===MP_DEFAULT_KEY
-    ?"✅ Configuration officielle : elle est déjà intégrée au jeu, les joueurs n'ont rien à coller."
-    :"💾 Configuration avancée enregistrée sur cet appareil seulement. "
-      +"Le bouton ↩️ Revenir à la configuration officielle remet les valeurs intégrées au jeu.","ok");
-  return cfg;
-}
-function mpResetConfig(){
-  var pseudo=(mpEl("mpPseudo")&&mpEl("mpPseudo").value.trim())||mpConfig().pseudo;
   try{window.localStorage.setItem(MP_CFG_KEY,
-    JSON.stringify({url:"",key:"",pseudo:pseudo}))}catch(e){}
-  if(mpEl("mpUrl"))mpEl("mpUrl").value=MP_DEFAULT_URL;
-  if(mpEl("mpKey"))mpEl("mpKey").value=MP_DEFAULT_KEY;
-  mpStatus("↩️ Configuration officielle remise : URL et clé publique intégrées au jeu, "
-    +"rien à coller. Appuie sur Tester la connexion ou Rechercher une partie.","ok");
-}
-function mpKeyProblem(key){
-  if(!key)return "La clé publique est vide : appuie sur ↩️ Revenir à la configuration officielle, ou colle une clé anon / publishable (avancé).";
-  if(key.indexOf("sb_secret_")===0||/service[_-]?role/i.test(key))
-    return "⛔ C'est une clé secrète / service_role : ne la mets jamais dans le jeu. "
-      +"Utilise la clé publique anon / publishable (Project Settings → API).";
-  if(key.indexOf("eyJ")===0){
-    try{
-      var payload=JSON.parse(atob(key.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));
-      if(payload&&payload.role&&payload.role!=="anon")
-        return "⛔ Cette clé a le rôle « "+payload.role+" », pas « anon ». "
-          +"Ne mets jamais la clé service_role dans le jeu : prends la clé publique anon / publishable.";
-    }catch(e){}
-  }
-  return "";
-}
-function mpConfigProblem(cfg){
-  if(!cfg.url)return "L'URL Supabase est vide : appuie sur ↩️ Revenir à la configuration officielle, ou colle une URL https://xxxx.supabase.co (avancé).";
-  if(!/^https:\/\/[^\s]+\.[^\s]+$/.test(cfg.url))
-    return "L'URL Supabase doit commencer par https:// et ressembler à https://xxxxxxxx.supabase.co";
-  return mpKeyProblem(cfg.key);
+    JSON.stringify({pseudo:cfg.pseudo}))}catch(e){}
+  return cfg;
 }
 function mpErrorFr(err){
   var m=String((err&&err.message)||err||"Erreur inconnue");
@@ -16677,30 +16009,20 @@ function mpErrorFr(err){
     PARTIE_DEJA_LANCEE:"La partie est déjà lancée : on ne change plus de pays.",
     PARTIE_PAS_LANCEE:"La partie n'est pas encore lancée : elle démarrera automatiquement dès 2 joueurs prêts.",
     PAS_TOUT_LE_MONDE_PRET:"Pas encore : tous les joueurs en ligne doivent appuyer sur « Prêt pour le mois suivant » (l'hôte peut aussi forcer).",
-    ACTION_INTERDITE:"Action refusée par Supabase : type d'action non autorisé.",
+    ACTION_INTERDITE:"Action refusée : ce type d'action n'est pas autorisé.",
     CIBLE_INVALIDE:"Cible invalide : choisis un autre pays que le tien.",
     MESSAGE_VIDE:"Message vide."
   };
   for(var k in map)if(m.indexOf(k)>=0)return map[k];
   if(/Failed to fetch|NetworkError|Load failed/i.test(m))
-    return "Connexion impossible : vérifie ta connexion Internet, et que le projet Supabase officiel n'est pas en pause (le projet gratuit se met en pause après environ 7 jours sans activité : Liam peut le relancer depuis le tableau de bord Supabase). Si tu as modifié les champs avancés, reviens à la configuration officielle.";
-  if(/PGRST202|Could not find the function|404/i.test(m))
-    return "Supabase répond, mais les fonctions Souverain sont introuvables : le SQL v10.5 n'a pas encore été exécuté sur ce projet.\n"
-      +"Liam, fais ceci une seule fois :\n"
-      +"1) Va sur supabase.com et ouvre ton projet Souverain.\n"
-      +"2) Menu de gauche : SQL Editor (éditeur SQL), puis New query (nouvelle requête).\n"
-      +"3) Ici, appuie sur 📋 Copier le SQL complet (en bas de cet écran), puis colle tout dans l'éditeur, sans rien supprimer : les lignes -- sont des commentaires, et souverain_matchmake est la fonction de matchmaking, indispensable.\n"
-      +"4) Clique Run (exécuter) et attends la fin.\n"
-      +"5) Reviens ici et appuie sur 🔌 Tester la connexion.\n"
-      +"Si tu avais collé un ancien SQL, recolle celui-ci par-dessus, il met tout à jour. Les joueurs, eux, n'ont rien à faire : la configuration est déjà dans le jeu.";
-  if(/401|403|Invalid API key|JWT/i.test(m))
-    return "Clé refusée par Supabase. Si tu as modifié les champs avancés, appuie sur ↩️ Revenir à la configuration officielle. Sinon, vérifie que c'est bien la clé publique anon / publishable de ce projet (Project Settings → API), jamais la clé service_role / secret.";
-  return m;
+    return "Connexion impossible : vérifie ta connexion Internet, puis réessaie.";
+  if(/PGRST202|Could not find the function|404|401|403|Invalid API key|JWT/i.test(m))
+    return "Le multijoueur est temporairement indisponible : réessaie dans quelques minutes.";
+  return "Une erreur est survenue : réessaie dans un instant.";
 }
 function mpRpc(name,params){
   if(MP.demo)return mpDemoRpc(name,params||{});
-  var cfg=mpConfig(),prob=mpConfigProblem(cfg);
-  if(prob)return Promise.reject(new Error(prob));
+  var cfg=mpConfig();
   var headers={"apikey":cfg.key,"Content-Type":"application/json"};
   if(cfg.key.indexOf("eyJ")===0)headers["Authorization"]="Bearer "+cfg.key;
   return fetch(cfg.url+"/rest/v1/rpc/"+name,{
@@ -16715,6 +16037,61 @@ function mpRpc(name,params){
       return data;
     });
   });
+}
+/* ---------- Identité des joueurs humains ----------
+   Dès qu'un joueur gouverne un pays, son pseudo remplace le
+   dirigeant générique partout : carte, fiche, diplomatie,
+   guerre, tchat, actualités, notifications. */
+var MP_PLAYER_COLORS=["#2e9e8f","#c9553e","#7a5fd0","#3e7fc9","#c94f7c",
+  "#5da244","#d08a2d","#4fb3c9","#a34fc9","#c9b458","#4f6fd0","#c96a4f",
+  "#3ec97f","#d04f5f","#8a9e3e"];
+function mpHumanOf(id){
+  if(!id||typeof MP==="undefined"||!MP.room||!MP.players)return null;
+  for(var i=0;i<MP.players.length;i++)
+    if(MP.players[i].country_id===id)return MP.players[i];
+  return null;
+}
+function mpPlayerColor(p){
+  var str=String((p&&p.pseudo)||"")+"|"+String((p&&p.country_id)||"");
+  var h=0;for(var i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;
+  return MP_PLAYER_COLORS[h%MP_PLAYER_COLORS.length];
+}
+function mpInitials(pseudo){
+  var parts=String(pseudo||"?").replace(/\(démo\)/gi,"").trim().split(/[^\p{L}\p{N}]+/u)
+    .filter(function(x){return x});
+  if(!parts.length)return "?";
+  if(parts.length===1)return parts[0].slice(0,2).toUpperCase();
+  return (parts[0][0]+parts[1][0]).toUpperCase();
+}
+function mpPresenceTxt(p){return p&&p.online?"en ligne":"absent — IA temporaire"}
+function leaderOf(id){
+  var h=mpHumanOf(id);
+  if(h)return h.pseudo;
+  return (typeof C!=="undefined"&&C&&C[id])?C[id].leader:"";
+}
+function mpSuffix(id){
+  var h=mpHumanOf(id);
+  return h?" (👤 "+h.pseudo+")":"";
+}
+function mpAvatarHtml(p,small){
+  if(!p)return "";
+  return '<span class="mpAvatar'+(small?" sm":"")+'" style="background:'
+    +mpPlayerColor(p)+'" aria-hidden="true">'+esc(mpInitials(p.pseudo))+"</span>";
+}
+function mpBadgeHtml(id){
+  var h=mpHumanOf(id);if(!h)return "";
+  return ' <span class="mpBadge'+(h.online?"":" off")+'" style="border-color:'
+    +mpPlayerColor(h)+'">👤 Joueur · '+esc(h.pseudo)
+    +(h.is_me?" (toi)":"")+" · "+(h.online?"en ligne":"absent")+"</span>";
+}
+function mpDoctrineHtml(id){
+  var h=mpHumanOf(id);
+  if(!h)return null;
+  return h.online
+    ?"👤 <b style=\"color:var(--txt)\">Joueur humain en direct</b> : "
+      +esc(h.pseudo)+" prend lui-même les décisions de ce pays."
+    :"👤 <b style=\"color:var(--txt)\">Joueur humain absent</b> : "
+      +esc(h.pseudo)+" est hors ligne, son pays est piloté par l'IA temporaire en attendant son retour.";
 }
 function mpCountryName(id){
   if(C&&C[id])return C[id].name;
@@ -16738,9 +16115,11 @@ function mpFillCountries(sel,selected,taken){
     return ta-tb||C[a].name.localeCompare(C[b].name,"fr")});
   sel.innerHTML=ids.map(function(id){
     var isTaken=takenSet[id]&&id!==selected;
+    var holder=isTaken?mpHumanOf(id):null;
     return '<option value="'+id+'"'+(id===selected?" selected":"")
       +(isTaken?" disabled":"")+'>'
-      +flag(C[id].iso)+" "+esc(C[id].name)+(isTaken?" — pris":"")+"</option>"}).join("");
+      +flag(C[id].iso)+" "+esc(C[id].name)
+      +(isTaken?" — pris"+(holder?" par 👤 "+esc(holder.pseudo):""):"")+"</option>"}).join("");
   if(selected&&C[selected])sel.value=selected;
 }
 function mpWorldName(){return (MP.room&&MP.room.name)||"Monde public"}
@@ -16760,14 +16139,19 @@ function mpFillTargets(){
   sel.innerHTML=ids.map(function(id){
     var h=humans[id];
     return '<option value="'+id+'">'+flag(C[id].iso)+" "+esc(C[id].name)
-      +(h?" 👤 "+esc(h.pseudo)+(h.online?" (en ligne)":" (absent, IA temporaire)"):"")
+      +(h?" — 👤 Dirigeant : "+esc(h.pseudo)+(h.online?" (en ligne)":" (absent, IA temporaire)"):"")
       +"</option>"}).join("");
   if(keep&&C[keep]&&(!me||keep!==me.country_id))sel.value=keep;
 }
+function mpActorLabel(countryId){
+  var h=mpHumanOf(countryId);
+  if(h)return "👤 "+h.pseudo+" ("+mpCountryFlag(countryId)+" "+mpCountryName(countryId)+")";
+  return mpCountryFlag(countryId)+" "+mpCountryName(countryId);
+}
 function mpActionText(a){
-  var actor=mpCountryFlag(a.actor_country)+" "+mpCountryName(a.actor_country);
+  var actor=mpActorLabel(a.actor_country);
   var label=MP_ACTION_LABELS[a.type]||a.type;
-  var target=a.target_country?(" "+mpCountryFlag(a.target_country)+" "+mpCountryName(a.target_country)):"";
+  var target=a.target_country?(" "+mpActorLabel(a.target_country)):"";
   var extra=(a.payload&&a.payload.text)?(" : « "+a.payload.text+" »"):"";
   var kind=(a.type==="break_pact"&&a.payload&&a.payload.kind==="trade")?" (accord commercial)":"";
   return actor+" "+label+target+kind+extra;
@@ -16796,15 +16180,22 @@ function mpRenderRoom(){
         +(me&&me.is_host?", ou lance-la maintenant sans attendre":"")+". ")
     +"<b style=\"color:var(--txt)\">"+MP.players.length+"/"+cap+" joueurs humains</b>, "+online+" en ligne"
     +(r.status==="playing"?", "+ready+" prêt(s) pour le mois suivant":"")
-    +". Mois commun : <b style=\"color:var(--txt)\">"+r.month+"</b> · version d'état partagée : "
-    +"<b style=\"color:var(--txt)\">v"+r.state_version+"</b>. Les "+(168-MP.players.length)
-    +" autres pays sont pilotés par l'IA. Synchronisation toutes les 3 secondes.";
+    +". Mois commun : <b style=\"color:var(--txt)\">"+r.month+"</b>. Les "+(168-MP.players.length)
+    +" autres pays sont pilotés par l'IA. Chaque pays humain affiche le pseudo de son joueur sur la carte.";
   mpEl("mpCount").textContent="("+MP.players.length+"/"+cap+")";
   mpEl("mpPlayers").innerHTML=MP.players.map(function(p){
-    return '<div class="mpPlayer'+(p.is_me?" me":"")+'"><div class="nm">'
-      +'<span class="mpDot'+(p.online?" on":"")+'"></span>'+esc(p.pseudo)
-      +(p.is_host?" 👑 hôte":"")+(p.is_me?" (toi)":"")+'</div>'
+    var cap=(typeof C!=="undefined"&&C&&C[p.country_id])?C[p.country_id].capital:"";
+    return '<div class="mpPlayer'+(p.is_me?" me":"")+'" style="border-color:'
+      +mpPlayerColor(p)+'"><div class="nm">'
+      +mpAvatarHtml(p)
+      +'<span class="mpDot'+(p.online?" on":"")+'"></span><span>'+esc(p.pseudo)+'</span>'
+      +'<span class="mpBadge'+(p.online?"":" off")+'" style="border-color:'
+      +mpPlayerColor(p)+'">👤 Joueur · '+(p.online?"en ligne":"absent")+'</span>'
+      +(p.is_host?'<span class="mpBadge">👑 Hôte</span>':"")
+      +(p.is_me?'<span class="mpBadge">Toi</span>':"")+'</div>'
       +'<div class="sub">'+mpCountryFlag(p.country_id)+" "+esc(mpCountryName(p.country_id))
+      +(cap?" · capitale : "+esc(cap):"")
+      +" · dirigeant : 👤 "+esc(p.pseudo)
       +" · "+(p.online?"en ligne":"absent — pays en IA temporaire, place réservée")
       +(r.status==="playing"?" · "+(p.ready?"✅ prêt pour le mois":"⏳ pas encore prêt"):" · ✅ prêt")
       +"</div></div>"}).join("");
@@ -16836,13 +16227,18 @@ function mpRenderRoom(){
   }
   var chat=mpEl("mpChat");
   chat.innerHTML=MP.messages.length?MP.messages.map(function(m){
-    return "<div><b>"+esc(m.pseudo)+"</b> "+mpCountryFlag(m.country_id)+" "
-      +esc(mpCountryName(m.country_id))+" : "+esc(m.body)+"</div>"}).join("")
+    var sender=MP.players.filter(function(x){
+      return x.pseudo===m.pseudo&&x.country_id===m.country_id})[0];
+    return "<div>"+(sender?mpAvatarHtml(sender,true)+" ":"")
+      +"<b"+(sender?' style="color:'+mpPlayerColor(sender)+'"':"")+">"+esc(m.pseudo)+"</b> "
+      +mpCountryFlag(m.country_id)+" "+esc(mpCountryName(m.country_id))
+      +(sender?" · "+(sender.online?"en ligne":"absent"):"")
+      +" : "+esc(m.body)+"</div>"}).join("")
     :'<div style="color:var(--mut)">Aucun message pour le moment. Dis bonjour à tes alliés… ou à tes futurs adversaires.</div>';
   chat.scrollTop=chat.scrollHeight;
   var feed=mpEl("mpFeed");
   feed.innerHTML=MP.actions.length?MP.actions.slice().reverse().map(function(a){
-    return "<div><b>v"+a.state_version+"</b> · "+esc(mpActionText(a))+"</div>"}).join("")
+    return "<div>"+esc(mpActionText(a))+"</div>"}).join("")
     :'<div>Aucune action partagée pour le moment.</div>';
 }
 function mpApplyRoom(data,opts){
@@ -16857,13 +16253,40 @@ function mpApplyRoom(data,opts){
     var key=p.pseudo+"|"+p.country_id;
     if(!MP.knownPlayers[key]){
       MP.knownPlayers[key]=true;
-      if(!firstLoad&&!p.is_me)
+      if(!firstLoad&&!p.is_me){
         toast("👤 Nouveau joueur dans "+mpWorldName(),
-          p.pseudo+" gouverne "+mpCountryFlag(p.country_id)+" "+mpCountryName(p.country_id)
-          +" · "+MP.players.length+"/"+mpCapacity()+" joueurs.","good");
+          p.pseudo+" gouverne désormais "+mpCountryFlag(p.country_id)+" "
+          +mpCountryName(p.country_id)+" : son pseudo s'affiche sur son pays. "
+          +MP.players.length+"/"+mpCapacity()+" joueurs.","good");
+        if(MP.inGame&&S)pushNews("Diplomatie","👤",
+          "👤 "+p.pseudo+" prend la tête de "+mpCountryName(p.country_id),
+          p.pseudo+" gouverne désormais "+mpCountryFlag(p.country_id)+" "
+          +mpCountryName(p.country_id)+" dans "+mpWorldName()
+          +". Son pseudo et sa couleur s'affichent sur son pays, sur la carte principale.",2);
+      }
+    }else if(!firstLoad&&!p.is_me&&MP.presence[key]!==undefined
+        &&MP.presence[key]!==!!p.online&&MP.inGame){
+      toast(p.online?"🟢 "+p.pseudo+" est de retour":"⚪ "+p.pseudo+" est absent",
+        p.pseudo+" ("+mpCountryFlag(p.country_id)+" "+mpCountryName(p.country_id)+") "
+        +(p.online?"est de nouveau en ligne et gouverne son pays en direct."
+          :"est hors ligne : son pays passe en IA temporaire, sa place reste réservée."),
+        p.online?"good":"");
     }
+    MP.presence[key]=!!p.online;
   });
   mpRenderRoom();
+  var sigNow=MP.players.map(function(p){return p.country_id+"|"+p.pseudo+"|"
+    +(p.online?1:0)}).join(";");
+  if(sigNow!==MP.playersSig){
+    MP.playersSig=sigNow;
+    if(typeof refreshMap==="function")refreshMap();
+    if(MP.inGame&&S){
+      if(typeof renderTop==="function")renderTop();
+      if(typeof renderInspector==="function")renderInspector();
+      if((UI.panel==="diplo"||UI.panel==="spy")&&typeof renderPanel==="function")
+        renderPanel();
+    }
+  }
   if(MP.room.status==="playing"&&!wasPlaying&&!MP.inGame&&!MP.announcedStart){
     MP.announcedStart=true;
     mpStatus("🚀 La partie a démarré automatiquement dans "+mpWorldName()
@@ -16938,8 +16361,6 @@ function mpSearch(demo,opts){
   var pc=mpPseudoCountry();if(!pc)return;
   var country=opts.country||pc.country;
   MP.demo=!!demo;
-  if(!demo){var prob=mpConfigProblem(mpConfig());
-    if(prob){mpStatus("⚠️ "+prob,"bad");return}}
   var choice=mpEl("mpCountryChoice");if(choice)choice.classList.add("hidden");
   mpStatus(demo
     ?"🧪 Démo : recherche d'une partie, un monde fictif va s'ouvrir et se remplir…"
@@ -17023,8 +16444,9 @@ function mpEnterGame(){
     enterGameUI();
     var mb=mpEl("multiBtn");if(mb)mb.classList.remove("hidden");document.body.classList.add("mp-on");
     mpClose();
-    toast("🌐 Multijoueur — "+mpCountryName(me.country_id),
+    toast("🌐 👤 "+me.pseudo+" — "+mpCountryName(me.country_id),
       mpWorldName()+" · "+MP.players.length+"/"+mpCapacity()+" humains, autres pays en IA. "
+      +"Ton pseudo s'affiche sur ton pays, comme celui de chaque joueur humain. "
       +"Bouton 🌐 Multi en haut pour le tchat, les actions et le mois commun. "
       +"Ta sauvegarde solo n'est pas écrasée.","good");
     pushNews("Diplomatie","🌐","Partie multijoueur : "+MP.players.length+" dirigeants humains",
@@ -17110,19 +16532,19 @@ function mpSendAction(kind,btn){
     MP.armedAction=kind;MP.armedAt=Date.now();
     var old=btn.textContent;btn.textContent="⚠️ Confirmer : "+old+" ?";
     setTimeout(function(){if(btn.isConnected)btn.textContent=old},5000);
-    mpStatus("⚠️ Action importante contre "+mpCountryName(target)
+    mpStatus("⚠️ Action importante contre "+mpActorLabel(target)
       +" : appuie une deuxième fois sur le même bouton pour confirmer. "
       +"Elle sera visible par tout le monde et impossible à annuler d'un clic.","bad");
     return;
   }
   MP.armedAction=null;
-  mpStatus("Envoi de l'action à Supabase pour vérification…");
+  mpStatus("Envoi de l'action…");
   mpRpc("souverain_send_action",{p_code:MP.room.code,p_client_id:mpClientId(),
     p_type:type,p_target_country:target,p_payload:payload})
   .then(function(data){
     mpApplyRoom(data);
     mpStatus("✅ Action synchronisée : "+mpActionText(MP.actions[MP.actions.length-1]||{type:type,actor_country:mpMe().country_id,target_country:target,payload:payload})
-      +" · état partagé v"+MP.room.state_version+".","ok");
+      +".","ok");
     if(kind==="diplo_message")mpEl("mpDiploText").value="";
   }).catch(function(err){mpStatus("⚠️ "+mpErrorFr(err),"bad")});
 }
@@ -17132,7 +16554,9 @@ function mpLeave(toMenu){
     var wasInGame=MP.inGame;
     MP.room=null;MP.players=[];MP.actions=[];MP.messages=[];
     MP.inGame=false;MP.demo=false;MP.applied={};
+    MP.presence={};MP.playersSig="";MP.knownPlayers=null;
     mpRenderRoom();mpClose();
+    if(typeof refreshMap==="function")refreshMap();
     var mb=mpEl("multiBtn");if(mb)mb.classList.add("hidden");document.body.classList.remove("mp-on");
     if(wasInGame||toMenu){
       if(S&&mpIsMulti())exitToStart();
@@ -17165,8 +16589,6 @@ function mpOpen(){
   if(MP.room){mpRenderRoom();mpRefresh(true)}
   else{
     var cfg=mpConfig();
-    if(cfg.url)mpEl("mpUrl").value=cfg.url;
-    if(cfg.key)mpEl("mpKey").value=cfg.key;
     if(cfg.pseudo&&!mpEl("mpPseudo").value)mpEl("mpPseudo").value=cfg.pseudo;
     mpFillCountries(mpEl("mpCountry"),UI.pickId||"250");
   }
@@ -17177,7 +16599,7 @@ function mpClose(){var w=mpEl("multiWrap");if(w)w.classList.remove("open")}
    Simule le matchmaking : un monde fictif s'ouvre, des joueurs
    fictifs étiquetés « démo » arrivent un par un, la partie démarre
    automatiquement dès 2 joueurs prêts, puis d'autres rejoignent
-   la partie en cours, comme avec le vrai Supabase. */
+   la partie en cours, comme avec de vrais joueurs. */
 var MP_DEMO=null;
 function mpDemoData(){
   return JSON.parse(JSON.stringify({
@@ -17313,11 +16735,7 @@ function mpDemoRpc(name,p){
 
 /* ---------- Initialisation écran Multi ---------- */
 function initMulti(){
-  var sqlEl=mpEl("mpSql"),sqlSrc=mpEl("multiSqlSource");
-  if(sqlEl&&sqlSrc)sqlEl.value=sqlSrc.textContent.trim()+"\n";
   var cfg=mpConfig();
-  if(cfg.url)mpEl("mpUrl").value=cfg.url;
-  if(cfg.key)mpEl("mpKey").value=cfg.key;
   if(cfg.pseudo)mpEl("mpPseudo").value=cfg.pseudo;
   mpFillCountries(mpEl("mpCountry"),UI.pickId||"250");
 
@@ -17341,47 +16759,10 @@ function initMulti(){
     if(!MP.pendingMatch)return;
     mpSearch(MP.pendingMatch.demo,{keepCountry:true});
   });
-  mpEl("mpSaveCfgBtn").addEventListener("click",function(){mpSaveConfig(false)});
-  mpEl("mpResetCfgBtn").addEventListener("click",mpResetConfig);
-  mpEl("mpTestBtn").addEventListener("click",function(){
-    MP.demo=false;mpSaveConfig(true);
-    var prob=mpConfigProblem(mpConfig());
-    if(prob){mpStatus("⚠️ "+prob,"bad");return}
-    mpStatus("Test de connexion à Supabase…");
-    mpRpc("souverain_ping",{}).then(function(data){
-      mpStatus("✅ Connexion Supabase réussie"+(data&&data.version?" ("+data.version+")":"")
-        +(data&&data.matchmaking?" · matchmaking automatique actif":"")
-        +" : les tables et fonctions Souverain répondent, la configuration intégrée au jeu marche. Appuie sur Rechercher une partie : aucun code, rien à coller, tu arriveras dans le monde le plus rempli.","ok");
-    }).catch(function(err){mpStatus("⚠️ "+mpErrorFr(err),"bad")});
-  });
-  mpEl("mpCopySqlBtn").addEventListener("click",function(){
-    var txt=mpEl("mpSql").value;
-    var done=function(){mpStatus("📋 SQL copié : colle-le dans Supabase → SQL Editor → New query → Run. "
-      +"Une seule fois, sur ton projet gratuit.","ok")};
-    if(navigator.clipboard&&navigator.clipboard.writeText)
-      navigator.clipboard.writeText(txt).then(done).catch(function(){
-        mpEl("mpSql").classList.remove("hidden");mpEl("mpSql").select();
-        try{document.execCommand("copy");done()}catch(e){
-          mpStatus("Sélectionne le SQL affiché ci-dessous et copie-le manuellement.","bad")}
-      });
-    else{mpEl("mpSql").classList.remove("hidden");mpEl("mpSql").select();
-      try{document.execCommand("copy");done()}catch(e){
-        mpStatus("Sélectionne le SQL affiché ci-dessous et copie-le manuellement.","bad")}}
-  });
-  mpEl("mpDownloadSqlBtn").addEventListener("click",function(){
-    var blob=new Blob([mpEl("mpSql").value],{type:"text/sql"});
-    var a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);a.download="souverain-v105-matchmaking.sql";
-    document.body.appendChild(a);a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
-    mpStatus("⬇ Fichier SQL téléchargé : ouvre-le, copie tout, colle dans Supabase → SQL Editor → Run.","ok");
-  });
-  mpEl("mpToggleSqlBtn").addEventListener("click",function(){
-    mpEl("mpSql").classList.toggle("hidden")});
   mpEl("mpRefreshBtn").addEventListener("click",function(){
     mpRefresh(false).then(function(){
       if(MP.room)mpStatus("🔄 "+mpWorldName()+" actualisé : "+MP.players.length+"/"+mpCapacity()
-        +" joueurs, mois commun "+MP.room.month+", état partagé v"+MP.room.state_version+".","ok")});
+        +" joueurs, mois commun "+MP.room.month+".","ok")});
   });
   mpEl("mpReadyBtn").addEventListener("click",function(){
     var me=mpMe();if(!me||!MP.room)return;
