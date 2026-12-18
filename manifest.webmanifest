@@ -1,1 +1,22 @@
-{"name":"Souverain","short_name":"Souverain","start_url":"./","scope":"./","display":"standalone","background_color":"#07111f","theme_color":"#07111f","icons":[{"src":"embleme-v85-192.png","sizes":"192x192","type":"image/png"},{"src":"embleme-v85-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{
+  "name": "Souverain",
+  "short_name": "Souverain",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "embleme-v85-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "embleme-v85-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
