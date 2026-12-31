@@ -17,6 +17,9 @@
   lang=lang||"fr";
   document.documentElement.lang=lang;
   document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  var th=null;try{th=window.localStorage.getItem("souverain.theme")}catch(e){}
+  if(["presidentiel","clair","etatmajor"].indexOf(th)>=0)
+    document.documentElement.dataset.theme=th;
 }catch(e){}})();
 /* Emblème : chemin normal assets/… ; secours racine si le paquet a été
    envoyé à plat sur GitHub ; en dernier recours on masque l'image pour
@@ -1005,12 +1008,198 @@ html[lang="hi"] #startCard h1,html[lang="ru"] #startCard h1{
   font-family:system-ui,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Sans SC","Noto Sans JP","Noto Sans Devanagari",sans-serif;
   font-weight:800;letter-spacing:0}
 
+
+/* ---------- v11.3 : interface simple (défaut) / complète ---------- */
+#uiModeBtn{flex:none;height:38px;padding:0 12px;border-radius:11px;border:1px solid rgba(62,198,184,.6);
+  background:rgba(62,198,184,.14);color:#8ff0e2;font-weight:800;font-size:13.5px;min-height:42px}
+#uiModeBtn:hover{background:rgba(62,198,184,.26)}
+#mapModesBtn{position:absolute;left:12px;top:66px;z-index:7;display:none;align-items:center;gap:6px;
+  min-height:40px;padding:0 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);
+  color:var(--mut);font-weight:800;font-size:12.5px;backdrop-filter:blur(12px)}
+#mapModesBtn:hover{border-color:var(--gold);color:var(--gold2)}
+body.uiSimple #mapModesBtn{display:inline-flex}
+body.uiSimple #mapModesBtn.hidden{display:none}
+body.uiSimple #mapModes:not(.open){display:none!important}
+body.uiSimple #legend{display:none!important}
+body.uiSimple #tutorialBtn,body.uiSimple #installBtn,body.uiSimple #speedBtn{display:none!important}
+body.uiSimple .tstat.secondary{display:none}
+body.uiSimple #panel{width:392px}
+body.uiSimple #panelBody .lawAppNote,body.uiSimple #panelBody .lawCostTag{display:none}
+body.uiSimple #panelBody .act{padding:10px 12px;margin-bottom:7px}
+body.uiSimple #panelBody .secT{margin:15px 0 8px}
+body.uiSimple #startCard .soundVol,body.uiSimple #startCard .soundNote{display:none}
+body.uiSimple #rail button{width:64px;font-size:10.5px;padding:9px 2px}
+.groupTabs{position:sticky;top:-15px;z-index:3;display:flex;gap:6px;margin:-2px 0 13px;padding:10px 0 9px;
+  background:linear-gradient(180deg,rgba(10,24,42,.98) 78%,rgba(10,24,42,0))}
+.groupTabs button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:7px 4px;
+  color:var(--mut);font-weight:800;font-size:12.5px;background:rgba(20,42,68,.55);white-space:nowrap}
+.groupTabs button.on{border-color:var(--gold);color:var(--gold2);background:rgba(217,169,74,.16)}
+.tag.rural{background:rgba(88,201,138,.16);color:#8fe0b2}
+.tag.urbain{background:rgba(91,155,213,.2);color:#9cc8ee}
+#startCard p.leadShort{color:var(--mut);line-height:1.6;font-size:14.5px;margin:0 0 12px}
+.newsDetails{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:rgba(20,42,68,.4)}
+.newsDetails summary{cursor:pointer;font-weight:800;font-size:13.5px;color:var(--gold2);min-height:32px;
+  display:flex;align-items:center}
+.newsDetails p.lead{margin-top:8px}
+@media (max-width:860px){
+  #uiModeBtn{padding:0 8px;min-width:36px}
+  #uiModeBtn .uiModeLbl{display:none}
+  #mapModesBtn{left:8px;top:62px}
+  body.uiSimple #mapModes.open{top:110px}
+  body.uiSimple #rail button{width:auto;font-size:10px;padding:7px 0}
+  .groupTabs{top:-15px}
+  .groupTabs button{font-size:12px}
+}
+/* ---------- v11.5 : Paramètres (interface, son, esthétique, confidentialité) ---------- */
+#settingsBtn{flex:none;height:38px;padding:0 12px;border-radius:11px;border:1px solid rgba(217,169,74,.65);
+  background:rgba(217,169,74,.15);color:var(--gold2);font-weight:800;font-size:13.5px;min-height:42px}
+#settingsBtn:hover{background:rgba(217,169,74,.28)}
+#settingsWrap{position:fixed;inset:0;z-index:84;display:none;background:rgba(3,9,18,.72);
+  backdrop-filter:blur(6px);padding:14px;padding-bottom:calc(14px + var(--safeB))}
+#settingsWrap.open{display:flex;align-items:flex-start;justify-content:center;overflow-y:auto}
+#settingsCard{width:660px;max-width:100%;background:var(--panel2);border:1px solid var(--line2);
+  border-radius:20px;box-shadow:var(--shadow);padding:20px 22px;margin:auto 0;animation:pop .25s ease}
+.setHead{display:flex;align-items:center;gap:10px}
+.setHead h2{margin:0;font-family:"Marcellus",serif;font-weight:400;font-size:26px;letter-spacing:.04em;flex:1}
+.setHead .over{font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--gold2);text-transform:uppercase}
+#settingsClose{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);color:var(--mut);font-size:16px;flex:none}
+.setSec{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.setSecT{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin:0 0 10px}
+.setChoices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.setChoices.three{grid-template-columns:1fr 1fr 1fr}
+.setChoice{text-align:left;border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+  background:rgba(20,42,68,.45);min-height:64px;width:100%}
+.setChoice:hover{border-color:var(--gold)}
+.setChoice .t{font-weight:800;font-size:14px;display:block;line-height:1.3}
+.setChoice .s{font-size:12px;color:var(--mut);line-height:1.45;display:block;margin-top:3px}
+.setChoice.on{border-color:var(--gold);background:rgba(217,169,74,.14);box-shadow:inset 0 0 0 1px var(--gold)}
+.setSw{display:flex;gap:5px;margin-bottom:8px}
+.setSw i{width:22px;height:22px;border-radius:7px;border:1px solid rgba(128,128,128,.45);display:block}
+.setRow{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.setRow .btn{flex:1;min-height:48px}
+#setPrivacyStatus{font-weight:800;color:var(--gold2);font-size:13px;margin-top:9px}
+#settingsCard .soundVol{margin-top:12px}
+@media (max-width:860px){
+  #settingsBtn{padding:0 8px;min-width:36px}
+  #settingsBtn .setLbl{display:none}
+}
+@media (max-width:640px){
+  .setChoices,.setChoices.three{grid-template-columns:1fr}
+  #settingsCard{padding:16px}
+  #settingsWrap{padding:8px;padding-bottom:calc(8px + var(--safeB))}
+}
+
+/* Esthétique État-major : kaki, sable, encre — salle des opérations */
+html[data-theme="etatmajor"]{
+  --bg:#141a10;--bg2:#1c2415;--panel:rgba(27,35,21,.92);--panel2:rgba(35,45,28,.95);
+  --line:rgba(198,207,162,.2);--line2:rgba(198,207,162,.38);
+  --txt:#eef0e0;--mut:#bcc2a6;--dim:#8f9679;
+  --gold:#c2a15c;--gold2:#e6cc8f;--teal:#93b45e;--red:#e06a5a;--green:#84c26c;
+  --blue:#8aa583;--violet:#b3a678;--radius:10px;--shadow:0 18px 50px rgba(0,0,0,.55)}
+html[data-theme="etatmajor"] body{background:radial-gradient(1200px 700px at 50% 30%,#2c3822 0%,var(--bg) 62%)}
+html[data-theme="etatmajor"] #mapWrap::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:repeating-linear-gradient(0deg,rgba(220,228,190,.05) 0 1px,transparent 1px 72px),
+             repeating-linear-gradient(90deg,rgba(220,228,190,.05) 0 1px,transparent 1px 72px)}
+html[data-theme="etatmajor"] #topbar{background:linear-gradient(180deg,rgba(20,27,15,.95),rgba(20,27,15,.8))}
+html[data-theme="etatmajor"] .tstat,html[data-theme="etatmajor"] .ctl button,
+html[data-theme="etatmajor"] .card,html[data-theme="etatmajor"] .act,html[data-theme="etatmajor"] .chip,
+html[data-theme="etatmajor"] .obj,html[data-theme="etatmajor"] .partyPick,html[data-theme="etatmajor"] .setChoice,
+html[data-theme="etatmajor"] .langOption,html[data-theme="etatmajor"] .ministerCard,
+html[data-theme="etatmajor"] .groupTabs button,html[data-theme="etatmajor"] .subTabs button,
+html[data-theme="etatmajor"] .segRow button,html[data-theme="etatmajor"] .diffRow button,
+html[data-theme="etatmajor"] #modal .choice,html[data-theme="etatmajor"] .newsDetails,
+html[data-theme="etatmajor"] .installSteps li,html[data-theme="etatmajor"] .installPreview,
+html[data-theme="etatmajor"] .mpBox,html[data-theme="etatmajor"] .ownerRow,
+html[data-theme="etatmajor"] .troopStep,html[data-theme="etatmajor"] .troopPreset,
+html[data-theme="etatmajor"] #tutorialCard .tutBtns button{background:rgba(56,70,42,.5)}
+html[data-theme="etatmajor"] .btn{background:rgba(62,78,46,.65)}
+html[data-theme="etatmajor"] select,html[data-theme="etatmajor"] .txtIn{background:rgba(24,32,18,.92)}
+html[data-theme="etatmajor"] #ticker{background:rgba(15,20,11,.94)}
+html[data-theme="etatmajor"] .toast,html[data-theme="etatmajor"] #consentBanner,
+html[data-theme="etatmajor"] #tutorialCard,html[data-theme="etatmajor"] #langMenu,
+html[data-theme="etatmajor"] #tooltip{background:rgba(24,32,18,.97)}
+html[data-theme="etatmajor"] .v101Grid .ms,html[data-theme="etatmajor"] .miniStats .ms,
+html[data-theme="etatmajor"] .troopSummary .ms,html[data-theme="etatmajor"] .cand,
+html[data-theme="etatmajor"] .ownerChart{background:rgba(18,24,13,.55)}
+html[data-theme="etatmajor"] .troopCard{background:linear-gradient(145deg,rgba(62,78,46,.75),rgba(30,40,22,.75))}
+html[data-theme="etatmajor"] .groupTabs{background:linear-gradient(180deg,rgba(27,35,21,.98) 78%,rgba(27,35,21,0))}
+html[data-theme="etatmajor"] #uiModeBtn{color:#cfe8a8;border-color:rgba(147,180,94,.65);background:rgba(147,180,94,.15)}
+html[data-theme="etatmajor"] #saveBtn{color:#b9e6a3}
+html[data-theme="etatmajor"] .country{stroke:rgba(226,232,200,.3)}
+html[data-theme="etatmajor"] .grat{stroke:rgba(200,212,170,.1)}
+
+/* Esthétique Moderne claire : fond clair, cartes blanches, lisibilité maximale */
+html[data-theme="clair"]{
+  --bg:#e8eef6;--bg2:#f4f7fb;--panel:rgba(255,255,255,.9);--panel2:rgba(255,255,255,.97);
+  --line:rgba(30,60,100,.16);--line2:rgba(30,60,100,.32);
+  --txt:#16283f;--mut:#4d647e;--dim:#7b90a8;
+  --gold:#b9822e;--gold2:#96690f;--teal:#0f8a7d;--red:#c93a34;--green:#1f8a52;
+  --blue:#2c6cb8;--violet:#6d4fc2;--radius:18px;--shadow:0 18px 50px rgba(30,60,100,.22)}
+html[data-theme="clair"] body{background:radial-gradient(1200px 700px at 50% 30%,#ffffff 0%,#d9e5f2 68%)}
+html[data-theme="clair"] #mapWrap::after{background:radial-gradient(90% 90% at 50% 45%,transparent 55%,rgba(90,130,180,.28) 100%)}
+html[data-theme="clair"] .country{stroke:rgba(20,50,90,.4)}
+html[data-theme="clair"] .country.selected{stroke:#16283f}
+html[data-theme="clair"] .mapLabel{fill:rgba(22,40,63,.88);text-shadow:0 1px 3px #fff}
+html[data-theme="clair"] .grat{stroke:rgba(30,80,140,.13)}
+html[data-theme="clair"] #topbar{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(244,248,252,.85))}
+html[data-theme="clair"] .tstat,html[data-theme="clair"] .ctl button,
+html[data-theme="clair"] #mapTools button{background:rgba(255,255,255,.8)}
+html[data-theme="clair"] .card,html[data-theme="clair"] .act,html[data-theme="clair"] .chip,
+html[data-theme="clair"] .obj,html[data-theme="clair"] .partyPick,html[data-theme="clair"] .setChoice,
+html[data-theme="clair"] .langOption,html[data-theme="clair"] .ministerCard,
+html[data-theme="clair"] .groupTabs button,html[data-theme="clair"] .subTabs button,
+html[data-theme="clair"] .segRow button,html[data-theme="clair"] .diffRow button,
+html[data-theme="clair"] #modal .choice,html[data-theme="clair"] .newsDetails,
+html[data-theme="clair"] .installSteps li,html[data-theme="clair"] .installPreview,
+html[data-theme="clair"] .mpBox,html[data-theme="clair"] .ownerRow,
+html[data-theme="clair"] .troopStep,html[data-theme="clair"] .troopPreset,
+html[data-theme="clair"] #tutorialCard .tutBtns button{background:rgba(240,245,251,.85)}
+html[data-theme="clair"] .setChoice.on,html[data-theme="clair"] .partyPick.on,
+html[data-theme="clair"] .chip.on,html[data-theme="clair"] .langOption.on,
+html[data-theme="clair"] .diffRow button.on,html[data-theme="clair"] .subTabs button.on,
+html[data-theme="clair"] .segRow button.on,html[data-theme="clair"] .groupTabs button.on{background:rgba(217,169,74,.2)}
+html[data-theme="clair"] .btn{background:rgba(240,245,251,.9)}
+html[data-theme="clair"] .btn.primary,html[data-theme="clair"] #nextBtn,
+html[data-theme="clair"] #ticker .lab,html[data-theme="clair"] #mapModes button.on,
+html[data-theme="clair"] #tutorialCard .tutBtns .primary{
+  background:linear-gradient(180deg,#f0c979,#d9a94a);color:#231603}
+html[data-theme="clair"] select,html[data-theme="clair"] .txtIn{background:#fff}
+html[data-theme="clair"] #ticker{background:rgba(255,255,255,.94)}
+html[data-theme="clair"] .toast,html[data-theme="clair"] #consentBanner,
+html[data-theme="clair"] #tutorialCard,html[data-theme="clair"] #langMenu,
+html[data-theme="clair"] #tooltip{background:rgba(255,255,255,.98)}
+html[data-theme="clair"] #tutorialCard .tutOver{color:#0b6e63}
+html[data-theme="clair"] .v101Grid .ms,html[data-theme="clair"] .miniStats .ms,
+html[data-theme="clair"] .troopSummary .ms,html[data-theme="clair"] .cand,
+html[data-theme="clair"] .ownerChart{background:rgba(226,236,247,.8)}
+html[data-theme="clair"] .troopCard{background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(236,243,251,.9))}
+html[data-theme="clair"] .groupTabs{background:linear-gradient(180deg,rgba(255,255,255,.98) 78%,rgba(255,255,255,0))}
+html[data-theme="clair"] #uiModeBtn{color:#0b6e63;border-color:rgba(15,138,125,.55);background:rgba(15,138,125,.1)}
+html[data-theme="clair"] #tutorialBtn{color:#0b6e63}
+html[data-theme="clair"] #saveBtn{color:#146c3c}
+html[data-theme="clair"] #menuBtn:hover,html[data-theme="clair"] #installBtn:hover{color:#7a5606}
+html[data-theme="clair"] .tag.low{color:#a52a24}html[data-theme="clair"] .tag.mid{color:#1d5a9e}
+html[data-theme="clair"] .tag.high,html[data-theme="clair"] .tag.rural{color:#146c3c}
+html[data-theme="clair"] .tag.urbain{color:#1d5a9e}
+html[data-theme="clair"] .btn.danger{color:#a52a24}
+html[data-theme="clair"] .alertCard .t{color:#a52a24}
+html[data-theme="clair"] .troopWarn{color:#7c1d18}
+html[data-theme="clair"] .troopWarn.soft{color:#7a5606}
+html[data-theme="clair"] .bar,html[data-theme="clair"] .tutBar,
+html[data-theme="clair"] .ownerBarTrack{background:rgba(30,60,100,.14)}
+html[data-theme="clair"] input[type=range]::-webkit-slider-runnable-track{background:rgba(30,60,100,.22)}
+html[data-theme="clair"] input[type=range]::-moz-range-track{background:rgba(30,60,100,.22)}
+html[data-theme="clair"] ::-webkit-scrollbar-thumb{background:rgba(30,60,100,.3)}
+html[data-theme="clair"] #settingsWrap,html[data-theme="clair"] #modalWrap,
+html[data-theme="clair"] #multiWrap,html[data-theme="clair"] #ownerWrap{background:rgba(70,100,140,.45)}
+html[data-theme="clair"] .soundToggle.off{background:rgba(240,245,251,.9)}
+
 </style>
 </head>
 <body>
 <div id="boot" role="status" aria-label="Chargement de Souverain">
   <img src="assets/souverain-embleme-512.png" alt="">
-  <div class="bt">SOUVERAIN<span class="verPill">v11.2</span></div>
+  <div class="bt">SOUVERAIN<span class="verPill">v11.5</span></div>
   <div class="spin" aria-hidden="true"></div>
   <div class="bs" id="bootMsg">Chargement du monde…</div>
   <div id="bootHelp" hidden>
@@ -1093,6 +1282,7 @@ html[lang="hi"] #startCard h1,html[lang="ru"] #startCard h1{
   <svg id="worldMap" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid slice" aria-label="Carte du monde"></svg>
   <div id="tooltip"></div>
   <div id="mapModes" class="hidden"></div>
+  <button type="button" id="mapModesBtn" class="hidden" aria-haspopup="true" aria-expanded="false" title="Choisir ce que la carte affiche : politique, économie, armées…">🗺️ Affichage ▾</button>
   <div id="mapTools" class="hidden">
     <button id="zoomIn" aria-label="Zoomer">+</button>
     <button id="zoomOut" aria-label="Dézoomer">−</button>
@@ -1137,6 +1327,8 @@ html[lang="hi"] #startCard h1,html[lang="ru"] #startCard h1{
   <button id="nextBtn" class="hidden">Mois suivant ▸</button>
   <button id="multiBtn" class="hidden" title="Multijoueur : ton monde, tchat, actions et mois commun" aria-label="Ouvrir le multijoueur">🌐<span class="mpLbl"> Multi</span></button>
   <button id="installBtn" class="hidden" title="Installer Souverain sur cet appareil" aria-label="Installer Souverain sur cet appareil">⬇ Installer</button>
+  <button type="button" id="uiModeBtn" title="Interface simple (partie facile) ou complète (réalisme plein) : mêmes actions essentielles" aria-label="Basculer entre interface simple et interface complète" aria-pressed="true">✨<span class="uiModeLbl"> Simple</span></button>
+  <button type="button" id="settingsBtn" title="Paramètres : interface, son, esthétique, confidentialité" aria-label="Ouvrir les paramètres" aria-haspopup="true"><span aria-hidden="true">⚙️</span><span class="setLbl"> Paramètres</span></button>
   <button type="button" id="langBtn" title="Changer de langue" aria-label="Changer de langue" aria-haspopup="true" aria-expanded="false" data-no-i18n><span aria-hidden="true">🌐</span><span class="langCode" id="langCode">FR</span><span class="langName" id="langName">Français</span><span class="langSpin" aria-hidden="true"></span><span aria-hidden="true">▾</span></button>
   <button id="tutorialBtn" title="Tutoriel guidé pas à pas" aria-label="Ouvrir le tutoriel guidé">🎓<span class="tutLbl"> Tutoriel</span></button>
   <div class="ctl"><button id="helpBtn" title="Aide" aria-label="Aide">?</button></div>
@@ -1177,7 +1369,7 @@ html[lang="hi"] #startCard h1,html[lang="ru"] #startCard h1{
     <div id="startHead">
       <img id="startLogo" src="assets/souverain-embleme-512.png" alt="Emblème Souverain : couronne dorée nette sur un globe bleu à méridiens, grand S, nom SOUVERAIN en entier sur une fine barre bleu-blanc-rouge">
       <div>
-        <div class="over">Gestion géopolitique<span class="verPill">v11.2</span></div>
+        <div class="over">Gestion géopolitique<span class="verPill">v11.5</span></div>
         <h1>SOUVERAIN</h1>
       </div>
     </div>
@@ -1188,7 +1380,9 @@ html[lang="hi"] #startCard h1,html[lang="ru"] #startCard h1{
       <span class="mpSub">Matchmaking automatique · 15 joueurs max par monde · aucun code</span>
       <span id="multiOnlineBadge" class="hidden"><span class="dot" aria-hidden="true"></span><span id="multiOnlineTxt"></span></span>
     </button>
-    <p class="lead">Janvier 2027. Prenez la tête d'un pays : taxation détaillée, programmes par ministère, 46 lois, ministres que vous choisissez,
+    <p class="leadShort">Janvier 2027. Prenez la tête d'un pays, votez vos lois, réglez votre budget et négociez avec 167 nations pilotées par l'IA. Nouveau v11.5 : bouton Paramètres — interface demandée à chaque partie et modifiable en pleine partie, son, esthétique (présidentiel, clair ou état-major) et confidentialité du développeur. Toujours 56 lois, dont celles des ruraux et des urbains.</p>
+    <details class="newsDetails"><summary>📜 Tout ce que contient le jeu (détails et nouveautés)</summary>
+    <p class="lead">Janvier 2027. Prenez la tête d'un pays : taxation détaillée, programmes par ministère, 56 lois, ministres que vous choisissez,
       capitale et hémicycle en 3D, CRS face à la foule, front de guerre — et une <b style="color:var(--txt)">carte vivante</b> où bateaux de commerce,
       avions, trains, tempêtes et offensives bougent en direct, pendant que <b style="color:var(--txt)">167 autres nations pilotées par l'IA</b>
       négocient, réarment, s'allient et parfois se font la guerre. <b style="color:var(--gold2)">Nouveau v11.2 :</b> <b style="color:var(--txt)">Souverain parle 12 langues</b> — français, anglais, espagnol, allemand, italien, portugais, néerlandais, russe, arabe, chinois, japonais et hindi. Touchez le bouton <b style="color:var(--txt)">🌐</b> dans la barre du haut, sur téléphone comme sur ordinateur, pour changer la langue de tout le jeu à tout moment, même en pleine partie et sans perdre votre sauvegarde. Les noms de pays, les dates et les nombres s’adaptent aussi à la langue choisie. Toujours v11 : <b style="color:var(--txt)">un seul monde partagé en multijoueur</b> — si la Russie entre en guerre, si une épidémie mondiale éclate ou si une crise secoue la planète, <b style="color:var(--txt)">tous les joueurs du monde reçoivent la même annonce, à la même date, avec le même front sur leur carte</b>. Fini les guerres visibles sur un seul téléphone. Les événements de ton pays restent personnels. <b style="color:var(--txt)">Annexion d'un joueur humain définitive</b> : après capitulation et confirmation, son territoire devient celui de l'annexant sur la carte de tous, le pays disparaît des choix, le joueur est expulsé proprement et peut rechercher une autre partie avec un autre pays libre. Quand un monde n'a plus aucun humain actif, il est réinitialisé avant les nouveaux joueurs. Toujours v10.9 : <b style="color:var(--txt)">menaces IA réalistes et petits pays jouables</b> — seuls les voisins, rivaux régionaux ou puissances ayant un intérêt réel peuvent menacer, 1 à 2 au début, avec escalade progressive ; aide internationale, FMI, ressources et bouton d’équilibrage budgétaire expliqué. <b style="color:var(--txt)">Ajout v10.9 : répartition des troupes au pourcent près</b> — grande barre tactile à faire glisser dans l’onglet Armée pour choisir, par exemple, 67 % sur un front, 23 % en OPEX, le reste en défense et en réserve ; pourcentage et nombre de soldats affichés pendant le glissement, total toujours à 100 %, avec puissance, fatigue, pertes, coût logistique et délai de redéploiement. Toujours v10.8 : <b style="color:var(--txt)">statistiques anonymes avec ton accord</b> (visites, temps de jeu, solo/multi, actions principales — aucune IP, aucune localisation, 90 jours maximum, refus sans conséquence) et page <b style="color:var(--txt)">📊 Statistiques du propriétaire</b> protégée par code. Toujours v10.7 : <b style="color:var(--txt)">entre joueurs humains, plus rien ne s'impose</b> — accord commercial, alliance, paix, aide, visite, armes, exercice, prêt ou sommet deviennent une <b style="color:var(--txt)">proposition</b> : l'autre joueur reçoit <b style="color:var(--txt)">une carte Accepter / Refuser</b> et l'effet ne s'applique que s'il accepte. Guerre, sanctions et rupture restent des décisions unilatérales, avec alerte immédiate. Toujours le multijoueur jusqu'à 15 humains, sans aucun code —
@@ -1200,7 +1394,7 @@ html[lang="hi"] #startCard h1,html[lang="ru"] #startCard h1{
       Un joueur absent n'apparaît pas dans la partie : dès qu'il quitte ou ferme le jeu, son pseudo disparaît, son pays redevient libre et piloté par l'IA ; si sa connexion coupe brutalement, il est retiré après 20 secondes maximum sans signe de vie. <b style="color:var(--txt)">Chaque pays gouverné par un humain affiche le pseudo de son joueur</b> :
       sur la carte, dans sa fiche, en diplomatie, en guerre, dans le tchat et les actualités — tu sais toujours qui gouverne quoi.
       Toujours la v10.1 : bouton 🏠 Menu, rue mobilisée en guerre, monde plus vivant, attaques IA avec avertissements, appels OPEX,
-      bouton Installer intelligent, guerres réalistes et frappe nucléaire cinématique.</p>
+      bouton Installer intelligent, guerres réalistes et frappe nucléaire cinématique.</p></details>
     <div id="saveStart"></div>
     <div class="secT">1 · Choisissez votre pays</div>
     <input class="txtIn" id="countrySearch" type="search" placeholder="🔍 Rechercher un pays… (ex. France, Japon, Brésil)" autocomplete="off">
@@ -1212,6 +1406,10 @@ html[lang="hi"] #startCard h1,html[lang="ru"] #startCard h1{
     </div>
     <p class="note" style="margin-top:12px"><b>En Réaliste</b>, les IA sont plus agressives, les crises plus fréquentes
       et les marchés moins indulgents. Une partie dure 10 ans, soit 120 mois de décisions.</p>
+    <p class="note" style="margin-top:8px">✨ <b>Mode Simple</b> (5 rubriques, bouton en haut) : partie <b>beaucoup plus facile</b> —
+      finances et électeurs indulgents, crises et IA adoucies, +1 ⚡ par mois. Toutes les actions essentielles restent
+      disponibles avec leur coût, et les guerres, crises et événements gardent leurs alertes et vos choix de réaction.
+      🧩 <b>Mode Complète</b> : le réalisme plein, sans indulgence. En multijoueur, même réalisme pour tous.</p>
     <div class="soundRow">
       <button type="button" id="soundToggleStart" class="soundToggle" aria-pressed="true">🔊 Son activé</button>
       <label class="soundVol"><span>🎵 Musique</span>
@@ -1224,13 +1422,94 @@ html[lang="hi"] #startCard h1,html[lang="ru"] #startCard h1{
     <p class="soundNote">🎵 Musiques adaptatives : calme en gestion, tendue en crise, percussions en guerre, foule en manifestation, fanfare aux élections — le son démarre dès votre premier toucher.</p>
     <button id="installBtn2" class="btn block hidden" style="margin-top:14px"><img src="assets/souverain-embleme-192.png" alt="" style="width:24px;height:24px;border-radius:6px"> ⬇ Installer Souverain sur cet appareil</button>
     <p class="note hidden" id="installNote" style="margin-top:8px;text-align:center">Vous aurez ce logo — couronne dorée sur globe bleu — sur votre écran d'accueil, en plein écran, sans passer par le navigateur.</p>
-    <div class="mpBtns" style="margin-top:14px">
+    <button type="button" class="btn block" id="settingsBtnStart" style="margin-top:14px;min-height:48px"><span aria-hidden="true">⚙️ </span><span>Paramètres — interface, son, esthétique, confidentialité</span></button>
+    <div class="mpBtns" style="margin-top:10px">
       <button type="button" class="btn" id="privacyBtn">🔒 Confidentialité et statistiques anonymes</button>
       <button type="button" class="btn" id="ownerBtn">📊 Statistiques du propriétaire</button>
     </div>
     <p class="note" style="margin-top:10px;text-align:center">Le jeu ne se lance pas depuis l'aperçu Google Drive (Drive bloque les jeux) : ouvrez-le dans Chrome ou depuis son raccourci sur l'écran d'accueil.</p>
   </div>
   <div id="brief"></div>
+</div>
+
+
+<div id="settingsWrap" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div id="settingsCard">
+    <div class="setHead">
+      <div style="flex:1"><div class="over">Souverain</div>
+        <h2 id="settingsTitle"><span aria-hidden="true">⚙️ </span><span>Paramètres</span></h2></div>
+      <button type="button" id="settingsClose" aria-label="Fermer les paramètres">✕</button>
+    </div>
+    <p class="note" style="margin:6px 0 0">Interface, son, esthétique et confidentialité — modifiables à tout moment, même en pleine partie.</p>
+
+    <div class="setSec">
+      <div class="setSecT"><span aria-hidden="true">🧭 </span><span>Interface</span></div>
+      <div class="setChoices">
+        <button type="button" class="setChoice" data-set-ui="simple" aria-pressed="true">
+          <span class="t"><span aria-hidden="true">✨ </span><span>Simple — 5 rubriques, partie facile</span></span>
+          <span class="s">5 rubriques (Pays, Politique, Monde, Armée, Actualités), partie beaucoup plus facile et indulgente. Toutes les actions essentielles restent disponibles, avec leur coût.</span>
+        </button>
+        <button type="button" class="setChoice" data-set-ui="complete" aria-pressed="false">
+          <span class="t"><span aria-hidden="true">🧩 </span><span>Complète — 10 onglets, réalisme plein</span></span>
+          <span class="s">Les 10 onglets d'origine, tous les réglages, et le réalisme plein, sans indulgence.</span>
+        </button>
+      </div>
+      <p class="note" style="margin:9px 0 0">Demandée à chaque nouvelle partie, modifiable à tout moment en pleine partie, sans perdre votre sauvegarde. En multijoueur, même réalisme pour tous.</p>
+    </div>
+
+    <div class="setSec">
+      <div class="setSecT"><span aria-hidden="true">🔊 </span><span>Son</span></div>
+      <button type="button" id="soundToggleSet" class="btn block" aria-pressed="true" style="min-height:46px">🔊 Son activé</button>
+      <label class="soundVol"><span>🎵 Musique</span>
+        <input type="range" id="musicVolSet" min="0" max="100" step="1" value="75" aria-label="Volume de la musique">
+        <b id="musicVolSetVal">75 %</b></label>
+      <label class="soundVol"><span>🔔 Effets</span>
+        <input type="range" id="sfxVolSet" min="0" max="100" step="1" value="75" aria-label="Volume des effets sonores">
+        <b id="sfxVolSetVal">75 %</b></label>
+    </div>
+
+    <div class="setSec">
+      <div class="setSecT"><span aria-hidden="true">🎨 </span><span>Esthétique</span></div>
+      <div class="setChoices three">
+        <button type="button" class="setChoice" data-set-theme="presidentiel" aria-pressed="true">
+          <span class="setSw" aria-hidden="true"><i style="background:#07111f"></i><i style="background:#d9a94a"></i><i style="background:#3ec6b8"></i></span>
+          <span class="t"><span>Présidentiel — bleu nuit et doré</span></span>
+          <span class="s">L'esthétique d'origine : bleu nuit profond, doré, ambiance chef d'État.</span>
+        </button>
+        <button type="button" class="setChoice" data-set-theme="clair" aria-pressed="false">
+          <span class="setSw" aria-hidden="true"><i style="background:#f4f7fb"></i><i style="background:#ffffff"></i><i style="background:#d9a94a"></i></span>
+          <span class="t"><span>Moderne clair et lumineux</span></span>
+          <span class="s">Fond clair, cartes blanches arrondies, lisibilité maximale.</span>
+        </button>
+        <button type="button" class="setChoice" data-set-theme="etatmajor" aria-pressed="false">
+          <span class="setSw" aria-hidden="true"><i style="background:#232d1b"></i><i style="background:#6b7a4a"></i><i style="background:#c2a15c"></i></span>
+          <span class="t"><span>État-major — kaki et sable</span></span>
+          <span class="s">Tons kaki, sable et encre, ambiance salle des opérations.</span>
+        </button>
+      </div>
+      <p class="note" style="margin:9px 0 0">Appliquée tout de suite, partout dans le jeu, et mémorisée sur cet appareil.</p>
+    </div>
+
+    <div class="setSec">
+      <div class="setSecT"><span aria-hidden="true">🔒 </span><span>Confidentialité et développeur</span></div>
+      <p class="note" style="margin:0">Avec votre accord, le développeur peut voir des statistiques anonymes de connexion : visites, temps de jeu, mode solo ou multijoueur, pays joué et pseudo public en multijoueur. Aucune adresse IP, aucune localisation, aucun e-mail, aucun nom réel. Conservation 90 jours maximum. Refuser ne change rien au jeu.</p>
+      <div id="setPrivacyStatus">État actuel : pas encore choisi.</div>
+      <div class="setRow">
+        <button type="button" class="btn" id="setConsentYes">✅ Autoriser</button>
+        <button type="button" class="btn" id="setConsentNo">🚫 Refuser</button>
+      </div>
+      <div class="setRow">
+        <button type="button" class="btn" id="setOwnerBtn">📊 Statistiques du propriétaire</button>
+      </div>
+    </div>
+
+    <div class="setSec">
+      <div class="setSecT"><span aria-hidden="true">🌐 </span><span>Langue</span></div>
+      <div class="setRow" style="margin-top:0">
+        <button type="button" class="btn" id="setLangBtn">🌐 Changer de langue</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div id="tutorialWrap" role="dialog" aria-label="Tutoriel guidé">
@@ -1282,6 +1561,17 @@ html[lang="hi"] #startCard h1,html[lang="ru"] #startCard h1{
           <input class="txtIn" id="mpPseudo" maxlength="24" placeholder="Ex. Liam" autocomplete="nickname"></div>
         <div class="mpField"><label for="mpCountry">Ton pays (un seul joueur par pays)</label>
           <select id="mpCountry"></select></div>
+        <div class="mpField"><label>Interface</label>
+          <div class="setChoices">
+            <button type="button" class="setChoice" data-mpuichoice="simple" aria-pressed="true">
+              <span class="t"><span aria-hidden="true">✨ </span><span>Simple — 5 rubriques, partie facile</span></span>
+            </button>
+            <button type="button" class="setChoice" data-mpuichoice="complete" aria-pressed="false">
+              <span class="t"><span aria-hidden="true">🧩 </span><span>Complète — 10 onglets, réalisme plein</span></span>
+            </button>
+          </div>
+          <p class="note" style="margin:7px 0 0">Demandée à chaque nouvelle partie, modifiable à tout moment en pleine partie, sans perdre votre sauvegarde. En multijoueur, même réalisme pour tous.</p>
+        </div>
         <div class="mpBtns">
           <button type="button" class="btn primary" id="mpSearchBtn">🔎 Rechercher une partie</button>
         </div>
@@ -1409,6 +1699,7 @@ html[lang="hi"] #startCard h1,html[lang="ru"] #startCard h1{
   <b style="color:var(--txt)">Aucune adresse IP, aucune localisation, aucun e-mail, aucun nom réel.</b>
   Les visiteurs solo sont des identifiants aléatoires anonymes, conservés 90 jours maximum.
   Refuser ne change rien au jeu.</p>
+  <p style="margin-top:6px">Modifiable à tout moment dans les Paramètres, en haut de l'écran.</p>
   <div class="mpBtns">
     <button type="button" class="btn primary" id="consentYes">✅ J'accepte les statistiques anonymes</button>
     <button type="button" class="btn" id="consentNo">🚫 Je refuse</button>
@@ -1513,6 +1804,8 @@ var I18N_FIX={
  ja:{"Blocs":"陣営","Techno":"技術","Pause ou lecture":"一時停止または再生","Menu principal":"メインメニュー","Scène 3D":"3Dシーン","PIB/hab.":"1人当たりGDP"},
  hi:{"Blocs":"गुट","Techno":"तकनीक","Pause ou lecture":"रोकें या चलाएँ","Menu principal":"मुख्य मेनू","Scène 3D":"3D दृश्य","PIB/hab.":"प्रति व्यक्ति GDP"}
 };
+/* v11.5 : traductions des Paramètres (12 langues) */
+(function(){var F={"en": {"Paramètres": "Settings", "Ouvrir les paramètres": "Open settings", "Fermer les paramètres": "Close settings", "Interface": "Interface", "Esthétique": "Look", "Confidentialité et développeur": "Privacy and developer", "Simple — 5 rubriques, partie facile": "Simple — 5 sections, easy game", "Complète — 10 onglets, réalisme plein": "Complete — 10 tabs, full realism", "5 rubriques (Pays, Politique, Monde, Armée, Actualités), partie beaucoup plus facile et indulgente. Toutes les actions essentielles restent disponibles, avec leur coût.": "5 sections (Country, Politics, World, Army, News), a much easier and more forgiving game. Every essential action stays available, with its cost.", "Les 10 onglets d'origine, tous les réglages, et le réalisme plein, sans indulgence.": "The original 10 tabs, every setting, and full realism with no mercy.", "Demandée à chaque nouvelle partie, modifiable à tout moment en pleine partie, sans perdre votre sauvegarde. En multijoueur, même réalisme pour tous.": "Asked at the start of every new game, changeable at any time mid-game without losing your save. In multiplayer, the same realism for everyone.", "Présidentiel — bleu nuit et doré": "Presidential — midnight blue and gold", "L'esthétique d'origine : bleu nuit profond, doré, ambiance chef d'État.": "The original look: deep midnight blue, gold, head-of-state atmosphere.", "Moderne clair et lumineux": "Modern light and bright", "Fond clair, cartes blanches arrondies, lisibilité maximale.": "Light background, rounded white cards, maximum readability.", "État-major — kaki et sable": "General staff — khaki and sand", "Tons kaki, sable et encre, ambiance salle des opérations.": "Khaki, sand and ink tones, operations-room atmosphere.", "Appliquée tout de suite, partout dans le jeu, et mémorisée sur cet appareil.": "Applied immediately, everywhere in the game, and remembered on this device.", "Avec votre accord, le développeur peut voir des statistiques anonymes de connexion : visites, temps de jeu, mode solo ou multijoueur, pays joué et pseudo public en multijoueur. Aucune adresse IP, aucune localisation, aucun e-mail, aucun nom réel. Conservation 90 jours maximum. Refuser ne change rien au jeu.": "With your consent, the developer can see anonymous connection statistics: visits, play time, solo or multiplayer mode, country played and public multiplayer nickname. No IP address, no location, no email, no real name. Kept for 90 days at most. Refusing changes nothing in the game.", "Autoriser": "Allow", "État actuel : autorisé — le développeur voit les statistiques anonymes.": "Current state: allowed — the developer sees the anonymous statistics.", "État actuel : refusé — rien n'est envoyé depuis cet appareil.": "Current state: refused — nothing is sent from this device.", "État actuel : pas encore choisi.": "Current state: not chosen yet.", "Statistiques du propriétaire": "Owner statistics", "4 · Choisissez votre interface": "4 · Choose your interface", "Vous pourrez changer en pleine partie dans les Paramètres, en haut de l'écran.": "You can change it mid-game in Settings, at the top of the screen.", "Paramètres — interface, son, esthétique, confidentialité": "Settings — interface, sound, look, privacy", "Esthétique appliquée": "Look applied", "Modifiable à tout moment dans les Paramètres, en haut de l'écran.": "Changeable at any time in Settings, at the top of the screen.", "Interface, son, esthétique et confidentialité — modifiables à tout moment, même en pleine partie.": "Interface, sound, look and privacy — changeable at any time, even mid-game.", "Janvier 2027. Prenez la tête d'un pays, votez vos lois, réglez votre budget et négociez avec 167 nations pilotées par l'IA. Nouveau v11.5 : bouton Paramètres — interface demandée à chaque partie et modifiable en pleine partie, son, esthétique (présidentiel, clair ou état-major) et confidentialité du développeur. Toujours 56 lois, dont celles des ruraux et des urbains.": "January 2027. Lead a country, pass your laws, set your budget and negotiate with 167 AI-run nations. New in v11.5: a Settings button — interface asked at every game and changeable mid-game, sound, look (presidential, light or general staff) and developer privacy. Still 56 laws, including rural and urban ones.", "Paramètres : interface, son, esthétique, confidentialité": "Settings: interface, sound, look, privacy"}, "es": {"Paramètres": "Ajustes", "Ouvrir les paramètres": "Abrir los ajustes", "Fermer les paramètres": "Cerrar los ajustes", "Interface": "Interfaz", "Esthétique": "Estética", "Confidentialité et développeur": "Privacidad y desarrollador", "Simple — 5 rubriques, partie facile": "Simple — 5 secciones, partida fácil", "Complète — 10 onglets, réalisme plein": "Completa — 10 pestañas, realismo total", "5 rubriques (Pays, Politique, Monde, Armée, Actualités), partie beaucoup plus facile et indulgente. Toutes les actions essentielles restent disponibles, avec leur coût.": "5 secciones (País, Política, Mundo, Ejército, Noticias), una partida mucho más fácil e indulgente. Todas las acciones esenciales siguen disponibles, con su coste.", "Les 10 onglets d'origine, tous les réglages, et le réalisme plein, sans indulgence.": "Las 10 pestañas originales, todos los ajustes y el realismo total, sin indulgencia.", "Demandée à chaque nouvelle partie, modifiable à tout moment en pleine partie, sans perdre votre sauvegarde. En multijoueur, même réalisme pour tous.": "Se pregunta al empezar cada partida nueva y se puede cambiar en cualquier momento durante la partida, sin perder tu guardado. En multijugador, el mismo realismo para todos.", "Présidentiel — bleu nuit et doré": "Presidencial — azul noche y dorado", "L'esthétique d'origine : bleu nuit profond, doré, ambiance chef d'État.": "La estética original: azul noche profundo, dorado, ambiente de jefe de Estado.", "Moderne clair et lumineux": "Moderno claro y luminoso", "Fond clair, cartes blanches arrondies, lisibilité maximale.": "Fondo claro, tarjetas blancas redondeadas, legibilidad máxima.", "État-major — kaki et sable": "Estado mayor — caqui y arena", "Tons kaki, sable et encre, ambiance salle des opérations.": "Tonos caqui, arena y tinta, ambiente de sala de operaciones.", "Appliquée tout de suite, partout dans le jeu, et mémorisée sur cet appareil.": "Se aplica al instante, en todo el juego, y se recuerda en este dispositivo.", "Avec votre accord, le développeur peut voir des statistiques anonymes de connexion : visites, temps de jeu, mode solo ou multijoueur, pays joué et pseudo public en multijoueur. Aucune adresse IP, aucune localisation, aucun e-mail, aucun nom réel. Conservation 90 jours maximum. Refuser ne change rien au jeu.": "Con tu acuerdo, el desarrollador puede ver estadísticas anónimas de conexión: visitas, tiempo de juego, modo solo o multijugador, país jugado y apodo público en multijugador. Sin dirección IP, sin ubicación, sin correo, sin nombre real. Conservación de 90 días como máximo. Rechazar no cambia nada en el juego.", "Autoriser": "Permitir", "État actuel : autorisé — le développeur voit les statistiques anonymes.": "Estado actual: permitido — el desarrollador ve las estadísticas anónimas.", "État actuel : refusé — rien n'est envoyé depuis cet appareil.": "Estado actual: rechazado — no se envía nada desde este dispositivo.", "État actuel : pas encore choisi.": "Estado actual: aún no elegido.", "Statistiques du propriétaire": "Estadísticas del propietario", "4 · Choisissez votre interface": "4 · Elige tu interfaz", "Vous pourrez changer en pleine partie dans les Paramètres, en haut de l'écran.": "Podrás cambiarla durante la partida en Ajustes, arriba de la pantalla.", "Paramètres — interface, son, esthétique, confidentialité": "Ajustes — interfaz, sonido, estética, privacidad", "Esthétique appliquée": "Estética aplicada", "Modifiable à tout moment dans les Paramètres, en haut de l'écran.": "Modificable en cualquier momento en Ajustes, arriba de la pantalla.", "Interface, son, esthétique et confidentialité — modifiables à tout moment, même en pleine partie.": "Interfaz, sonido, estética y privacidad — modificables en cualquier momento, incluso durante la partida.", "Janvier 2027. Prenez la tête d'un pays, votez vos lois, réglez votre budget et négociez avec 167 nations pilotées par l'IA. Nouveau v11.5 : bouton Paramètres — interface demandée à chaque partie et modifiable en pleine partie, son, esthétique (présidentiel, clair ou état-major) et confidentialité du développeur. Toujours 56 lois, dont celles des ruraux et des urbains.": "Enero de 2027. Dirige un país, vota tus leyes, ajusta tu presupuesto y negocia con 167 naciones controladas por la IA. Nuevo en la v11.5: botón Ajustes — interfaz preguntada en cada partida y modificable durante la partida, sonido, estética (presidencial, clara o estado mayor) y privacidad del desarrollador. Siguen las 56 leyes, incluidas las rurales y urbanas.", "Paramètres : interface, son, esthétique, confidentialité": "Ajustes: interfaz, sonido, estética, privacidad"}, "de": {"Paramètres": "Einstellungen", "Ouvrir les paramètres": "Einstellungen öffnen", "Fermer les paramètres": "Einstellungen schließen", "Interface": "Oberfläche", "Esthétique": "Aussehen", "Confidentialité et développeur": "Datenschutz und Entwickler", "Simple — 5 rubriques, partie facile": "Einfach — 5 Bereiche, leichtes Spiel", "Complète — 10 onglets, réalisme plein": "Komplett — 10 Tabs, voller Realismus", "5 rubriques (Pays, Politique, Monde, Armée, Actualités), partie beaucoup plus facile et indulgente. Toutes les actions essentielles restent disponibles, avec leur coût.": "5 Bereiche (Land, Politik, Welt, Armee, Nachrichten), ein deutlich leichteres und nachsichtigeres Spiel. Alle wichtigen Aktionen bleiben verfügbar, mit ihren Kosten.", "Les 10 onglets d'origine, tous les réglages, et le réalisme plein, sans indulgence.": "Die ursprünglichen 10 Tabs, alle Einstellungen und voller Realismus ohne Nachsicht.", "Demandée à chaque nouvelle partie, modifiable à tout moment en pleine partie, sans perdre votre sauvegarde. En multijoueur, même réalisme pour tous.": "Wird bei jedem neuen Spiel abgefragt und kann jederzeit mitten im Spiel geändert werden, ohne den Spielstand zu verlieren. Im Mehrspielermodus gilt für alle derselbe Realismus.", "Présidentiel — bleu nuit et doré": "Präsidial — Mitternachtsblau und Gold", "L'esthétique d'origine : bleu nuit profond, doré, ambiance chef d'État.": "Das ursprüngliche Aussehen: tiefes Mitternachtsblau, Gold, Atmosphäre eines Staatsoberhaupts.", "Moderne clair et lumineux": "Modern hell und freundlich", "Fond clair, cartes blanches arrondies, lisibilité maximale.": "Heller Hintergrund, abgerundete weiße Karten, maximale Lesbarkeit.", "État-major — kaki et sable": "Generalstab — Khaki und Sand", "Tons kaki, sable et encre, ambiance salle des opérations.": "Khaki-, Sand- und Tintentöne, Atmosphäre eines Lagezentrums.", "Appliquée tout de suite, partout dans le jeu, et mémorisée sur cet appareil.": "Wird sofort überall im Spiel angewendet und auf diesem Gerät gespeichert.", "Avec votre accord, le développeur peut voir des statistiques anonymes de connexion : visites, temps de jeu, mode solo ou multijoueur, pays joué et pseudo public en multijoueur. Aucune adresse IP, aucune localisation, aucun e-mail, aucun nom réel. Conservation 90 jours maximum. Refuser ne change rien au jeu.": "Mit deiner Zustimmung kann der Entwickler anonyme Verbindungsstatistiken sehen: Besuche, Spielzeit, Einzel- oder Mehrspielermodus, gespieltes Land und öffentlicher Spitzname im Mehrspielermodus. Keine IP-Adresse, kein Standort, keine E-Mail, kein echter Name. Speicherung höchstens 90 Tage. Ablehnen ändert nichts am Spiel.", "Autoriser": "Erlauben", "État actuel : autorisé — le développeur voit les statistiques anonymes.": "Aktueller Stand: erlaubt — der Entwickler sieht die anonymen Statistiken.", "État actuel : refusé — rien n'est envoyé depuis cet appareil.": "Aktueller Stand: abgelehnt — von diesem Gerät wird nichts gesendet.", "État actuel : pas encore choisi.": "Aktueller Stand: noch nicht gewählt.", "Statistiques du propriétaire": "Statistiken des Eigentümers", "4 · Choisissez votre interface": "4 · Wähle deine Oberfläche", "Vous pourrez changer en pleine partie dans les Paramètres, en haut de l'écran.": "Du kannst sie mitten im Spiel in den Einstellungen oben auf dem Bildschirm ändern.", "Paramètres — interface, son, esthétique, confidentialité": "Einstellungen — Oberfläche, Ton, Aussehen, Datenschutz", "Esthétique appliquée": "Aussehen angewendet", "Modifiable à tout moment dans les Paramètres, en haut de l'écran.": "Jederzeit in den Einstellungen oben auf dem Bildschirm änderbar.", "Interface, son, esthétique et confidentialité — modifiables à tout moment, même en pleine partie.": "Oberfläche, Ton, Aussehen und Datenschutz — jederzeit änderbar, auch mitten im Spiel.", "Janvier 2027. Prenez la tête d'un pays, votez vos lois, réglez votre budget et négociez avec 167 nations pilotées par l'IA. Nouveau v11.5 : bouton Paramètres — interface demandée à chaque partie et modifiable en pleine partie, son, esthétique (présidentiel, clair ou état-major) et confidentialité du développeur. Toujours 56 lois, dont celles des ruraux et des urbains.": "Januar 2027. Führe ein Land, verabschiede deine Gesetze, stelle dein Budget ein und verhandle mit 167 KI-Nationen. Neu in v11.5: Schaltfläche Einstellungen — Oberfläche wird bei jedem Spiel abgefragt und kann mitten im Spiel geändert werden, Ton, Aussehen (präsidial, hell oder Generalstab) und Datenschutz gegenüber dem Entwickler. Weiterhin 56 Gesetze, darunter ländliche und städtische.", "Paramètres : interface, son, esthétique, confidentialité": "Einstellungen: Oberfläche, Ton, Aussehen, Datenschutz"}, "it": {"Paramètres": "Impostazioni", "Ouvrir les paramètres": "Apri le impostazioni", "Fermer les paramètres": "Chiudi le impostazioni", "Interface": "Interfaccia", "Esthétique": "Estetica", "Confidentialité et développeur": "Privacy e sviluppatore", "Simple — 5 rubriques, partie facile": "Semplice — 5 sezioni, partita facile", "Complète — 10 onglets, réalisme plein": "Completa — 10 schede, realismo totale", "5 rubriques (Pays, Politique, Monde, Armée, Actualités), partie beaucoup plus facile et indulgente. Toutes les actions essentielles restent disponibles, avec leur coût.": "5 sezioni (Paese, Politica, Mondo, Esercito, Notizie), una partita molto più facile e indulgente. Tutte le azioni essenziali restano disponibili, con il loro costo.", "Les 10 onglets d'origine, tous les réglages, et le réalisme plein, sans indulgence.": "Le 10 schede originali, tutte le impostazioni e il realismo totale, senza indulgenza.", "Demandée à chaque nouvelle partie, modifiable à tout moment en pleine partie, sans perdre votre sauvegarde. En multijoueur, même réalisme pour tous.": "Chiesta a ogni nuova partita, modificabile in qualsiasi momento durante la partita senza perdere il salvataggio. In multigiocatore, lo stesso realismo per tutti.", "Présidentiel — bleu nuit et doré": "Presidenziale — blu notte e oro", "L'esthétique d'origine : bleu nuit profond, doré, ambiance chef d'État.": "L'estetica originale: blu notte profondo, oro, atmosfera da capo di Stato.", "Moderne clair et lumineux": "Moderno chiaro e luminoso", "Fond clair, cartes blanches arrondies, lisibilité maximale.": "Sfondo chiaro, carte bianche arrotondate, massima leggibilità.", "État-major — kaki et sable": "Stato maggiore — kaki e sabbia", "Tons kaki, sable et encre, ambiance salle des opérations.": "Toni kaki, sabbia e inchiostro, atmosfera da sala operativa.", "Appliquée tout de suite, partout dans le jeu, et mémorisée sur cet appareil.": "Applicata subito, in tutto il gioco, e ricordata su questo dispositivo.", "Avec votre accord, le développeur peut voir des statistiques anonymes de connexion : visites, temps de jeu, mode solo ou multijoueur, pays joué et pseudo public en multijoueur. Aucune adresse IP, aucune localisation, aucun e-mail, aucun nom réel. Conservation 90 jours maximum. Refuser ne change rien au jeu.": "Con il tuo consenso, lo sviluppatore può vedere statistiche anonime di connessione: visite, tempo di gioco, modalità singolo o multigiocatore, paese giocato e soprannome pubblico in multigiocatore. Nessun indirizzo IP, nessuna posizione, nessuna e-mail, nessun nome reale. Conservazione massima 90 giorni. Rifiutare non cambia nulla nel gioco.", "Autoriser": "Consenti", "État actuel : autorisé — le développeur voit les statistiques anonymes.": "Stato attuale: consentito — lo sviluppatore vede le statistiche anonime.", "État actuel : refusé — rien n'est envoyé depuis cet appareil.": "Stato attuale: rifiutato — non viene inviato nulla da questo dispositivo.", "État actuel : pas encore choisi.": "Stato attuale: non ancora scelto.", "Statistiques du propriétaire": "Statistiche del proprietario", "4 · Choisissez votre interface": "4 · Scegli la tua interfaccia", "Vous pourrez changer en pleine partie dans les Paramètres, en haut de l'écran.": "Potrai cambiarla durante la partita nelle Impostazioni, in alto sullo schermo.", "Paramètres — interface, son, esthétique, confidentialité": "Impostazioni — interfaccia, audio, estetica, privacy", "Esthétique appliquée": "Estetica applicata", "Modifiable à tout moment dans les Paramètres, en haut de l'écran.": "Modificabile in qualsiasi momento nelle Impostazioni, in alto sullo schermo.", "Interface, son, esthétique et confidentialité — modifiables à tout moment, même en pleine partie.": "Interfaccia, audio, estetica e privacy — modificabili in qualsiasi momento, anche durante la partita.", "Janvier 2027. Prenez la tête d'un pays, votez vos lois, réglez votre budget et négociez avec 167 nations pilotées par l'IA. Nouveau v11.5 : bouton Paramètres — interface demandée à chaque partie et modifiable en pleine partie, son, esthétique (présidentiel, clair ou état-major) et confidentialité du développeur. Toujours 56 lois, dont celles des ruraux et des urbains.": "Gennaio 2027. Guida un paese, vota le tue leggi, imposta il bilancio e negozia con 167 nazioni controllate dall'IA. Novità v11.5: pulsante Impostazioni — interfaccia chiesta a ogni partita e modificabile durante la partita, audio, estetica (presidenziale, chiara o stato maggiore) e privacy verso lo sviluppatore. Sempre 56 leggi, comprese quelle rurali e urbane.", "Paramètres : interface, son, esthétique, confidentialité": "Impostazioni: interfaccia, audio, estetica, privacy"}, "pt": {"Paramètres": "Configurações", "Ouvrir les paramètres": "Abrir as configurações", "Fermer les paramètres": "Fechar as configurações", "Interface": "Interface", "Esthétique": "Estética", "Confidentialité et développeur": "Privacidade e desenvolvedor", "Simple — 5 rubriques, partie facile": "Simples — 5 seções, partida fácil", "Complète — 10 onglets, réalisme plein": "Completa — 10 abas, realismo total", "5 rubriques (Pays, Politique, Monde, Armée, Actualités), partie beaucoup plus facile et indulgente. Toutes les actions essentielles restent disponibles, avec leur coût.": "5 seções (País, Política, Mundo, Exército, Notícias), uma partida muito mais fácil e indulgente. Todas as ações essenciais continuam disponíveis, com o seu custo.", "Les 10 onglets d'origine, tous les réglages, et le réalisme plein, sans indulgence.": "As 10 abas originais, todas as configurações e o realismo total, sem indulgência.", "Demandée à chaque nouvelle partie, modifiable à tout moment en pleine partie, sans perdre votre sauvegarde. En multijoueur, même réalisme pour tous.": "Perguntada a cada nova partida, pode ser alterada a qualquer momento durante a partida, sem perder o seu salvamento. No multijogador, o mesmo realismo para todos.", "Présidentiel — bleu nuit et doré": "Presidencial — azul-noite e dourado", "L'esthétique d'origine : bleu nuit profond, doré, ambiance chef d'État.": "A estética original: azul-noite profundo, dourado, ambiente de chefe de Estado.", "Moderne clair et lumineux": "Moderno claro e luminoso", "Fond clair, cartes blanches arrondies, lisibilité maximale.": "Fundo claro, cartões brancos arredondados, legibilidade máxima.", "État-major — kaki et sable": "Estado-maior — cáqui e areia", "Tons kaki, sable et encre, ambiance salle des opérations.": "Tons cáqui, areia e tinta, ambiente de sala de operações.", "Appliquée tout de suite, partout dans le jeu, et mémorisée sur cet appareil.": "Aplicada de imediato, em todo o jogo, e memorizada neste aparelho.", "Avec votre accord, le développeur peut voir des statistiques anonymes de connexion : visites, temps de jeu, mode solo ou multijoueur, pays joué et pseudo public en multijoueur. Aucune adresse IP, aucune localisation, aucun e-mail, aucun nom réel. Conservation 90 jours maximum. Refuser ne change rien au jeu.": "Com o seu acordo, o desenvolvedor pode ver estatísticas anônimas de conexão: visitas, tempo de jogo, modo solo ou multijogador, país jogado e apelido público no multijogador. Sem endereço IP, sem localização, sem e-mail, sem nome real. Conservação de 90 dias no máximo. Recusar não muda nada no jogo.", "Autoriser": "Permitir", "État actuel : autorisé — le développeur voit les statistiques anonymes.": "Estado atual: permitido — o desenvolvedor vê as estatísticas anônimas.", "État actuel : refusé — rien n'est envoyé depuis cet appareil.": "Estado atual: recusado — nada é enviado deste aparelho.", "État actuel : pas encore choisi.": "Estado atual: ainda não escolhido.", "Statistiques du propriétaire": "Estatísticas do proprietário", "4 · Choisissez votre interface": "4 · Escolha a sua interface", "Vous pourrez changer en pleine partie dans les Paramètres, en haut de l'écran.": "Você poderá alterá-la durante a partida nas Configurações, no topo da tela.", "Paramètres — interface, son, esthétique, confidentialité": "Configurações — interface, som, estética, privacidade", "Esthétique appliquée": "Estética aplicada", "Modifiable à tout moment dans les Paramètres, en haut de l'écran.": "Modificável a qualquer momento nas Configurações, no topo da tela.", "Interface, son, esthétique et confidentialité — modifiables à tout moment, même en pleine partie.": "Interface, som, estética e privacidade — modificáveis a qualquer momento, mesmo durante a partida.", "Janvier 2027. Prenez la tête d'un pays, votez vos lois, réglez votre budget et négociez avec 167 nations pilotées par l'IA. Nouveau v11.5 : bouton Paramètres — interface demandée à chaque partie et modifiable en pleine partie, son, esthétique (présidentiel, clair ou état-major) et confidentialité du développeur. Toujours 56 lois, dont celles des ruraux et des urbains.": "Janeiro de 2027. Comande um país, vote as suas leis, ajuste o orçamento e negocie com 167 nações controladas pela IA. Novo na v11.5: botão Configurações — interface perguntada a cada partida e modificável durante a partida, som, estética (presidencial, clara ou estado-maior) e privacidade do desenvolvedor. Continuam as 56 leis, incluindo as rurais e urbanas.", "Paramètres : interface, son, esthétique, confidentialité": "Configurações: interface, som, estética, privacidade"}, "nl": {"Paramètres": "Instellingen", "Ouvrir les paramètres": "Instellingen openen", "Fermer les paramètres": "Instellingen sluiten", "Interface": "Interface", "Esthétique": "Uiterlijk", "Confidentialité et développeur": "Privacy en ontwikkelaar", "Simple — 5 rubriques, partie facile": "Eenvoudig — 5 rubrieken, makkelijk spel", "Complète — 10 onglets, réalisme plein": "Compleet — 10 tabbladen, volledig realisme", "5 rubriques (Pays, Politique, Monde, Armée, Actualités), partie beaucoup plus facile et indulgente. Toutes les actions essentielles restent disponibles, avec leur coût.": "5 rubrieken (Land, Politiek, Wereld, Leger, Nieuws), een veel makkelijker en vergevingsgezinder spel. Alle essentiële acties blijven beschikbaar, met hun kosten.", "Les 10 onglets d'origine, tous les réglages, et le réalisme plein, sans indulgence.": "De oorspronkelijke 10 tabbladen, alle instellingen en volledig realisme, zonder genade.", "Demandée à chaque nouvelle partie, modifiable à tout moment en pleine partie, sans perdre votre sauvegarde. En multijoueur, même réalisme pour tous.": "Wordt bij elk nieuw spel gevraagd en kan op elk moment tijdens het spel worden gewijzigd, zonder je opslag te verliezen. In multiplayer geldt voor iedereen hetzelfde realisme.", "Présidentiel — bleu nuit et doré": "Presidentieel — middernachtblauw en goud", "L'esthétique d'origine : bleu nuit profond, doré, ambiance chef d'État.": "Het oorspronkelijke uiterlijk: diep middernachtblauw, goud, sfeer van een staatshoofd.", "Moderne clair et lumineux": "Modern licht en helder", "Fond clair, cartes blanches arrondies, lisibilité maximale.": "Lichte achtergrond, afgeronde witte kaarten, maximale leesbaarheid.", "État-major — kaki et sable": "Generale staf — kaki en zand", "Tons kaki, sable et encre, ambiance salle des opérations.": "Kaki-, zand- en inktkleuren, sfeer van een operatiekamer.", "Appliquée tout de suite, partout dans le jeu, et mémorisée sur cet appareil.": "Direct toegepast, overal in het spel, en onthouden op dit apparaat.", "Avec votre accord, le développeur peut voir des statistiques anonymes de connexion : visites, temps de jeu, mode solo ou multijoueur, pays joué et pseudo public en multijoueur. Aucune adresse IP, aucune localisation, aucun e-mail, aucun nom réel. Conservation 90 jours maximum. Refuser ne change rien au jeu.": "Met jouw toestemming kan de ontwikkelaar anonieme verbindingsstatistieken zien: bezoeken, speeltijd, solo- of multiplayermodus, gespeeld land en publieke bijnaam in multiplayer. Geen IP-adres, geen locatie, geen e-mail, geen echte naam. Bewaring maximaal 90 dagen. Weigeren verandert niets aan het spel.", "Autoriser": "Toestaan", "État actuel : autorisé — le développeur voit les statistiques anonymes.": "Huidige status: toegestaan — de ontwikkelaar ziet de anonieme statistieken.", "État actuel : refusé — rien n'est envoyé depuis cet appareil.": "Huidige status: geweigerd — er wordt niets verzonden vanaf dit apparaat.", "État actuel : pas encore choisi.": "Huidige status: nog niet gekozen.", "Statistiques du propriétaire": "Statistieken van de eigenaar", "4 · Choisissez votre interface": "4 · Kies je interface", "Vous pourrez changer en pleine partie dans les Paramètres, en haut de l'écran.": "Je kunt ze tijdens het spel wijzigen in Instellingen, bovenaan het scherm.", "Paramètres — interface, son, esthétique, confidentialité": "Instellingen — interface, geluid, uiterlijk, privacy", "Esthétique appliquée": "Uiterlijk toegepast", "Modifiable à tout moment dans les Paramètres, en haut de l'écran.": "Op elk moment te wijzigen in Instellingen, bovenaan het scherm.", "Interface, son, esthétique et confidentialité — modifiables à tout moment, même en pleine partie.": "Interface, geluid, uiterlijk en privacy — op elk moment te wijzigen, ook tijdens het spel.", "Janvier 2027. Prenez la tête d'un pays, votez vos lois, réglez votre budget et négociez avec 167 nations pilotées par l'IA. Nouveau v11.5 : bouton Paramètres — interface demandée à chaque partie et modifiable en pleine partie, son, esthétique (présidentiel, clair ou état-major) et confidentialité du développeur. Toujours 56 lois, dont celles des ruraux et des urbains.": "Januari 2027. Leid een land, stem je wetten, stel je budget in en onderhandel met 167 door AI bestuurde naties. Nieuw in v11.5: knop Instellingen — interface wordt bij elk spel gevraagd en kan tijdens het spel worden gewijzigd, geluid, uiterlijk (presidentieel, licht of generale staf) en privacy tegenover de ontwikkelaar. Nog steeds 56 wetten, waaronder landelijke en stedelijke.", "Paramètres : interface, son, esthétique, confidentialité": "Instellingen: interface, geluid, uiterlijk, privacy"}, "ru": {"Paramètres": "Настройки", "Ouvrir les paramètres": "Открыть настройки", "Fermer les paramètres": "Закрыть настройки", "Interface": "Интерфейс", "Esthétique": "Оформление", "Confidentialité et développeur": "Конфиденциальность и разработчик", "Simple — 5 rubriques, partie facile": "Простой — 5 разделов, лёгкая игра", "Complète — 10 onglets, réalisme plein": "Полный — 10 вкладок, полный реализм", "5 rubriques (Pays, Politique, Monde, Armée, Actualités), partie beaucoup plus facile et indulgente. Toutes les actions essentielles restent disponibles, avec leur coût.": "5 разделов (Страна, Политика, Мир, Армия, Новости), игра намного легче и снисходительнее. Все важные действия остаются доступны, со своей ценой.", "Les 10 onglets d'origine, tous les réglages, et le réalisme plein, sans indulgence.": "Исходные 10 вкладок, все настройки и полный реализм без снисхождения.", "Demandée à chaque nouvelle partie, modifiable à tout moment en pleine partie, sans perdre votre sauvegarde. En multijoueur, même réalisme pour tous.": "Спрашивается при каждой новой игре и меняется в любой момент по ходу игры, без потери сохранения. В мультиплеере реализм одинаков для всех.", "Présidentiel — bleu nuit et doré": "Президентский — тёмно-синий и золотой", "L'esthétique d'origine : bleu nuit profond, doré, ambiance chef d'État.": "Исходное оформление: глубокий тёмно-синий, золото, атмосфера главы государства.", "Moderne clair et lumineux": "Современный светлый и яркий", "Fond clair, cartes blanches arrondies, lisibilité maximale.": "Светлый фон, округлые белые карточки, максимальная читаемость.", "État-major — kaki et sable": "Генштаб — хаки и песок", "Tons kaki, sable et encre, ambiance salle des opérations.": "Оттенки хаки, песка и чернил, атмосфера оперативного штаба.", "Appliquée tout de suite, partout dans le jeu, et mémorisée sur cet appareil.": "Применяется сразу во всей игре и запоминается на этом устройстве.", "Avec votre accord, le développeur peut voir des statistiques anonymes de connexion : visites, temps de jeu, mode solo ou multijoueur, pays joué et pseudo public en multijoueur. Aucune adresse IP, aucune localisation, aucun e-mail, aucun nom réel. Conservation 90 jours maximum. Refuser ne change rien au jeu.": "С вашего согласия разработчик может видеть анонимную статистику подключений: визиты, время игры, режим соло или мультиплеера, страну игры и публичный псевдоним в мультиплеере. Никакого IP-адреса, геолокации, e-mail и настоящего имени. Хранение максимум 90 дней. Отказ ничего не меняет в игре.", "Autoriser": "Разрешить", "État actuel : autorisé — le développeur voit les statistiques anonymes.": "Текущее состояние: разрешено — разработчик видит анонимную статистику.", "État actuel : refusé — rien n'est envoyé depuis cet appareil.": "Текущее состояние: отклонено — с этого устройства ничего не отправляется.", "État actuel : pas encore choisi.": "Текущее состояние: ещё не выбрано.", "Statistiques du propriétaire": "Статистика владельца", "4 · Choisissez votre interface": "4 · Выберите интерфейс", "Vous pourrez changer en pleine partie dans les Paramètres, en haut de l'écran.": "Вы сможете изменить его по ходу игры в Настройках, вверху экрана.", "Paramètres — interface, son, esthétique, confidentialité": "Настройки — интерфейс, звук, оформление, конфиденциальность", "Esthétique appliquée": "Оформление применено", "Modifiable à tout moment dans les Paramètres, en haut de l'écran.": "Меняется в любой момент в Настройках, вверху экрана.", "Interface, son, esthétique et confidentialité — modifiables à tout moment, même en pleine partie.": "Интерфейс, звук, оформление и конфиденциальность — меняются в любой момент, даже по ходу игры.", "Janvier 2027. Prenez la tête d'un pays, votez vos lois, réglez votre budget et négociez avec 167 nations pilotées par l'IA. Nouveau v11.5 : bouton Paramètres — interface demandée à chaque partie et modifiable en pleine partie, son, esthétique (présidentiel, clair ou état-major) et confidentialité du développeur. Toujours 56 lois, dont celles des ruraux et des urbains.": "Январь 2027 года. Возглавьте страну, принимайте законы, настраивайте бюджет и ведите переговоры со 167 странами под управлением ИИ. Новое в v11.5: кнопка «Настройки» — интерфейс спрашивается при каждой игре и меняется по ходу игры, звук, оформление (президентское, светлое или генштаб) и конфиденциальность у разработчика. По-прежнему 56 законов, включая сельские и городские.", "Paramètres : interface, son, esthétique, confidentialité": "Настройки: интерфейс, звук, оформление, конфиденциальность"}, "ar": {"Paramètres": "الإعدادات", "Ouvrir les paramètres": "فتح الإعدادات", "Fermer les paramètres": "إغلاق الإعدادات", "Interface": "الواجهة", "Esthétique": "المظهر", "Confidentialité et développeur": "الخصوصية والمطوّر", "Simple — 5 rubriques, partie facile": "بسيطة — 5 أقسام، لعبة سهلة", "Complète — 10 onglets, réalisme plein": "كاملة — 10 علامات تبويب، واقعية كاملة", "5 rubriques (Pays, Politique, Monde, Armée, Actualités), partie beaucoup plus facile et indulgente. Toutes les actions essentielles restent disponibles, avec leur coût.": "5 أقسام (البلد، السياسة، العالم، الجيش، الأخبار)، لعبة أسهل بكثير وأكثر تسامحًا. تبقى كل الإجراءات الأساسية متاحة، مع تكلفتها.", "Les 10 onglets d'origine, tous les réglages, et le réalisme plein, sans indulgence.": "علامات التبويب العشر الأصلية، وكل الإعدادات، والواقعية الكاملة دون أي تسامح.", "Demandée à chaque nouvelle partie, modifiable à tout moment en pleine partie, sans perdre votre sauvegarde. En multijoueur, même réalisme pour tous.": "تُطلب عند كل لعبة جديدة، ويمكن تغييرها في أي وقت أثناء اللعب دون فقدان الحفظ. في اللعب الجماعي، الواقعية نفسها للجميع.", "Présidentiel — bleu nuit et doré": "رئاسي — أزرق ليلي وذهبي", "L'esthétique d'origine : bleu nuit profond, doré, ambiance chef d'État.": "المظهر الأصلي: أزرق ليلي عميق وذهبي، أجواء رئيس دولة.", "Moderne clair et lumineux": "عصري فاتح ومشرق", "Fond clair, cartes blanches arrondies, lisibilité maximale.": "خلفية فاتحة وبطاقات بيضاء مستديرة، وضوح أقصى في القراءة.", "État-major — kaki et sable": "هيئة الأركان — كاكي ورملي", "Tons kaki, sable et encre, ambiance salle des opérations.": "درجات الكاكي والرمل والحبر، أجواء غرفة العمليات.", "Appliquée tout de suite, partout dans le jeu, et mémorisée sur cet appareil.": "يُطبق فورًا في اللعبة كلها، ويُحفظ على هذا الجهاز.", "Avec votre accord, le développeur peut voir des statistiques anonymes de connexion : visites, temps de jeu, mode solo ou multijoueur, pays joué et pseudo public en multijoueur. Aucune adresse IP, aucune localisation, aucun e-mail, aucun nom réel. Conservation 90 jours maximum. Refuser ne change rien au jeu.": "بموافقتك، يمكن للمطوّر رؤية إحصائيات اتصال مجهولة: الزيارات ووقت اللعب ووضع اللعب الفردي أو الجماعي والبلد الذي تلعب به واللقب العلني في اللعب الجماعي. لا عنوان IP، لا موقع، لا بريد إلكتروني، لا اسم حقيقي. الاحتفاظ 90 يومًا كحد أقصى. الرفض لا يغيّر شيئًا في اللعبة.", "Autoriser": "السماح", "État actuel : autorisé — le développeur voit les statistiques anonymes.": "الحالة الحالية: مسموح — يرى المطوّر الإحصائيات المجهولة.", "État actuel : refusé — rien n'est envoyé depuis cet appareil.": "الحالة الحالية: مرفوض — لا يُرسل شيء من هذا الجهاز.", "État actuel : pas encore choisi.": "الحالة الحالية: لم يُختر بعد.", "Statistiques du propriétaire": "إحصائيات المالك", "4 · Choisissez votre interface": "4 · اختر واجهتك", "Vous pourrez changer en pleine partie dans les Paramètres, en haut de l'écran.": "يمكنك تغييرها أثناء اللعب في الإعدادات، أعلى الشاشة.", "Paramètres — interface, son, esthétique, confidentialité": "الإعدادات — الواجهة والصوت والمظهر والخصوصية", "Esthétique appliquée": "تم تطبيق المظهر", "Modifiable à tout moment dans les Paramètres, en haut de l'écran.": "قابل للتغيير في أي وقت في الإعدادات، أعلى الشاشة.", "Interface, son, esthétique et confidentialité — modifiables à tout moment, même en pleine partie.": "الواجهة والصوت والمظهر والخصوصية — قابلة للتغيير في أي وقت، حتى أثناء اللعب.", "Janvier 2027. Prenez la tête d'un pays, votez vos lois, réglez votre budget et négociez avec 167 nations pilotées par l'IA. Nouveau v11.5 : bouton Paramètres — interface demandée à chaque partie et modifiable en pleine partie, son, esthétique (présidentiel, clair ou état-major) et confidentialité du développeur. Toujours 56 lois, dont celles des ruraux et des urbains.": "يناير 2027. تولَّ قيادة بلد، وصوّت على قوانينك، واضبط ميزانيتك، وتفاوض مع 167 دولة يديرها الذكاء الاصطناعي. جديد في v11.5: زر الإعدادات — تُطلب الواجهة عند كل لعبة ويمكن تغييرها أثناء اللعب، والصوت، والمظهر (رئاسي أو فاتح أو هيئة أركان)، وخصوصية المطوّر. ما تزال 56 قانونًا، منها الريفية والحضرية.", "Paramètres : interface, son, esthétique, confidentialité": "الإعدادات: الواجهة والصوت والمظهر والخصوصية"}, "zh": {"Paramètres": "设置", "Ouvrir les paramètres": "打开设置", "Fermer les paramètres": "关闭设置", "Interface": "界面", "Esthétique": "外观", "Confidentialité et développeur": "隐私与开发者", "Simple — 5 rubriques, partie facile": "简单 — 5 个板块，轻松游戏", "Complète — 10 onglets, réalisme plein": "完整 — 10 个标签页，完全真实", "5 rubriques (Pays, Politique, Monde, Armée, Actualités), partie beaucoup plus facile et indulgente. Toutes les actions essentielles restent disponibles, avec leur coût.": "5 个板块（国家、政治、世界、军队、新闻），游戏轻松宽容得多。所有重要行动仍然可用，并保留其成本。", "Les 10 onglets d'origine, tous les réglages, et le réalisme plein, sans indulgence.": "原版 10 个标签页、全部设置，以及毫不留情的完全真实模式。", "Demandée à chaque nouvelle partie, modifiable à tout moment en pleine partie, sans perdre votre sauvegarde. En multijoueur, même réalisme pour tous.": "每局新游戏开始时都会询问，游戏中随时可改，不会丢失存档。多人模式中所有人的真实程度相同。", "Présidentiel — bleu nuit et doré": "总统风 — 午夜蓝与金色", "L'esthétique d'origine : bleu nuit profond, doré, ambiance chef d'État.": "原版外观：深邃午夜蓝与金色，国家元首的氛围。", "Moderne clair et lumineux": "现代明亮清新", "Fond clair, cartes blanches arrondies, lisibilité maximale.": "浅色背景、圆角白卡片，可读性最佳。", "État-major — kaki et sable": "总参谋部 — 卡其与沙色", "Tons kaki, sable et encre, ambiance salle des opérations.": "卡其、沙色与墨色调，作战室氛围。", "Appliquée tout de suite, partout dans le jeu, et mémorisée sur cet appareil.": "立即在整个游戏中生效，并保存在此设备上。", "Avec votre accord, le développeur peut voir des statistiques anonymes de connexion : visites, temps de jeu, mode solo ou multijoueur, pays joué et pseudo public en multijoueur. Aucune adresse IP, aucune localisation, aucun e-mail, aucun nom réel. Conservation 90 jours maximum. Refuser ne change rien au jeu.": "经您同意，开发者可以查看匿名连接统计：访问次数、游戏时长、单人或多人模式、所玩国家以及多人模式中的公开昵称。没有 IP 地址、没有位置、没有邮箱、没有真实姓名。最多保留 90 天。拒绝不会改变游戏的任何内容。", "Autoriser": "允许", "État actuel : autorisé — le développeur voit les statistiques anonymes.": "当前状态：已允许 — 开发者可查看匿名统计。", "État actuel : refusé — rien n'est envoyé depuis cet appareil.": "当前状态：已拒绝 — 此设备不会发送任何数据。", "État actuel : pas encore choisi.": "当前状态：尚未选择。", "Statistiques du propriétaire": "所有者统计", "4 · Choisissez votre interface": "4 · 选择您的界面", "Vous pourrez changer en pleine partie dans les Paramètres, en haut de l'écran.": "您可以在游戏进行中通过屏幕顶部的“设置”更改。", "Paramètres — interface, son, esthétique, confidentialité": "设置 — 界面、声音、外观、隐私", "Esthétique appliquée": "外观已应用", "Modifiable à tout moment dans les Paramètres, en haut de l'écran.": "随时可在屏幕顶部的“设置”中更改。", "Interface, son, esthétique et confidentialité — modifiables à tout moment, même en pleine partie.": "界面、声音、外观与隐私 — 随时可改，游戏进行中也可以。", "Janvier 2027. Prenez la tête d'un pays, votez vos lois, réglez votre budget et négociez avec 167 nations pilotées par l'IA. Nouveau v11.5 : bouton Paramètres — interface demandée à chaque partie et modifiable en pleine partie, son, esthétique (présidentiel, clair ou état-major) et confidentialité du développeur. Toujours 56 lois, dont celles des ruraux et des urbains.": "2027 年 1 月。领导一个国家，通过你的法律，设定预算，与 167 个由 AI 掌控的国家谈判。v11.5 新增：设置按钮 — 每局都会询问界面且游戏中可改，还有声音、外观（总统风、明亮或总参谋部）与开发者隐私。仍有 56 部法律，包括农村与城市法律。", "Paramètres : interface, son, esthétique, confidentialité": "设置：界面、声音、外观、隐私"}, "ja": {"Paramètres": "設定", "Ouvrir les paramètres": "設定を開く", "Fermer les paramètres": "設定を閉じる", "Interface": "インターフェース", "Esthétique": "見た目", "Confidentialité et développeur": "プライバシーと開発者", "Simple — 5 rubriques, partie facile": "シンプル — 5つの項目、簡単なゲーム", "Complète — 10 onglets, réalisme plein": "コンプリート — 10タブ、完全なリアリズム", "5 rubriques (Pays, Politique, Monde, Armée, Actualités), partie beaucoup plus facile et indulgente. Toutes les actions essentielles restent disponibles, avec leur coût.": "5つの項目（国、政治、世界、軍隊、ニュース）で、ずっと簡単で寛容なゲームになります。重要なアクションはすべてコスト付きで使えます。", "Les 10 onglets d'origine, tous les réglages, et le réalisme plein, sans indulgence.": "元の10タブ、すべての設定、そして容赦のない完全なリアリズム。", "Demandée à chaque nouvelle partie, modifiable à tout moment en pleine partie, sans perdre votre sauvegarde. En multijoueur, même réalisme pour tous.": "新しいゲームのたびに尋ねられ、セーブを失わずにゲーム中いつでも変更できます。マルチプレイヤーでは全員同じリアリズムです。", "Présidentiel — bleu nuit et doré": "大統領風 — ミッドナイトブルーとゴールド", "L'esthétique d'origine : bleu nuit profond, doré, ambiance chef d'État.": "元の見た目：深いミッドナイトブルーとゴールド、国家元首の雰囲気。", "Moderne clair et lumineux": "モダンで明るいライト", "Fond clair, cartes blanches arrondies, lisibilité maximale.": "明るい背景、丸みのある白いカード、最高の読みやすさ。", "État-major — kaki et sable": "参謀本部 — カーキと砂色", "Tons kaki, sable et encre, ambiance salle des opérations.": "カーキー、砂、インクの色調、作戦室の雰囲気。", "Appliquée tout de suite, partout dans le jeu, et mémorisée sur cet appareil.": "すぐにゲーム全体へ適用され、この端末に記憶されます。", "Avec votre accord, le développeur peut voir des statistiques anonymes de connexion : visites, temps de jeu, mode solo ou multijoueur, pays joué et pseudo public en multijoueur. Aucune adresse IP, aucune localisation, aucun e-mail, aucun nom réel. Conservation 90 jours maximum. Refuser ne change rien au jeu.": "あなたの同意があれば、開発者は匿名の接続統計を見ることができます：訪問、プレイ時間、ソロ／マルチモード、プレイ中の国、マルチでの公開ニックネーム。IPアドレス、位置情報、メール、本名は一切ありません。保存は最大90日。拒否してもゲームは変わりません。", "Autoriser": "許可する", "État actuel : autorisé — le développeur voit les statistiques anonymes.": "現在の状態：許可 — 開発者は匿名統計を見られます。", "État actuel : refusé — rien n'est envoyé depuis cet appareil.": "現在の状態：拒否 — この端末からは何も送信されません。", "État actuel : pas encore choisi.": "現在の状態：まだ選ばれていません。", "Statistiques du propriétaire": "所有者の統計", "4 · Choisissez votre interface": "4 · インターフェースを選ぶ", "Vous pourrez changer en pleine partie dans les Paramètres, en haut de l'écran.": "ゲーム中でも画面上部の「設定」で変更できます。", "Paramètres — interface, son, esthétique, confidentialité": "設定 — インターフェース、音、見た目、プライバシー", "Esthétique appliquée": "見た目を適用しました", "Modifiable à tout moment dans les Paramètres, en haut de l'écran.": "画面上部の「設定」でいつでも変更できます。", "Interface, son, esthétique et confidentialité — modifiables à tout moment, même en pleine partie.": "インターフェース、音、見た目、プライバシー — ゲーム中でもいつでも変更できます。", "Janvier 2027. Prenez la tête d'un pays, votez vos lois, réglez votre budget et négociez avec 167 nations pilotées par l'IA. Nouveau v11.5 : bouton Paramètres — interface demandée à chaque partie et modifiable en pleine partie, son, esthétique (présidentiel, clair ou état-major) et confidentialité du développeur. Toujours 56 lois, dont celles des ruraux et des urbains.": "2027年1月。国を率い、法律を可決し、予算を決め、AIが率いる167か国と交渉しましょう。v11.5の新機能：設定ボタン — インターフェースは毎ゲーム尋ねられゲーム中も変更可能、音、見た目（大統領風、ライト、参謀本部）、開発者へのプライバシー。農村と都市の法律を含む56の法律はそのままです。", "Paramètres : interface, son, esthétique, confidentialité": "設定：インターフェース、音、見た目、プライバシー"}, "hi": {"Paramètres": "सेटिंग्स", "Ouvrir les paramètres": "सेटिंग्स खोलें", "Fermer les paramètres": "सेटिंग्स बंद करें", "Interface": "इंटरफ़ेस", "Esthétique": "दिखावट", "Confidentialité et développeur": "गोपनीयता और डेवलपर", "Simple — 5 rubriques, partie facile": "सरल — 5 खंड, आसान खेल", "Complète — 10 onglets, réalisme plein": "पूर्ण — 10 टैब, पूरा यथार्थ", "5 rubriques (Pays, Politique, Monde, Armée, Actualités), partie beaucoup plus facile et indulgente. Toutes les actions essentielles restent disponibles, avec leur coût.": "5 खंड (देश, राजनीति, विश्व, सेना, समाचार), खेल बहुत आसान और नरम। सभी ज़रूरी क्रियाएँ उनकी लागत सहित उपलब्ध रहती हैं।", "Les 10 onglets d'origine, tous les réglages, et le réalisme plein, sans indulgence.": "मूल 10 टैब, सभी सेटिंग्स और बिना नरमी के पूरा यथार्थ।", "Demandée à chaque nouvelle partie, modifiable à tout moment en pleine partie, sans perdre votre sauvegarde. En multijoueur, même réalisme pour tous.": "हर नए खेल में पूछा जाता है, खेल के बीच कभी भी बदला जा सकता है, सेव नहीं खोता। मल्टीप्लेयर में सबके लिए एक ही यथार्थ।", "Présidentiel — bleu nuit et doré": "राष्ट्रपति शैली — गहरा नीला और सुनहरा", "L'esthétique d'origine : bleu nuit profond, doré, ambiance chef d'État.": "मूल दिखावट: गहरा नीला और सुनहरा, राष्ट्राध्यक्ष जैसा माहौल।", "Moderne clair et lumineux": "आधुनिक हल्का और उज्ज्वल", "Fond clair, cartes blanches arrondies, lisibilité maximale.": "हल्की पृष्ठभूमि, गोल सफ़ेद कार्ड, सबसे अच्छी पठनीयता।", "État-major — kaki et sable": "जनरल स्टाफ़ — खाकी और रेत", "Tons kaki, sable et encre, ambiance salle des opérations.": "खाकी, रेत और स्याही के रंग, ऑपरेशन रूम जैसा माहौल।", "Appliquée tout de suite, partout dans le jeu, et mémorisée sur cet appareil.": "तुरंत पूरे खेल में लागू होता है और इस डिवाइस पर याद रहता है।", "Avec votre accord, le développeur peut voir des statistiques anonymes de connexion : visites, temps de jeu, mode solo ou multijoueur, pays joué et pseudo public en multijoueur. Aucune adresse IP, aucune localisation, aucun e-mail, aucun nom réel. Conservation 90 jours maximum. Refuser ne change rien au jeu.": "आपकी सहमति से डेवलपर अनाम कनेक्शन आँकड़े देख सकता है: विज़िट, खेल का समय, सोलो या मल्टीप्लेयर मोड, खेला गया देश और मल्टीप्लेयर में सार्वजनिक उपनाम। कोई IP पता नहीं, कोई स्थान नहीं, कोई ई-मेल नहीं, कोई असली नाम नहीं। अधिकतम 90 दिन तक रखा जाता है। मना करने से खेल में कुछ नहीं बदलता।", "Autoriser": "अनुमति दें", "État actuel : autorisé — le développeur voit les statistiques anonymes.": "वर्तमान स्थिति: अनुमति है — डेवलपर अनाम आँकड़े देखता है।", "État actuel : refusé — rien n'est envoyé depuis cet appareil.": "वर्तमान स्थिति: मना किया गया — इस डिवाइस से कुछ नहीं भेजा जाता।", "État actuel : pas encore choisi.": "वर्तमान स्थिति: अभी नहीं चुना गया।", "Statistiques du propriétaire": "मालिक के आँकड़े", "4 · Choisissez votre interface": "4 · अपना इंटरफ़ेस चुनें", "Vous pourrez changer en pleine partie dans les Paramètres, en haut de l'écran.": "आप खेल के बीच स्क्रीन के ऊपर सेटिंग्स में बदल सकते हैं।", "Paramètres — interface, son, esthétique, confidentialité": "सेटिंग्स — इंटरफ़ेस, ध्वनि, दिखावट, गोपनीयता", "Esthétique appliquée": "दिखावट लागू हुई", "Modifiable à tout moment dans les Paramètres, en haut de l'écran.": "स्क्रीन के ऊपर सेटिंग्स में कभी भी बदला जा सकता है।", "Interface, son, esthétique et confidentialité — modifiables à tout moment, même en pleine partie.": "इंटरफ़ेस, ध्वनि, दिखावट और गोपनीयता — कभी भी बदले जा सकते हैं, खेल के बीच भी।", "Janvier 2027. Prenez la tête d'un pays, votez vos lois, réglez votre budget et négociez avec 167 nations pilotées par l'IA. Nouveau v11.5 : bouton Paramètres — interface demandée à chaque partie et modifiable en pleine partie, son, esthétique (présidentiel, clair ou état-major) et confidentialité du développeur. Toujours 56 lois, dont celles des ruraux et des urbains.": "जनवरी 2027। एक देश का नेतृत्व करें, अपने कानून पारित करें, बजट तय करें और AI द्वारा चलाए जाने वाले 167 देशों से बातचीत करें। v11.5 में नया: सेटिंग्स बटन — इंटरफ़ेस हर खेल में पूछा जाता है और खेल के बीच बदला जा सकता है, ध्वनि, दिखावट (राष्ट्रपति, हल्की या जनरल स्टाफ़) और डेवलपर गोपनीयता। ग्रामीण और शहरी कानूनों सहित 56 कानून बरकरार।", "Paramètres : interface, son, esthétique, confidentialité": "सेटिंग्स: इंटरफ़ेस, ध्वनि, दिखावट, गोपनीयता"}};Object.keys(F).forEach(function(l){I18N_FIX[l]=Object.assign({},I18N_FIX[l]||{},F[l])})})();
 var I18N_UNITS={
  fr:{bn:"Md $",m:"M $",k:"k $",popBn:"Md d'hab.",popM:"M d'hab.",crowdM:"million",crowdMs:"millions",people:"personnes",thousand:"000"},
  en:{bn:"$bn",m:"$m",k:"$k",popBn:"bn people",popM:"m people",crowdM:"million",crowdMs:"million",people:"people",thousand:"000"},
@@ -1864,9 +2157,9 @@ function i18nLoadPack(code){
     /* Chemin normal du paquet, puis racine si l'envoi GitHub a aplati
        le dossier assets/ : sans ce secours, seule la petite traduction
        intégrée s'appliquait et presque tout restait en français. */
-    var paths=["assets/souverain-i18n-"+code+".js?v=11.2",
-               "souverain-i18n-"+code+".js?v=11.2",
-               "assets/souverain-i18n-"+code+".js?v=11.2-"+Date.now()];
+    var paths=["assets/souverain-i18n-"+code+".js?v=11.3",
+               "souverain-i18n-"+code+".js?v=11.3",
+               "assets/souverain-i18n-"+code+".js?v=11.3-"+Date.now()];
     function finish(pack){if(done)return;done=true;resolve(pack)}
     function attempt(idx){
       if(done)return;
@@ -2480,7 +2773,25 @@ function dateStr(){return MONTHS[S.month]+" "+S.year}
 /* ---------------- État du jeu ---------------- */
 var C = {};      /* pays runtime */
 var S = null;    /* partie */
-var UI = {panel:null, selected:null, mode:"politique", difficulty:1, pickId:"250", partyIdx:0, playing:false, speed:1, timer:null, spyTarget:null, unread:0, sub:{budget:"overview",politics:"main",society:"main"}, lawCat:"Tout", ministerSel:"eco", regionSel:0, programSel:"def"};
+var UI = {simple:(function(){try{return window.localStorage.getItem("souverain.uiMode")!=="complete"}catch(e){return true}})(),groupLast:{},panel:null, selected:null, mode:"politique", difficulty:1, pickId:"250", partyIdx:0, playing:false, speed:1, timer:null, spyTarget:null, unread:0, sub:{budget:"overview",politics:"main",society:"main"}, lawCat:"Tout", ministerSel:"eco", regionSel:0, programSel:"def"};
+
+/* ---------- v11.4 : la dureté de la partie suit le mode d'interface ----------
+   ✨ Simple (5 rubriques) : partie beaucoup plus facile et indulgente en
+   solo — moins d'options affichées, donc conséquences adoucies (finances,
+   popularité, crises, IA moins agressives, +1 ⚡ par mois). Les actions
+   essentielles restent TOUTES disponibles, avec leur coût en ⚡ et en
+   argent, et guerres / crises / événements mondiaux gardent leurs alertes
+   et leurs choix de réaction : on ne rate rien d'important.
+   🧩 Complète (mode maximum) : réalisme plein, aucune indulgence.
+   En multijoueur, aucun adoucissement : même réalisme pour tous les
+   joueurs du monde, quel que soit leur affichage. */
+function modeFacile(){return !!(UI.simple&&!(S&&S.v105&&S.v105.multi))}
+function modeRealiste(){return !!(!UI.simple&&!(S&&S.v105&&S.v105.multi))}
+function effDiff(){ /* difficulté effective de la simulation (0/1/2) */
+  if(!S)return UI.difficulty;
+  if(S.v105&&S.v105.multi)return S.difficulty;
+  return clamp(S.difficulty+(UI.simple?-1:1),0,2);
+}
 
 function buildCountries(){
   C={};
@@ -2681,14 +2992,15 @@ function monthlyFinance(){
   var p=C[S.player];
   var collection=1-S.ind.corrupt/320;                 /* la corruption mange les recettes */
   var td=(typeof v9TaxDetail==="function")?v9TaxDetail():{mult:1,spendPct:0,fundYieldPct:0};
-  var revenue=p.gdp*(S.tax/100)/12*collection*td.mult
-    +p.gdp*(td.fundYieldPct||0)/100/12;
+  var revenue=(p.gdp*(S.tax/100)/12*collection*td.mult
+    +p.gdp*(td.fundYieldPct||0)/100/12)*(modeFacile()?1.05:1); /* v11.4 Simple : recettes mieux collectées */
   var spend=p.gdp*(budgetTotal()+(td.spendPct||0))/100/12;
   if(S.v7)spend*=1+(64-S.v7.retirementAge)*0.008; /* âge de retraite : dépenses sociales */
   var maintRaw=EQUIPMENT.reduce(function(s,e){return s+(S.equipment[e.k]||0)*e.cost*0.004},0);
-  var maint=Math.min(maintRaw,v109MaintCap(p)); /* v10.9 : coût fixe échelonné au PIB */
+  var maint=Math.min(maintRaw,v109MaintCap(p))*(modeFacile()?0.8:modeRealiste()?1.1:1); /* v10.9 échelonné au PIB ; v11.4 selon le mode */
   var rate=S.v7?sovereignRate()/100:(0.028+Math.max(0,S.debtPct-80)*0.0006);
-  var interest=p.gdp*(S.debtPct/100)*rate/12*v109InterestFactor(p);
+  var interest=p.gdp*(S.debtPct/100)*rate/12*v109InterestFactor(p)
+    *(modeFacile()?0.6:modeRealiste()?1.12:1); /* v11.4 : marchés indulgents en Simple, stricts en Complète */
   var _ex109=v109FinanceExtras(p);
   var _troops109=(typeof v109TroopLogistics==="function")
     ?v109TroopLogistics():{monthly:0,pending:0,external:0};
@@ -2701,6 +3013,7 @@ function monthlyFinance(){
   var tradeBonus=Math.min(S.trade.length,10)*p.gdp*0.00012*(td.tradeMult||1);
   /* tributs des vassaux + solde net des territoires annexés/autonomes */
   var annexNet=(typeof annexMonthlyNet==="function")?annexMonthlyNet():0;
+  if(modeFacile())war*=0.75;else if(modeRealiste())war*=1.1; /* v11.4 : coût des opérations selon le mode */
   var total=revenue+tradeBonus+_ex109.aid+_ex109.resources+annexNet-spend-maint-interest-war;
   return {revenue:revenue,spend:spend,maint:maint,maintRaw:maintRaw,interest:interest,war:war,
     deploymentCost:war,troops:_troops109,
@@ -2713,9 +3026,9 @@ function targetIndicators(){
     edu:clamp(16+b.edu*11+b.rec*2.2,10,98),
     health:clamp(22+b.san*9.5,15,98),
     env:clamp(30+b.env*13-b.inf*1.6,8,96),
-    stab:clamp(53+b.sec*6+b.soc*1.3-S.ind.unemp*1.7-S.ind.infl*2.2+(p.regime!=="dem"?8:-Math.max(0,b.sec-3)*7),4,97),
+    stab:clamp(53+b.sec*6+b.soc*1.3-S.ind.unemp*1.7-S.ind.infl*2.2+(p.regime!=="dem"?8:-Math.max(0,b.sec-3)*7)+(modeFacile()?5:0),4,97),
     corrupt:clamp(66-p.demo*0.55-b.sec*2.4+(S.tax>42?6:0),3,85),
-    happy:clamp(26+S.ind.health*0.24+S.ind.edu*0.14+b.soc*1.7+b.env*1.6+(b.cul||0)*2.4-S.ind.unemp*1.5-S.ind.infl*1.8,8,96)
+    happy:clamp(26+S.ind.health*0.24+S.ind.edu*0.14+b.soc*1.7+b.env*1.6+(b.cul||0)*2.4-S.ind.unemp*1.5-S.ind.infl*1.8+(modeFacile()?4:0),8,96)
   };
 }
 function playerGrowth(){
@@ -2726,12 +3039,12 @@ function playerGrowth(){
   g-=S.ind.corrupt*0.014;
   g+=Math.min(S.trade.length,8)*0.06;
   g+=(S.ind.stab-60)*0.016;
-  if(S.wars.some(function(w){return w.a===S.player||w.b===S.player}))g-=1.7;
+  if(S.wars.some(function(w){return w.a===S.player||w.b===S.player}))g-=modeFacile()?0.9:1.7;
   if(S.v101&&S.v101.mobilization){
     g+=(S.v101.mobilization.factory||0)*0.006-(S.v101.mobilization.level||0)*0.004
       +(S.v101.mobilization.warEconomy?0.18:0)-Math.min(0.5,(S.v101.refugees||0)*0.012);
   }
-  if(S.sanctions.length)g-=0.1*S.sanctions.length;
+  if(S.sanctions.length)g-=(modeFacile()?0.05:0.1)*S.sanctions.length;
   if(typeof v9TaxDetail==="function")g+=v9TaxDetail().growth;
   if(S.v9)g+=(S.v9.metrics.businessConfidence-55)*0.006+(S.v9.metrics.foodSecurity-55)*0.002;
   if(S.v7){
@@ -2742,6 +3055,7 @@ function playerGrowth(){
     g+=(S.v7.immigration-1)*0.18;
     g+=(S.v7.ministers.eco-58)*0.006;
   }
+  if(modeFacile())g+=0.4; /* v11.4 Simple : économie plus porteuse */
   g+=rnd(-0.45,0.45);
   return clamp(g,-4.5,7.5);
 }
@@ -2787,7 +3101,8 @@ function tickPlayer(){
   /* popularité */
   var popT=clamp(47+g*2.6-S.ind.unemp*1.25-S.ind.infl*2.0+S.budgets.soc*0.85+S.budgets.san*0.55
     -Math.max(0,S.tax-36)*0.75+(S.ind.happy-58)*0.28-(S.wars.length?7:0)+(p.regime!=="dem"?13:0)+td9.pop
-    +(S.v101&&S.v101.mobilization?((S.v101.mobilization.support||0)-(S.v101.mobilization.opposition||0))*0.08:0),4,94);
+    +(S.v101&&S.v101.mobilization?((S.v101.mobilization.support||0)-(S.v101.mobilization.opposition||0))*0.08:0)
+    +(modeFacile()?6:0),4,94); /* v11.4 Simple : électeurs plus indulgents */
   S.ind.popu+=(popT-S.ind.popu)*0.10+rnd(-0.7,0.7);
   S.ind.popu=clamp(S.ind.popu,3,96);
   /* sondages : le parti au pouvoir suit la popularité, les autres se partagent le reste */
@@ -2902,7 +3217,7 @@ function aiTick(){
          &&warForecast(id,prey).ratio<1.3)prey=null; /* l'IA calcule avant d'envahir */
       if(prey&&!atWar&&!(prey===S.player&&S.turn<10)
          &&!(typeof v11Active==="function"&&v11Active())
-         &&Math.random()<(S.difficulty===2?0.34:0.20)){
+         &&Math.random()<(effDiff()===2?0.34:0.20)*(modeFacile()?0.6:1)){
         startWar(id,prey,"expansion");
         say("Conflit","⚔️",c.name+" envahit "+C[prey].name+" !",
           "Les chars de "+c.name+" ont franchi la frontière à l'aube. "+leaderOf(id)+" parle d'« opération de sécurisation », le monde parle d'agression. Les chancelleries condamnent.",3);
@@ -2994,7 +3309,7 @@ function aiTick(){
   /* crise mondiale occasionnelle — en multi v11, elle vient du
      journal partagé, identique pour tous les joueurs */
   if(!(typeof v11Active==="function"&&v11Active())
-     &&Math.random()<0.055+ S.difficulty*0.02){
+     &&Math.random()<(0.055+effDiff()*0.02)*(modeFacile()?0.45:1)){
     var crises=[
       ["Économie","📉","Les marchés mondiaux décrochent","Une bulle spéculative éclate : toutes les économies encaissent le choc, la vôtre comprise."],
       ["Climat","🌡️","Canicule historique sur plusieurs continents","Récoltes menacées, réseaux électriques sous tension. Les pays les mieux préparés s'en sortent mieux."],
@@ -3002,7 +3317,7 @@ function aiTick(){
       ["Société","🦠","Alerte sanitaire mondiale","Un nouveau virus circule. Les systèmes de santé robustes feront la différence."]];
     var cr=pick(crises);
     var resilience=(S.ind.health+S.ind.env)/2;
-    var hit=clamp(1.1-resilience/130,0.25,1.1);
+    var hit=clamp(1.1-resilience/130,0.25,1.1)*(modeFacile()?0.55:1); /* v11.4 : choc mondial adouci en Simple, alerte inchangée */
     C[S.player].gdp*=1-hit/100;S.ind.popu=clamp(S.ind.popu-hit*2.2,0,96);
     Object.keys(C).forEach(function(id){if(id!==S.player)C[id].gdp*=1-rnd(0.2,1)/100});
     pushNews(cr[0],cr[1],cr[2],cr[3],3);
@@ -3250,10 +3565,10 @@ function effWarPower(id,foe,w){
   p*=airEdge;
   if(airEdge>1.05)factors.push("supériorité aérienne/navale");
   else if(airEdge<0.95)factors.push("ciel contesté par la DCA adverse");
-  /* difficulté : 0 facile, 1 normal, 2 difficile */
-  if(S&&S.difficulty!==1){
-    if(id===S.player)p*=S.difficulty===0?1.14:0.94;
-    else if(foe===S.player)p*=S.difficulty===0?0.8:1.16;
+  /* difficulté effective : 0 facile, 1 normal, 2 difficile (v11.4 : suit le mode) */
+  if(S&&effDiff()!==1){
+    if(id===S.player)p*=effDiff()===0?1.14:0.94;
+    else if(foe===S.player)p*=effDiff()===0?0.8:1.16;
   }
   var coal=coalitionPower(id,foe,!attacking,w);
   if(coal.power>2){
@@ -3854,7 +4169,7 @@ function maybeEvent(){
 function runElection(){
   var p=C[S.player];
   var results=S.parties.map(function(x,i){
-    var swing=rnd(-3.2,3.2)+(i===S.partyIdx?(S.ind.popu-50)*0.09:0);
+    var swing=rnd(-3.2,3.2)+(i===S.partyIdx?(S.ind.popu-50)*0.09+(modeFacile()?2.5:0):0);
     return {i:i,share:Math.max(1,x.share+swing)};
   }).sort(function(a,b){return b.share-a.share});
   var tot=results.reduce(function(s,r){return s+r.share},0);
@@ -3904,7 +4219,7 @@ function advanceMonth(){
   if(typeof v95BeforeMonth==="function")v95BeforeMonth();
   S.turn++;S.month++;
   if(S.month>11){S.month=0;S.year++}
-  S.ap=Math.min(6,S.ap+3);
+  S.ap=Math.min(6,S.ap+(modeFacile()?4:3)); /* v11.4 Simple : +1 ⚡/mois pour agir, coûts des actions inchangés */
   Object.keys(S.spyCooldown).forEach(function(k){
     if(S.spyCooldown[k]>0)S.spyCooldown[k]--});
   tickPlayer();
@@ -3922,18 +4237,18 @@ function advanceMonth(){
   if(typeof tickV9==="function")tickV9();
   /* crises de régime */
   if(S.ind.stab<22){S.crisisMonths++;
-    if(S.crisisMonths>=3&&Math.random()<0.4){
-      S.crisisMonths=0;S.ind.stab=42;S.ind.popu=clamp(S.ind.popu-10,2,96);
-      C[S.player].gdp*=0.985;
+    if(S.crisisMonths>=3&&Math.random()<(modeFacile()?0.15:0.4)){
+      S.crisisMonths=0;S.ind.stab=42;S.ind.popu=clamp(S.ind.popu-(modeFacile()?5:10),2,96);
+      C[S.player].gdp*=modeFacile()?0.993:0.985;
       queueModal({sfx:"event",over:"Crise de régime",title:"Tentative de coup d'État déjouée",
         body:"Des unités rebelles ont tenté de prendre la capitale. Les forces loyalistes ont tenu, mais le pays est ébranlé et les investisseurs fuient. Il faudra restaurer la confiance.",
-        choices:[{t:"Purger et reconstruire",s:"Stabilité restaurée à 42, popularité −10, PIB −1,5 %.",fn:function(){}}]});
+        choices:[{t:"Purger et reconstruire",s:modeFacile()?"Stabilité restaurée à 42, popularité −5, PIB −0,7 % (mode Simple : choc adouci).":"Stabilité restaurée à 42, popularité −10, PIB −1,5 %.",fn:function(){}}]});
       pushNews("Politique","🚨","Coup d'État déjoué en "+C[S.player].name,
         "Nuit de tensions à "+C[S.player].capital+". Le gouvernement reste en place, fragilisé.",3);
     }
   }else S.crisisMonths=0;
   if(S.debtPct>150&&S.turn%4===0){
-    S.ind.popu=clamp(S.ind.popu-3,2,96);
+    S.ind.popu=clamp(S.ind.popu-(modeFacile()?1:3),2,96);
     pushNews("Économie","💸","La dette de "+C[S.player].name+" inquiète les marchés",
       fmt(S.debtPct)+" % du PIB : les taux d'emprunt s'envolent et étranglent votre budget. Réduisez le déficit ou relancez la croissance.",2);
     toast("💸 Dette critique",fmt(S.debtPct)+" % du PIB. Les intérêts dévorent votre budget.","bad");
@@ -3982,7 +4297,7 @@ function endGame(reason){
 }
 
 /* ---------------- Actions du joueur ---------------- */
-function spendAP(n){if(S.ap<n){toast("⏳ Points d'action insuffisants","Avancez d'un mois pour en récupérer (+3 par mois).","bad");return false}
+function spendAP(n){if(S.ap<n){toast("⏳ Points d'action insuffisants","Avancez d'un mois pour en récupérer (+"+(modeFacile()?4:3)+" par mois).","bad");return false}
   S.ap-=n;return true}
 function payCost(md){ /* paie en Md$, emprunte si besoin */
   if(S.treasury>=md){S.treasury-=md;return true}
@@ -4408,7 +4723,7 @@ function doSpy(missionKey,target){
    (effectifs, moral, munitions, bases…), société, recherche,
    popularité par catégorie, quêtes du conseil, projets à délai.
    ============================================================ */
-var GAME_VERSION="v11.2";
+var GAME_VERSION="v11.4";
 function makeV7(p){
   var active=Math.max(4,Math.round(p.pop*3.4*(0.5+(S?S.budgets.def:2)/4)));
   var nucShare=p.id==="250"?38:(p.nuke?16:4);
@@ -5832,11 +6147,14 @@ function panelParlement(){
       +'Lois organiques : 55 % des voix. Lois constitutionnelles : 60 % ou référendum.</p></div>';
   }else{
     var lawCat=UI.lawCat||"Tout";
-    var visibleLaws=LAWS.filter(function(l){return lawCat==="Tout"||l.cat===lawCat});
+    var visibleLaws=LAWS.filter(function(l){return lawCat==="Tout"||(lawCat==="Ruraux"?l.audience==="ruraux":lawCat==="Urbains"?l.audience==="urbains":l.cat===lawCat)});
     html+='<div class="secT">📜 Proposer un projet de loi — '+LAWS.length+' textes (points d\'action : '+S.ap+')</div>'
-      +'<div class="v9Chips">'+V9_LAW_CATS.map(function(c){
-          var n=c==="Tout"?LAWS.length:LAWS.filter(function(l){return l.cat===c}).length;
-          return '<button class="chip'+(lawCat===c?" on":"")+'" data-lawcat="'+c+'">'+c+' · '+n+'</button>'}).join("")+'</div>'
+      +'<div class="v9Chips">'+["Tout","Ruraux","Urbains"].concat(V9_LAW_CATS.slice(1)).map(function(c){
+          var n=c==="Tout"?LAWS.length:LAWS.filter(function(l){
+            return c==="Ruraux"?l.audience==="ruraux"
+              :c==="Urbains"?l.audience==="urbains":l.cat===c}).length;
+          var lab=c==="Ruraux"?"🌾 Ruraux":c==="Urbains"?"🏙️ Urbains":c;
+          return '<button class="chip'+(lawCat===c?" on":"")+'" data-lawcat="'+c+'">'+lab+' · '+n+'</button>'}).join("")+'</div>'
       +visibleLaws.map(function(l){
         var done=!l.repeatable&&v.adopted.indexOf(l.k)>=0;
         var cd=(v.lawCooldown[l.k]||0)>S.turn;
@@ -5848,14 +6166,16 @@ function panelParlement(){
           +'<span class="ic">'+l.ic+'</span><span style="flex:1"><span class="t">'+l.n
           +(done?' <span class="tag high">En vigueur</span>':cd?' <span class="tag low">Rejeté récemment</span>':"")+'</span>'
           +'<span class="lawMeta"><span class="tag mid">'+esc(l.cat||"Société")+'</span>'
+          +(l.audience?'<span class="tag '+(l.audience==="ruraux"?"rural":"urbain")+'">'
+            +(l.audience==="ruraux"?"🌾 Ruraux":"🏙️ Urbains")+'</span>':"")
           +'<span class="tag '+(l.type==="constitutionnelle"?"low":l.type==="organique"?"mid":"high")+'">'+esc(l.type||"ordinaire")+'</span>'
           +'<span class="tag '+(l.difficulty>=4?"low":l.difficulty>=3?"mid":"high")+'">Difficulté '+(l.difficulty||2)+'/5</span>'
-          +'<span class="tag mid">Coût politique '+(l.politicalCost||4)+'</span>'
+          +'<span class="tag mid lawCostTag">Coût politique '+(l.politicalCost||4)+'</span>'
           +(l.decree?'<span class="tag high">Décret possible</span>':"")+'</span>'
           +'<span class="s" style="display:block">'+l.s+'</span>'
           +'<span class="s" style="display:block;color:var(--gold2)">'+l.fx+' · popularité '
           +(l.pop>=0?"+":"")+l.pop+'</span>'
-          +'<span class="s" style="display:block;color:var(--mut)">Application immédiate, puis bilan officiel à 6 mois (popularité, économie, stabilité, relations) dans « Répercussions des lois » ci-dessous.</span>'
+          +'<span class="s lawAppNote" style="display:block;color:var(--mut)">Application immédiate, puis bilan officiel à 6 mois (popularité, économie, stabilité, relations) dans « Répercussions des lois » ci-dessous.</span>'
           +(l.condText?'<span class="s" style="display:block;color:'+(cond?"var(--red)":"var(--green)")+'">Condition : '+esc(l.condText)+(cond?" — non remplie":" — remplie")+'</span>':"")
           +'<span class="s" style="display:block;color:'+(estL.adopted?"var(--green)":"var(--red)")
           +'">Vote estimé : '+estL.pour+' pour / '+estL.contre+' contre'
@@ -7877,7 +8197,7 @@ function exitToStart(){
   S=null;
   if(typeof rebuildMapAnimations==="function")rebuildMapAnimations(true);UI.panel=null;UI.selected=null;UI.spyTarget=null;UI.playing=false;
   if(UI.timer)clearInterval(UI.timer);
-  ["#rail","#ticker","#mapModes","#mapTools","#dateBox","#speedCtl","#nextBtn","#saveBtn","#menuBtn","#multiBtn","#legend"]
+  ["#rail","#ticker","#mapModes","#mapModesBtn","#mapTools","#dateBox","#speedCtl","#nextBtn","#saveBtn","#menuBtn","#multiBtn","#legend"]
     .forEach(function(s){var el=$(s);if(el)el.classList.add("hidden")});
   var _pb=$("#pauseBtn");if(_pb){_pb.textContent="▶";_pb.classList.remove("on")}
   var _nb=$("#nextBtn");if(_nb){_nb.disabled=false;_nb.textContent="Mois suivant ▸"}
@@ -10669,7 +10989,7 @@ function buildCapitaleScene(st){
 
 /* =+
    v9 — taxation détaillée, programmes par ministère, finances
-   avancées, ministres choisis, 46 lois, carte vivante animée,
+   avancées, ministres choisis, 56 lois, carte vivante animée,
    régions, opinion, acteurs et grands programmes.
    Tout l'état nouveau vit dans S.v9 (données simples) :
    les parties v8/v8.5 sont complétées par ensureV9(),
@@ -11726,6 +12046,60 @@ V9_NEW_LAWS.forEach(function(l){
   l.decree=l.difficulty<=2&&l.type==="ordinaire";
   if(!lawByKey(l.k))LAWS.push(l);
 });
+/* ---------------- Lois v11.3 : +10 textes (56 au total),
+   surtout pour les ruraux 🌾, et pour les urbains 🏙️ ---------------- */
+var V113_NEW_LAWS=[
+ {k:"servicesRuraux",ic:"🏡",n:"Services publics de proximité en zone rurale",cat:"Territoires",type:"ordinaire",difficulty:2,audience:"ruraux",axis:-10,pop:5,costPct:.35,
+  s:"Maisons France services, bureaux de poste et guichets maintenus dans les bourgs : plus besoin de faire 40 km pour un papier.",
+  fx:"Ruraux +9 · satisfaction des régions +4 · stabilité +2",
+  apply:function(m){S.v7.cats.ruraux=clamp(S.v7.cats.ruraux+9*m,2,98);S.v9.regions.forEach(function(r){r.satisfaction=clamp(r.satisfaction+4*m,2,99)});S.ind.stab=clamp(S.ind.stab+2*m,2,99)}},
+ {k:"medecinsCampagne",ic:"🩺",n:"Médecins et infirmiers de campagne",cat:"Santé",type:"ordinaire",difficulty:2,audience:"ruraux",axis:-15,pop:6,costPct:.4,
+  s:"Primes d'installation, maisons de santé pluridisciplinaires et télémédecine assistée dans les déserts médicaux.",
+  fx:"Ruraux +8 · santé +4 · retraités +4",
+  apply:function(m){S.v7.cats.ruraux=clamp(S.v7.cats.ruraux+8*m,2,98);S.ind.health=clamp(S.ind.health+4*m,2,99);S.v7.cats.retraites=clamp(S.v7.cats.retraites+4*m,2,98)}},
+ {k:"fibreVillages",ic:"📶",n:"Fibre et 5G pour tous les villages",cat:"Numérique",type:"ordinaire",difficulty:2,audience:"ruraux",axis:-5,pop:5,costPct:.45,
+  s:"Couverture intégrale des zones blanches : télétravail, entreprises et services en ligne jusque dans les hameaux.",
+  fx:"Ruraux +7 · fibre +8 · jeunes +3",
+  apply:function(m){S.v7.cats.ruraux=clamp(S.v7.cats.ruraux+7*m,2,98);S.v7.society.fibre=clamp(S.v7.society.fibre+8*m,2,99);S.v7.cats.jeunes=clamp(S.v7.cats.jeunes+3*m,2,98)}},
+ {k:"revenuAgricole",ic:"🚜",n:"Revenu garanti des agriculteurs",cat:"Territoires",type:"ordinaire",difficulty:3,audience:"ruraux",axis:-20,pop:6,costPct:.5,
+  s:"Prix planchers, contrats équitables avec la grande distribution et aide à l'installation des jeunes agriculteurs.",
+  fx:"Ruraux +10 · sécurité alimentaire +6 · entreprises −3",
+  apply:function(m){S.v7.cats.ruraux=clamp(S.v7.cats.ruraux+10*m,2,98);S.v9.metrics.foodSecurity=clamp(S.v9.metrics.foodSecurity+6*m,2,99);S.v7.cats.entreprises=clamp(S.v7.cats.entreprises-3*m,2,98)}},
+ {k:"petitesLignes",ic:"🚂",n:"Réouverture des petites lignes ferroviaires",cat:"Territoires",type:"ordinaire",difficulty:3,audience:"ruraux",axis:-18,pop:5,costPct:.55,
+  s:"Trains du quotidien restaurés, gares rouvertes et cars de rabattement : la campagne reconnectée aux villes moyennes.",
+  fx:"Ruraux +8 · environnement +3 · urbains +2",
+  apply:function(m){S.v7.cats.ruraux=clamp(S.v7.cats.ruraux+8*m,2,98);S.ind.env=clamp(S.ind.env+3*m,2,99);S.v7.cats.urbains=clamp(S.v7.cats.urbains+2*m,2,98)}},
+ {k:"ecolesVillages",ic:"🏫",n:"Maintien des écoles et commerces de village",cat:"Éducation",type:"ordinaire",difficulty:2,audience:"ruraux",axis:-8,pop:6,costPct:.3,
+  s:"Aucune fermeture d'école sans accord du maire, aide aux derniers commerces et aux cafés-boulangeries des bourgs.",
+  fx:"Ruraux +9 · éducation +2 · bonheur +2",
+  apply:function(m){S.v7.cats.ruraux=clamp(S.v7.cats.ruraux+9*m,2,98);S.ind.edu=clamp(S.ind.edu+2*m,2,99);S.ind.happy=clamp(S.ind.happy+2*m,2,99)}},
+ {k:"transportsUrbains",ic:"🚇",n:"Transports en commun renforcés en ville",cat:"Société",type:"ordinaire",difficulty:3,audience:"urbains",axis:-35,pop:6,costPct:.6,
+  s:"Métros, tramways et bus plus fréquents, tarifs jeunes et salariés allégés, pôles d'échanges dans les banlieues.",
+  fx:"Urbains +9 · environnement +3 · jeunes +5",
+  apply:function(m){S.v7.cats.urbains=clamp(S.v7.cats.urbains+9*m,2,98);S.ind.env=clamp(S.ind.env+3*m,2,99);S.v7.cats.jeunes=clamp(S.v7.cats.jeunes+5*m,2,98)}},
+ {k:"loyersEncadres",ic:"🔑",n:"Encadrement des loyers en zone tendue",cat:"Société",type:"ordinaire",difficulty:3,audience:"urbains",axis:-40,pop:6,costPct:.15,
+  s:"Plafonnement des loyers dans les grandes villes, encadrement des locations touristiques et garantie des loyers impayés.",
+  fx:"Urbains +8 · logement +5 · entreprises −4",
+  apply:function(m){S.v7.cats.urbains=clamp(S.v7.cats.urbains+8*m,2,98);S.v7.society.housing=clamp(S.v7.society.housing+5*m,2,99);S.v7.cats.entreprises=clamp(S.v7.cats.entreprises-4*m,2,98)}},
+ {k:"quartiersSurete",ic:"🏘️",n:"Sécurité et rénovation des quartiers",cat:"Sécurité",type:"ordinaire",difficulty:2,audience:"urbains",axis:25,pop:5,costPct:.4,
+  s:"Police de proximité, éclairage et espaces publics rénovés, médiateurs et équipements sportifs dans les quartiers sensibles.",
+  fx:"Urbains +7 · criminalité −5 · logement +3",
+  apply:function(m){S.v7.cats.urbains=clamp(S.v7.cats.urbains+7*m,2,98);S.v7.society.crime=clamp(S.v7.society.crime-5*m,2,95);S.v7.society.housing=clamp(S.v7.society.housing+3*m,2,99)}},
+ {k:"parcsUrbains",ic:"🌳",n:"Parcs et îlots de fraîcheur en ville",cat:"Climat",type:"ordinaire",difficulty:2,audience:"urbains",axis:-25,pop:5,costPct:.35,
+  s:"Arbres, fontaines, cours d'école végétalisées et lutte contre la pollution de l'air dans les centres-villes.",
+  fx:"Urbains +7 · environnement +5 · santé +2",
+  apply:function(m){S.v7.cats.urbains=clamp(S.v7.cats.urbains+7*m,2,98);S.ind.env=clamp(S.ind.env+5*m,2,99);S.ind.health=clamp(S.ind.health+2*m,2,99)}}
+];
+V113_NEW_LAWS.forEach(function(l){
+  l.politicalCost=l.difficulty*2;
+  l.decree=l.difficulty<=2&&l.type==="ordinaire";
+  if(!lawByKey(l.k))LAWS.push(l);
+});
+/* lois existantes rattachées aux filtres 🌾 / 🏙️ */
+[["agricultureSouveraine","ruraux"],["logementSocial","urbains"],
+ ["policeMunicipale","urbains"]].forEach(function(x){
+  var l=lawByKey(x[0]);if(l&&!l.audience)l.audience=x[1]});
+
 function v9LawApCost(law){return law.type==="ordinaire"?1:2}
 function v9LawThreshold(law){
   var total=parlInfo().total;
@@ -12440,6 +12814,18 @@ function v95Cond(code){
 function v95ApplyFx(fx){
   if(!fx)return;
   var p=C[S.player];
+  /* v11.4 Simple : les événements arrivent toujours, avec leurs choix de
+     réaction, mais leurs effets négatifs sont adoucis (×0,55). */
+  if(modeFacile()){
+    fx=Object.assign({},fx);
+    ["popu","stab","edu","health","env","happy","tech","mil","readiness","morale","govSupport","counter"].forEach(function(k){
+      if(fx[k]<0)fx[k]*=0.55});
+    ["corrupt","unemp","infl","debt","crime","anger"].forEach(function(k){
+      if(fx[k]>0)fx[k]*=0.55});
+    if(fx.treasuryPct<0)fx.treasuryPct*=0.6;
+    if(fx.gdpPct<0)fx.gdpPct*=0.55;
+    if(fx.ammo<0)fx.ammo*=0.6;
+  }
   ["popu","stab","edu","health","env","corrupt","happy"].forEach(function(k){
     if(fx[k])S.ind[k]=clamp(S.ind[k]+fx[k],2,99)});
   if(fx.unemp)S.ind.unemp=clamp(S.ind.unemp+fx.unemp,2.4,20);
@@ -13346,7 +13732,7 @@ function enterGameUI(){
   $("#start").classList.add("hidden");
   if(typeof ensureV101==="function")ensureV101();
   ensureV109();
-  ["#rail","#ticker","#mapModes","#mapTools","#dateBox","#speedCtl","#nextBtn","#saveBtn","#menuBtn"].forEach(function(s){
+  ["#rail","#ticker","#mapModes","#mapModesBtn","#mapTools","#dateBox","#speedCtl","#nextBtn","#saveBtn","#menuBtn"].forEach(function(s){
     $(s).classList.remove("hidden")});
   buildMapModes();buildRail();
   focusCountry(S.player);
@@ -13817,26 +14203,84 @@ var PANELS=[
  {k:"rue",ic:"✊",n:"Rue",ns:"Rue"},
  {k:"diplo",ic:"🌍",n:"Diplomatie",ns:"Diplo"},{k:"spy",ic:"🕵️",n:"Espions"},
  {k:"society",ic:"🏙️",n:"Société"},{k:"news",ic:"📰",n:"Actualités",ns:"Actus"}];
+/* v11.3 : en interface simple, les 10 onglets sont regroupés en
+   5 rubriques ; les sous-onglets en haut du panneau donnent accès
+   à tout, sans rien retirer. En interface complète, rail d'origine. */
+var PANEL_GROUPS=[
+ {k:"pays",ic:"🏛️",n:"Pays",panels:["overview","budget","society"]},
+ {k:"politique",ic:"🗳️",n:"Politique",panels:["politics","parlement","rue"]},
+ {k:"monde",ic:"🌍",n:"Monde",panels:["diplo","spy"]},
+ {k:"armee",ic:"🛡️",n:"Armée",panels:["army"]},
+ {k:"actus",ic:"📰",n:"Actualités",ns:"Actus",panels:["news"]}];
+function panelGroupOf(k){
+  return PANEL_GROUPS.filter(function(g){return g.panels.indexOf(k)>=0})[0]||null}
+function panelBadge(k){
+  if(k==="news"&&UI.unread>0)return '<span class="badge">'+Math.min(UI.unread,99)+'</span>';
+  if(k==="parlement"&&S&&S.v85&&(S.v85.censure||S.v85.inquiry))return '<span class="badge">!</span>';
+  if(k==="rue"&&S&&((S.v85&&S.v85.protest.level>=1)||(S.v101&&S.v101.revolt&&S.v101.revolt.level>=2)))return '<span class="badge">!</span>';
+  if(k==="army"&&S&&S.v101&&((S.v101.missions||[]).some(function(x){return x.status==="active"})||S.v101.pendingHelp))return '<span class="badge">!</span>';
+  if(k==="diplo"&&S&&S.v101&&(S.v101.pendingHelp||Object.keys(S.v101.threats||{}).some(function(id){return S.v101.threats[id].level>=62})))return '<span class="badge">!</span>';
+  return ""}
+function openPanel(k){
+  var opening=UI.panel!==k;
+  UI.panel=opening?k:null;
+  if(opening){var g=panelGroupOf(k);if(g)UI.groupLast[g.k]=k}
+  if(typeof sfx==="function")sfx(opening?"panelOpen":"panelClose");
+  if(UI.panel==="news")UI.unread=0;
+  renderPanel();buildRail();
+}
+function groupTabsHtml(){
+  if(!UI.simple||!UI.panel)return "";
+  var g=panelGroupOf(UI.panel);
+  if(!g||g.panels.length<2)return "";
+  return '<div class="groupTabs" role="tablist" aria-label="'+g.n+'">'
+    +g.panels.map(function(k){
+      var p=PANELS.filter(function(x){return x.k===k})[0];
+      return '<button role="tab" aria-selected="'+(UI.panel===k)+'" data-grouppanel="'+k+'"'
+        +' class="'+(UI.panel===k?"on":"")+'">'+p.ic+" "+p.n+panelBadge(k)+'</button>'}).join("")
+    +'</div>';
+}
+function applyUiMode(){
+  document.body.classList.toggle("uiSimple",!!UI.simple);
+  var b=$("#uiModeBtn");
+  if(b){b.innerHTML=UI.simple?'✨<span class="uiModeLbl"> Simple</span>'
+        :'🧩<span class="uiModeLbl"> Complète</span>';
+    b.setAttribute("aria-pressed",UI.simple?"true":"false")}
+  var mm=$("#mapModes");
+  if(mm&&UI.simple)mm.classList.remove("open");
+  var mb=$("#mapModesBtn");
+  if(mb)mb.setAttribute("aria-expanded","false");
+  if(S){buildRail();if(UI.panel)renderPanel()}
+}
 function buildRail(){
+  if(UI.simple){
+    $("#rail").innerHTML=PANEL_GROUPS.map(function(g){
+      var on=g.panels.indexOf(UI.panel)>=0;
+      var badge="";
+      g.panels.forEach(function(k){if(!badge)badge=panelBadge(k)});
+      return '<button data-group="'+g.k+'" class="'+(on?"on":"")+'" aria-label="'+g.n+'">'
+        +'<span class="ic">'+g.ic+'</span><span class="railFull">'+g.n+'</span>'
+        +'<span class="railShort">'+(g.ns||g.n)+'</span>'+badge+'</button>'}).join("");
+    Array.prototype.forEach.call($("#rail").querySelectorAll("[data-group]"),function(b){
+      b.addEventListener("click",function(){
+        var g=PANEL_GROUPS.filter(function(x){
+          return x.k===b.getAttribute("data-group")})[0];
+        if(!g)return;
+        if(g.panels.indexOf(UI.panel)>=0&&g.panels.length===1){openPanel(UI.panel);return}
+        if(g.panels.indexOf(UI.panel)>=0){openPanel(UI.panel);return}
+        openPanel(UI.groupLast[g.k]&&g.panels.indexOf(UI.groupLast[g.k])>=0
+          ?UI.groupLast[g.k]:g.panels[0]);
+      });
+    });
+    return;
+  }
   $("#rail").innerHTML=PANELS.map(function(p){
     return '<button data-panel="'+p.k+'" class="'+(UI.panel===p.k?"on":"")+'">'
       +'<span class="ic">'+p.ic+'</span><span class="railFull">'+p.n+'</span>'
-      +'<span class="railShort">'+(p.ns||p.n)+'</span>'
-      +(p.k==="news"&&UI.unread>0?'<span class="badge">'+Math.min(UI.unread,99)+'</span>':"")
-      +(p.k==="parlement"&&S&&S.v85&&(S.v85.censure||S.v85.inquiry)?'<span class="badge">!</span>':"")
-      +(p.k==="rue"&&S&&((S.v85&&S.v85.protest.level>=1)||(S.v101&&S.v101.revolt&&S.v101.revolt.level>=2))?'<span class="badge">!</span>':"")
-      +(p.k==="army"&&S&&S.v101&&((S.v101.missions||[]).some(function(x){return x.status==="active"})||S.v101.pendingHelp)?'<span class="badge">!</span>':"")
-      +(p.k==="diplo"&&S&&S.v101&&(S.v101.pendingHelp||Object.keys(S.v101.threats||{}).some(function(id){return S.v101.threats[id].level>=62}))?'<span class="badge">!</span>':"")
+      +'<span class="railShort">'+(p.ns||p.n)+'</span>'+panelBadge(p.k)
       +'</button>'}).join("");
   Array.prototype.forEach.call($("#rail").querySelectorAll("[data-panel]"),function(b){
-    b.addEventListener("click",function(){
-      var k=b.getAttribute("data-panel");
-      var opening=UI.panel!==k;
-      UI.panel=opening?k:null;
-      if(typeof sfx==="function")sfx(opening?"panelOpen":"panelClose");
-      if(UI.panel==="news")UI.unread=0;
-      renderPanel();buildRail();
-    });
+    b.addEventListener("click",function(){openPanel(b.getAttribute("data-panel"))});
   });
 }
 function updateRailBadges(){if(S)buildRail()}
@@ -13860,13 +14304,13 @@ function renderTop(){
   $("#dateYear").textContent=S.year+" · mois "+(S.turn+1)+"/120";
   var stats=[
     {l:"Trésorerie",v:fmtMd(S.treasury),c:S.treasury<p.gdp*0.015?"neg":""},
-    {l:"Solde / mois",v:(fin.balance>=0?"+":"")+fmtMd(fin.balance),c:fin.balance>=0?"pos":"neg",hide:1},
+    {l:"Solde / mois",v:(fin.balance>=0?"+":"")+fmtMd(fin.balance),c:fin.balance>=0?"pos":"neg",hide:1,secondary:1},
     {l:"Popularité",v:fmt(S.ind.popu)+" %",c:S.ind.popu<32?"neg":S.ind.popu>58?"pos":"",hide:1},
-    {l:"Stabilité",v:fmt(S.ind.stab)+" %",c:S.ind.stab<35?"neg":"",hide:1},
+    {l:"Stabilité",v:fmt(S.ind.stab)+" %",c:S.ind.stab<35?"neg":"",hide:1,secondary:1},
     {l:"Actions",v:"⚡ "+S.ap,c:""}
   ];
   $("#topStats").innerHTML=stats.map(function(s){
-    return '<div class="tstat'+(s.hide?" hideM":"")+'"><div class="v '+s.c+'">'+s.v+'</div><div class="l">'+s.l+'</div></div>'}).join("");
+    return '<div class="tstat'+(s.hide?" hideM":"")+(s.secondary?" secondary":"")+'"><div class="v '+s.c+'">'+s.v+'</div><div class="l">'+s.l+'</div></div>'}).join("");
 }
 function relLabel(r){
   return r>55?"Allié de cœur":r>32?"Ami":r>12?"Cordial":r>-12?"Neutre":r>-32?"Méfiant":r>-58?"Hostile":"Ennemi juré";
@@ -14557,7 +15001,7 @@ var PANEL_TITLES={overview:["Aperçu du pays","Indicateurs, objectifs et conseil
  budget:["Budget de l'État","Taxation détaillée, programmes et finances"],
  army:["Forces armées","Répartition des troupes, matériel, guerres, OPEX et dissuasion"],
  politics:["Vie politique","Ministres, sondages, partis et réformes"],
- parlement:["Parlement","46 lois, navette, référendum, censure et 3D"],
+ parlement:["Parlement","56 lois, navette, référendum, censure et 3D"],
  rue:["La Rue","Mobilisation, manifestations, CRS et révoltes"],
  diplo:["Diplomatie","Alliances, menaces, appels à l'aide, guerre"],
  spy:["Services secrets","Espionnage, cyber et contre-espionnage"],
@@ -14879,7 +15323,7 @@ function v101ScenarioRoll(){
     s:"Coups d'État, insurgés et guerres régionales : préparez votre armée et votre rue."};
   else sc={k:"crises",label:"Crises en chaîne",tension:1.52,aggression:1.45,help:1.38,
     s:"Une crise en appelle une autre. Les grandes puissances testent leurs rivaux."};
-  var diff=S?S.difficulty:1;
+  var diff=S?effDiff():1;
   sc.tension*=diff===0?0.82:diff===2?1.18:1;
   sc.aggression*=diff===0?0.7:diff===2?1.25:1;
   sc.help*=diff===0?0.85:diff===2?1.12:1;
@@ -15164,7 +15608,7 @@ function v101RevoltAction(kind,fromModal){
 /* ---------- Guerres entre IA : carte vivante ---------- */
 function v101WarCap(){
   var v=ensureV101();
-  return clamp(Math.round(2+v.scenario.tension*2.2+S.difficulty),2,7);
+  return clamp(Math.round(2+v.scenario.tension*2.2+effDiff()),2,7);
 }
 function v101CountryAtWar(id){
   return S.wars.some(function(w){return w.a===id||w.b===id});
@@ -15195,7 +15639,7 @@ function v101WorldWarsTick(){
   });
   if(v101ForeignWars().length>=v101WarCap())return;
   if(S.turn-v.lastWorldWarTurn<2)return;
-  var chance=0.16*v.scenario.tension*(S.difficulty===0?0.7:S.difficulty===2?1.25:1);
+  var chance=0.16*v.scenario.tension*(effDiff()===0?0.7:effDiff()===2?1.25:1)*(modeFacile()?0.7:1);
   if(v101ForeignWars().length===0&&S.turn>=4)chance+=0.10;
   if(Math.random()>chance)return;
   var candidates=[];
@@ -16729,7 +17173,8 @@ function v109InterestFactor(p){
 }
 function v109ThreatCap(){
   var cap=S.turn<6?1:S.turn<18?2:S.turn<42?3:4;
-  if(S.difficulty===2&&S.turn>=18)cap++;
+  if(effDiff()===2&&S.turn>=18)cap++;
+  if(modeFacile()&&cap>1)cap--; /* v11.4 Simple : moins de menaces suivies en même temps */
   return cap;
 }
 function v109Neighbors(){
@@ -16780,7 +17225,7 @@ function v109ThreatInfo(id){
        +clamp((15-v109TroopShare("reserve",false))*0.12,-2,3):0)
     -(p.nuke?12:0);
   if(S.v101&&S.v101.scenario)score*=clamp(S.v101.scenario.aggression,0.6,1.35);
-  score*=S.difficulty===0?0.8:S.difficulty===2?1.14:1;
+  score*=effDiff()===0?0.8:effDiff()===2?1.14:1;
   out.eligible=true;out.cause=cause;out.score=clamp(score,0,100);
   out.neighbor=neighbor;out.regional=regional;out.rival=rival;
   return out;
@@ -16836,7 +17281,7 @@ function v109ThreatsTick(){
          sinceTurn:S.turn,stage:1,stageSince:S.turn,cause:x.info.cause};
       v.threats[x.id]=t;
     }
-    var step=clamp(x.info.score-t.level,-5,S.difficulty===2?7:5);
+    var step=clamp(x.info.score-t.level,-5,effDiff()===2?7:5);
     t.level=clamp(t.level+step+rnd(-0.8,0.8),0,100);
     t.cause=x.info.cause;
     var stage=t.level>=74?4:t.level>=60?3:t.level>=46?2:1;
@@ -16875,7 +17320,7 @@ function v109ThreatsTick(){
     if(S.turn-(t2.sinceTurn||S.turn)<4||S.turn-(t2.stageSince||S.turn)<2)continue;
     if(info.rel>-55)continue;
     var prob=clamp((t2.level-72)/1100,0,0.025)
-      *(S.difficulty===0?0.55:S.difficulty===2?1.3:1)
+      *(effDiff()===0?0.55:effDiff()===2?1.3:1)*(modeFacile()?0.6:1)
       *(typeof v109TroopShare==="function"
         ?clamp(1.35-v109TroopShare("defense",false)/55,0.45,1.35):1);
     if(Math.random()<prob){
@@ -17047,6 +17492,53 @@ function v109MaybeNews(){
   if(!S)return;
   var v=ensureV109();
   if(S.v105&&!S.v105.v108seen)return; /* consentement stats d'abord */
+  if(S.v105&&!S.v105.v115seen){
+    S.v105.v115seen=true;S.v105.v114seen=true;S.v105.v113seen=true;
+    queueModal({sfx:"fanfare",over:"Nouveautés v11.5",priority:"major",key:"v115-news",
+      title:"⚙️ Paramètres : interface, son, esthétique, confidentialité",
+      body:"Ta partie continue sans recommencer — mêmes sauvegardes. Nouveau bouton ⚙️ Paramètres en haut de l'écran, utilisable à tout moment, même en pleine partie :\n\n🧭 INTERFACE : ✨ Simple (5 rubriques, partie facile) ou 🧩 Complète (10 onglets, réalisme plein). Elle est maintenant demandée à chaque nouvelle partie, en solo comme en multijoueur, et reste modifiable en pleine partie sans perdre ta sauvegarde.\n\n🔊 SON : activer/couper, volume de la musique et des effets, au même endroit.\n\n🎨 ESTHÉTIQUE : Présidentiel bleu nuit et doré, Moderne clair et lumineux, ou État-major kaki et sable — appliquée tout de suite et mémorisée.\n\n🔒 CONFIDENTIALITÉ : c'est toi qui choisis si le développeur peut voir les statistiques anonymes de connexion (aucune IP, aucune localisation, 90 jours maximum). Refuser ne change rien au jeu.",
+      choices:[
+        {t:"⚙️ Ouvrir les Paramètres",s:"Interface, son, esthétique et confidentialité, tout au même endroit.",
+         fn:function(){if(typeof openSettings==="function")openSettings();renderAll()}},
+        {t:"Compris, je continue",s:"Ta partie et tes réglages actuels sont inchangés.",
+         fn:function(){renderAll()}}]});
+    autosave();
+    return;
+  }
+  if(S.v105&&!S.v105.v114seen){
+    S.v105.v114seen=true;S.v105.v113seen=true;
+    queueModal({sfx:"fanfare",over:"Nouveautés v11.4",priority:"major",key:"v114-news",
+      title:"✨ Simple = facile, 🧩 Complète = réaliste",
+      body:"Ta partie continue sans recommencer — mêmes sauvegardes. La dureté suit maintenant le mode d'interface, en solo : ✨ Simple (5 rubriques) rend la partie beaucoup plus facile et indulgente — finances et électeurs patients, crises et IA adoucies, +1 ⚡ par mois. Tu gardes toutes les actions essentielles, avec leur coût en ⚡ et en argent, et les guerres, crises et événements mondiaux gardent leurs alertes et tes choix de réaction : tu ne rates rien d'important. 🧩 Complète (mode maximum) garde le réalisme plein, sans indulgence. Basculer en pleine partie adapte la dureté tout de suite. En multijoueur, même réalisme pour tous les joueurs.",
+      choices:[
+        {t:"✨ Rester en Simple (facile)",s:"5 rubriques, partie indulgente, actions et réactions intactes.",
+         fn:function(){UI.simple=true;
+           try{window.localStorage.setItem("souverain.uiMode","simple")}catch(e){}
+           applyUiMode();renderAll()}},
+        {t:"🧩 Passer en Complète (réaliste)",s:"10 onglets, réalisme plein, aucune indulgence.",
+         fn:function(){UI.simple=false;
+           try{window.localStorage.setItem("souverain.uiMode","complete")}catch(e){}
+           applyUiMode();renderAll()}}]});
+    autosave();
+    return;
+  }
+  if(S.v105&&!S.v105.v113seen){
+    S.v105.v113seen=true;
+    queueModal({sfx:"fanfare",over:"Nouveautés v11.3",priority:"major",key:"v113-news",
+      title:"✨ Interface simple et 10 nouvelles lois",
+      body:"Ta partie continue sans recommencer — mêmes sauvegardes, solo et multijoueur inchangés. ✨ Interface simple par défaut : 5 rubriques (Pays, Politique, Monde, Armée, Actualités) au lieu de 10 onglets, sous-onglets en haut de chaque panneau, barre du haut allégée, modes de carte derrière le bouton 🗺️ Affichage. Aucune fonctionnalité retirée : bouton ✨ Simple / 🧩 Complète en haut pour basculer à tout moment, choix mémorisé. 📜 10 nouvelles lois (56 au total), surtout pour les ruraux 🌾, et pour les urbains 🏙️, avec filtres dédiés au Parlement.",
+      choices:[
+        {t:"🌾 Voir les lois rurales",s:"Parlement, filtre Ruraux déjà sélectionné.",
+         fn:function(){UI.lawCat="Ruraux";UI.panel="parlement";renderAll()}},
+        {t:"🧩 Revenir à l'interface complète",s:"Les 10 onglets d'origine, tout affiché.",
+         fn:function(){UI.simple=false;
+           try{window.localStorage.setItem("souverain.uiMode","complete")}catch(e){}
+           applyUiMode();renderAll()}},
+        {t:"✨ Garder l'interface simple",s:"5 rubriques, tout accessible par les sous-onglets.",
+         fn:function(){renderAll()}}]});
+    autosave();
+    return;
+  }
   if(S.v105&&!S.v105.v112seen){
     S.v105.v112seen=true;S.v105.v111seen=true;
     queueModal({sfx:"fanfare",over:"Nouveautés v11.2",priority:"major",key:"v112-news",
@@ -17144,6 +17636,7 @@ function renderPanel(){
       html=_v101Html+html;
     else html+=_v101Html;
   }
+  if(typeof groupTabsHtml==="function")html=groupTabsHtml()+html;
   var _body=$("#panelBody");
   var panelSig=UI.panel+":"+(UI.sub&&UI.sub[UI.panel]?UI.sub[UI.panel]:"");
   var _samePanel=renderPanel._last===panelSig;
@@ -17228,6 +17721,14 @@ function bindPanel(){
   if(photoBtn)photoBtn.addEventListener("click",captureScenePhoto);
   var delBtn=$("#deleteAllBtn");
   if(delBtn)delBtn.addEventListener("click",confirmDeleteAllSaves);
+  Array.prototype.forEach.call(body.querySelectorAll("[data-grouppanel]"),function(b){
+    b.addEventListener("click",function(){
+      var k=b.getAttribute("data-grouppanel");
+      if(UI.panel===k)return;
+      UI.panel=k;var g=panelGroupOf(k);if(g)UI.groupLast[g.k]=k;
+      if(typeof sfx==="function")sfx("panelOpen");
+      if(k==="news")UI.unread=0;
+      renderPanel();buildRail()})});
   Array.prototype.forEach.call(body.querySelectorAll("[data-goto]"),function(b){
     b.addEventListener("click",function(){UI.panel=b.getAttribute("data-goto");renderPanel();buildRail()})});
   Array.prototype.forEach.call(body.querySelectorAll("[data-v7act]"),function(b){
@@ -17419,12 +17920,28 @@ function renderBrief(){
         +'<span class="dot" style="background:'+p[1]+'"></span><span style="flex:1">'
         +'<span class="t">'+esc(p[0])+'</span><span class="s" style="display:block">'+esc(p[2])+'</span></span>'
         +'<b>'+fmt(p[3])+' %</b></button>'}).join("")
+    +'<div class="secT">4 · Choisissez votre interface</div>'
+    +'<div class="setChoices">'
+    +'<button type="button" class="setChoice" data-uichoice="simple" aria-pressed="true">'
+    +'<span class="t"><span aria-hidden="true">✨ </span><span>Simple — 5 rubriques, partie facile</span></span>'
+    +'<span class="s">5 rubriques (Pays, Politique, Monde, Armée, Actualités), partie beaucoup plus facile et indulgente. Toutes les actions essentielles restent disponibles, avec leur coût.</span></button>'
+    +'<button type="button" class="setChoice" data-uichoice="complete" aria-pressed="false">'
+    +'<span class="t"><span aria-hidden="true">🧩 </span><span>Complète — 10 onglets, réalisme plein</span></span>'
+    +'<span class="s">Les 10 onglets d\'origine, tous les réglages, et le réalisme plein, sans indulgence.</span></button>'
+    +'</div>'
+    +'<p class="note" style="margin:8px 0 0">Vous pourrez changer en pleine partie dans les Paramètres, en haut de l\'écran.</p>'
     +'</div>'
     +'<button class="btn primary block" id="startBtn" style="padding:15px;font-size:16px;margin-top:10px;min-height:52px">'
     +'🏛️ Prendre le pouvoir en '+esc(c.name)+'</button>'
     +'<p class="note" style="text-align:center;margin:8px 0 0;flex:none">Ou choisissez un autre pays dans la liste ci-dessus.</p>';
   Array.prototype.forEach.call($("#brief").querySelectorAll("[data-party]"),function(b){
     b.addEventListener("click",function(){UI.partyIdx=+b.getAttribute("data-party");renderBrief()})});
+  Array.prototype.forEach.call($("#brief").querySelectorAll("[data-uichoice]"),function(b){
+    b.addEventListener("click",function(){
+      setUiMode(b.getAttribute("data-uichoice")==="simple",false);
+      if(typeof sfx==="function")sfx("confirm");
+    })});
+  if(typeof refreshSettingsUI==="function")refreshSettingsUI();
   $("#startBtn").addEventListener("click",function(){
     try{startGame()}
     catch(e){var b=$("#startBtn");if(b)b.textContent="⚠️ Ça a bloqué — touchez pour réessayer"}
@@ -17449,14 +17966,16 @@ function buildMapModes(){
   $("#mapModes").innerHTML=modes.map(function(m){
     return '<button data-mode="'+m[0]+'" class="'+(UI.mode===m[0]?"on":"")+'">'+m[1]+'</button>'}).join("");
   Array.prototype.forEach.call($("#mapModes").querySelectorAll("[data-mode]"),function(b){
-    b.addEventListener("click",function(){UI.mode=b.getAttribute("data-mode");buildMapModes();refreshMap()})});
+    b.addEventListener("click",function(){UI.mode=b.getAttribute("data-mode");buildMapModes();refreshMap();if(UI.simple){$("#mapModes").classList.remove("open");var mb=$("#mapModesBtn");if(mb)mb.setAttribute("aria-expanded","false")}})});
 }
 
 /* ---------------- Aide & sauvegarde ---------------- */
 function showHelp(){
   queueModal({over:"Guide du dirigeant",title:"Comment jouer à Souverain",
-    body:"🌐 LANGUES v11.2 : bouton 🌐 dans la barre du haut (téléphone et ordinateur) pour jouer en français, anglais, espagnol, allemand, italien, portugais, néerlandais, russe, arabe, chinois, japonais ou hindi. Vous pouvez changer de langue à tout moment, même en pleine partie : votre sauvegarde, votre pays et le multijoueur ne changent pas. Les noms de pays, dates et nombres suivent la langue choisie ; les pseudos et messages des joueurs restent tels qu’ils ont été écrits. "
-      +"Chaque mois, vous recevez 3 points d'action ⚡. Dépensez-les en réformes, diplomatie, "
+    body:"⚙️ PARAMÈTRES v11.5 : bouton ⚙️ Paramètres en haut de l'écran, à tout moment même en pleine partie — 🧭 interface (✨ Simple 5 rubriques partie facile / 🧩 Complète 10 onglets réalisme plein, demandée à chaque nouvelle partie en solo comme en multi, modifiable en pleine partie sans perdre ta sauvegarde), 🔊 son (activer/couper, volumes musique et effets), 🎨 esthétique (Présidentiel bleu nuit et doré, Moderne clair et lumineux, État-major kaki et sable, mémorisée sur l'appareil), 🔒 confidentialité (tu choisis si le développeur peut voir les statistiques anonymes de connexion : aucune IP, aucune localisation, 90 jours maximum, refus sans conséquence) et 🌐 langue. "
+      +"✨ INTERFACE ET DURETÉ v11.4 : en ✨ Simple (5 rubriques : Pays, Politique, Monde, Armée, Actualités), la partie est beaucoup plus facile et indulgente — recettes et marchés doux, électeurs patients, crises et IA adoucies, +1 ⚡ par mois — sans perdre aucune action essentielle (toutes restent accessibles par les sous-onglets, avec leur coût en ⚡ et en argent) ni les alertes et choix de réaction face aux guerres, crises et événements mondiaux. En 🧩 Complète (mode maximum, 10 onglets), c'est le réalisme plein, sans indulgence. Basculer en pleine partie adapte la dureté immédiatement, sauvegarde inchangée ; en multijoueur, même réalisme pour tous. 📜 56 lois, dont celles des ruraux 🌾 et des urbains 🏙️, filtres dédiés au Parlement. "
+      +"🌐 LANGUES v11.2 : bouton 🌐 dans la barre du haut (téléphone et ordinateur) pour jouer en français, anglais, espagnol, allemand, italien, portugais, néerlandais, russe, arabe, chinois, japonais ou hindi. Vous pouvez changer de langue à tout moment, même en pleine partie : votre sauvegarde, votre pays et le multijoueur ne changent pas. Les noms de pays, dates et nombres suivent la langue choisie ; les pseudos et messages des joueurs restent tels qu’ils ont été écrits. "
+      +"Chaque mois, vous recevez 3 points d'action ⚡ (4 en mode Simple). Dépensez-les en réformes, diplomatie, "
       +"matériel militaire ou espionnage, réglez vos budgets en % du PIB, puis cliquez « Mois suivant » "
       +"(ou lancez le temps avec ▶). Les 167 autres pays sont joués par des IA à personnalité : "
       +"un expansionniste réarme et menace ses voisins, un commerçant signe des accords, un pétrolier "
@@ -17505,7 +18024,7 @@ function showHelp(){
       +"avec confirmation avant toute suppression définitive. "
       +"✨ NOUVEAUTÉS v9 : Budget › Taxation (20 taux : tranches, TVA multiples, sociétés, carbone, douane, foncier, cotisations, fortune, taxes locales, redevances, niches, anti-fraude), "
       +"Budget › Programmes (30 programmes ministériels), Budget › Finances (emprunts, fonds souverain, réserve stratégique, relance, austérité, budget participatif), "
-      +"carte vivante animée avec bouton 🎬 qualité/pause, 46 lois avec catégories, difficulté, conditions, navette, référendum, décret, lois organiques et constitutionnelles, "
+      +"carte vivante animée avec bouton 🎬 qualité/pause, 56 lois avec catégories, difficulté, conditions, navette, référendum, décret, lois organiques et constitutionnelles, "
       +"Politique › Ministres (11 portefeuilles et candidats), régions et préfets, sondages détaillés, factions, médias, syndicats, entreprises, ressources, climat, santé, éducation, sport, culture, espace, cyber, renseignement et sommets.",
     choices:[{t:"Compris, au travail !",s:"La carte est à vous. Zoomez avec la molette ou les doigts, déplacez-la en glissant.",fn:function(){}}]});
 }
@@ -17688,7 +18207,7 @@ function tutorialSteps(){
       b:"Touchez un pays sur la carte, un raccourci ci-dessous, ou cherchez-le par son nom. La France est un excellent premier choix : Assemblée nationale, 49.3, CRS, tout y est.",
       sel:"#countrySearch"});
     steps.push({t:"2 · Choisissez la difficulté",
-      b:"Détendu pour découvrir, Normal pour une vraie partie, Réaliste si vous aimez souffrir. Vous pourrez toujours recommencer une autre partie.",
+      b:"Détendu pour découvrir, Normal pour une vraie partie, Réaliste si vous aimez souffrir. Et le mode d'interface compte aussi : ✨ Simple (5 rubriques) rend la partie beaucoup plus facile, 🧩 Complète garde le réalisme plein. Vous pourrez toujours recommencer une autre partie.",
       sel:"#diffRow"});
     steps.push({t:"3 · Choisissez votre parti",
       b:"À droite (ou en dessous sur téléphone), chaque parti a son programme et ses électeurs. C'est lui qu'il faudra faire réélire dans 4 ans.",
@@ -17711,7 +18230,7 @@ function tutorialSteps(){
     b:"Tranches d'impôt sur le revenu, TVA à plusieurs taux, impôt sur les sociétés, taxe carbone, douane, niches fiscales… Chaque taux a de vrais effets sur recettes, croissance et popularité.",
     sel:"#panelBody",panel:"budget",sub:"taxation"});
   steps.push({t:"Faire voter des lois 📜",
-    b:"Au Parlement : 46 lois, amendements, navette, référendum, 49.3… et motion de censure si vous forcez trop. L'hémicycle en 3D réagit à vos votes.",
+    b:"Au Parlement : 56 lois — dont 10 nouvelles pour les ruraux 🌾 et les urbains 🏙️, filtres dédiés — amendements, navette, référendum, 49.3… et motion de censure si vous forcez trop. L'hémicycle en 3D réagit à vos votes.",
     sel:"#panelBody",panel:"parlement"});
   steps.push({t:"Choisir vos ministres 🏛️",
     b:"Politique › Ministres : 11 portefeuilles, 4 candidats par poste, compétence, loyauté, popularité, scandales et remaniements. Un bon ministre change vraiment son domaine.",
@@ -17732,8 +18251,8 @@ function tutorialSteps(){
     b:"Le bouton 💾 en haut enregistre immédiatement ; la sauvegarde auto tourne chaque mois. « Continuer ma partie » vous attendra au prochain lancement, même après une mise à jour du jeu.",
     sel:"#saveBtn",panel:"overview"});
   steps.push({t:"À vous de régner 👑",
-    b:"Gagnez votre élection, accomplissez vos objectifs, et terminez les 10 ans le plus haut possible. Bouton 🎓 Tutoriel en haut pour revoir ce guide, 🌐 pour changer de langue, ? pour l'aide complète. Bonne chance, chef !",
-    sel:"#tutorialBtn",panel:"overview"});
+    b:"Gagnez votre élection, accomplissez vos objectifs, et terminez les 10 ans le plus haut possible. Interface simple par défaut : 5 rubriques (Pays, Politique, Monde, Armée, Actualités), sous-onglets en haut des panneaux ; bouton ✨ en haut pour l'interface complète, 🌐 pour la langue, ? pour l'aide. Bonne chance, chef !",
+    sel:"#uiModeBtn",panel:"overview"});
   return steps;
 }
 function tutClearHighlight(){
@@ -18351,7 +18870,7 @@ function toastSfx(kind){
 /* ---------- Réglages son : bouton, volume, préférence ---------- */
 function refreshAudioUI(){
   var label=audioPref.on?"🔊 Son activé":"🔇 Son coupé";
-  ["#soundToggle","#soundToggleStart"].forEach(function(sel){
+  ["#soundToggle","#soundToggleStart","#soundToggleSet"].forEach(function(sel){
     var b=$(sel);if(!b)return;
     b.textContent=label;
     b.setAttribute("aria-pressed",audioPref.on?"true":"false");
@@ -18361,7 +18880,9 @@ function refreshAudioUI(){
   if(sb){sb.textContent=audioPref.on?"🔊 Son":"🔇 Son";
     sb.classList.toggle("off",!audioPref.on)}
   [["#musicVol","#musicVolVal","musicVol"],["#musicVolStart","#musicVolStartVal","musicVol"],
-   ["#sfxVol","#sfxVolVal","sfxVol"],["#sfxVolStart","#sfxVolStartVal","sfxVol"]]
+   ["#musicVolSet","#musicVolSetVal","musicVol"],
+   ["#sfxVol","#sfxVolVal","sfxVol"],["#sfxVolStart","#sfxVolStartVal","sfxVol"],
+   ["#sfxVolSet","#sfxVolSetVal","sfxVol"]]
   .forEach(function(pair){
     var inp=$(pair[0]),val=$(pair[1]);
     if(inp)inp.value=audioPref[pair[2]];
@@ -18380,12 +18901,12 @@ function setAudioOn(on){
 }
 function initAudioUI(){
   refreshAudioUI();
-  ["#soundToggle","#soundToggleStart"].forEach(function(sel){
+  ["#soundToggle","#soundToggleStart","#soundToggleSet"].forEach(function(sel){
     var b=$(sel);
     if(b)b.addEventListener("click",function(){setAudioOn(!audioPref.on)});
   });
-  [["#musicVol","musicVol"],["#musicVolStart","musicVol"],
-   ["#sfxVol","sfxVol"],["#sfxVolStart","sfxVol"]].forEach(function(pair){
+  [["#musicVol","musicVol"],["#musicVolStart","musicVol"],["#musicVolSet","musicVol"],
+   ["#sfxVol","sfxVol"],["#sfxVolStart","sfxVol"],["#sfxVolSet","sfxVol"]].forEach(function(pair){
     var inp=$(pair[0]);if(!inp)return;
     inp.addEventListener("input",function(){
       audioPref[pair[1]]=+inp.value;
@@ -18431,9 +18952,123 @@ function initAudioUI(){
   },true);
   document.addEventListener("change",function(ev){
     var t=ev.target;
-    if(t&&t.type==="range"&&["musicVol","musicVolStart","sfxVol","sfxVolStart"].indexOf(t.id)<0)
+    if(t&&t.type==="range"&&["musicVol","musicVolStart","musicVolSet","sfxVol","sfxVolStart","sfxVolSet"].indexOf(t.id)<0)
       sfx("tick");
   });
+}
+
+
+/* ---------- v11.5 : Paramètres — interface, son, esthétique, confidentialité ---------- */
+var SET_THEMES=["presidentiel","clair","etatmajor"];
+function currentTheme(){
+  var t=document.documentElement.dataset.theme;
+  return SET_THEMES.indexOf(t)>=0?t:"presidentiel";
+}
+function themeName(t){
+  return t==="clair"?"Moderne clair et lumineux"
+    :t==="etatmajor"?"État-major — kaki et sable"
+    :"Présidentiel — bleu nuit et doré";
+}
+function applyTheme(t,announce){
+  if(SET_THEMES.indexOf(t)<0)t="presidentiel";
+  document.documentElement.dataset.theme=t;
+  try{window.localStorage.setItem("souverain.theme",t)}catch(e){}
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute("content",
+    t==="clair"?"#e8eef6":t==="etatmajor"?"#141a10":"#07111f");
+  refreshSettingsUI();
+  if(announce&&typeof toast==="function")
+    toast("🎨 Esthétique appliquée",themeName(t),"good");
+}
+function setUiMode(simple,announce){
+  UI.simple=!!simple;
+  try{window.localStorage.setItem("souverain.uiMode",UI.simple?"simple":"complete")}catch(e){}
+  applyUiMode();
+  refreshSettingsUI();
+  if(announce&&typeof toast==="function")
+    toast(UI.simple?"✨ Interface simple — partie facile":"🧩 Interface complète — réalisme plein",
+      UI.simple?"5 rubriques, et la partie devient beaucoup plus facile : finances et électeurs indulgents, crises et IA adoucies, +1 ⚡ par mois. Toutes les actions essentielles restent là, avec leur coût, et guerres/crises gardent leurs alertes et réactions."
+               :"Les 10 onglets d'origine, tous les réglages — et le réalisme plein : IA agressives, crises fréquentes, marchés stricts, aucune indulgence.","good");
+}
+function syncChoiceButtons(attr,value){
+  Array.prototype.forEach.call(document.querySelectorAll("["+attr+"]"),function(b){
+    var on=b.getAttribute(attr)===value;
+    b.classList.toggle("on",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
+function refreshSettingsUI(){
+  var uiVal=UI.simple?"simple":"complete";
+  syncChoiceButtons("data-set-ui",uiVal);
+  syncChoiceButtons("data-uichoice",uiVal);
+  syncChoiceButtons("data-mpuichoice",uiVal);
+  syncChoiceButtons("data-set-theme",currentTheme());
+  var consent=(typeof STATS!=="undefined"&&STATS)?STATS.consent:null;
+  var st=document.getElementById("setPrivacyStatus");
+  if(st)st.textContent=consent==="yes"
+    ?"État actuel : autorisé — le développeur voit les statistiques anonymes."
+    :consent==="no"
+    ?"État actuel : refusé — rien n'est envoyé depuis cet appareil."
+    :"État actuel : pas encore choisi.";
+  var yes=document.getElementById("setConsentYes"),no=document.getElementById("setConsentNo");
+  if(yes)yes.classList.toggle("primary",consent==="yes");
+  if(no)no.classList.toggle("primary",consent==="no");
+}
+function openSettings(){
+  var w=document.getElementById("settingsWrap");if(!w)return;
+  refreshSettingsUI();
+  if(typeof refreshAudioUI==="function")refreshAudioUI();
+  w.classList.add("open");
+  if(typeof sfx==="function")sfx("panelOpen");
+  var c=document.getElementById("settingsClose");
+  if(c)setTimeout(function(){c.focus()},60);
+}
+function closeSettings(){
+  var w=document.getElementById("settingsWrap");if(!w)return;
+  w.classList.remove("open");
+  if(typeof sfx==="function")sfx("panelClose");
+}
+function initSettings(){
+  applyTheme(currentTheme(),false);
+  ["settingsBtn","settingsBtnStart"].forEach(function(id){
+    var b=document.getElementById(id);
+    if(b)b.addEventListener("click",openSettings);
+  });
+  var close=document.getElementById("settingsClose");
+  if(close)close.addEventListener("click",closeSettings);
+  var wrap=document.getElementById("settingsWrap");
+  if(wrap)wrap.addEventListener("click",function(ev){
+    if(ev.target===wrap)closeSettings()});
+  document.addEventListener("keydown",function(ev){
+    if(ev.key==="Escape")closeSettings()});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-set-ui],[data-mpuichoice]"),function(b){
+    b.addEventListener("click",function(){
+      var v=b.getAttribute("data-set-ui")||b.getAttribute("data-mpuichoice");
+      setUiMode(v==="simple",true);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-set-theme]"),function(b){
+    b.addEventListener("click",function(){
+      applyTheme(b.getAttribute("data-set-theme"),true);
+    });
+  });
+  var yes=document.getElementById("setConsentYes"),no=document.getElementById("setConsentNo");
+  if(yes)yes.addEventListener("click",function(){
+    if(typeof statsSetConsent==="function")statsSetConsent("yes");refreshSettingsUI()});
+  if(no)no.addEventListener("click",function(){
+    if(typeof statsSetConsent==="function")statsSetConsent("no");refreshSettingsUI()});
+  var owner=document.getElementById("setOwnerBtn");
+  if(owner)owner.addEventListener("click",function(){
+    closeSettings();
+    if(typeof ownerOpen==="function")ownerOpen();
+  });
+  var lang=document.getElementById("setLangBtn");
+  if(lang)lang.addEventListener("click",function(){
+    closeSettings();
+    if(typeof i18nOpenLangMenu==="function")i18nOpenLangMenu();
+    else{var lb=document.getElementById("langBtn");if(lb)lb.click()}
+  });
+  refreshSettingsUI();
 }
 
 /* ---------------- Initialisation ---------------- */
@@ -18499,6 +19134,18 @@ function init(){
     if(typeof sfx==="function")sfx("panelClose");
     UI.panel=null;renderPanel();buildRail()});
   $("#helpBtn").addEventListener("click",showHelp);
+  var _uiBtn=$("#uiModeBtn");
+  if(_uiBtn)_uiBtn.addEventListener("click",function(){
+    setUiMode(!UI.simple,true);
+  });
+  var _mmBtn=$("#mapModesBtn");
+  if(_mmBtn)_mmBtn.addEventListener("click",function(){
+    var mm=$("#mapModes"),open=!mm.classList.contains("open");
+    mm.classList.toggle("open",open);
+    _mmBtn.setAttribute("aria-expanded",open?"true":"false");
+  });
+  applyUiMode();
+  initSettings();
   if(typeof initTutorial==="function")initTutorial();
   if(typeof initMulti==="function")initMulti();
   $("#installBtn").addEventListener("click",onInstallClick);
@@ -21605,7 +22252,7 @@ function statsPing(keepalive){
   STATS.lastSent=now;
   statsFetch("souverain_stats_ping",{p_visitor:STATS.visitor,
     p_session:STATS.session,p_mode:ctx.mode,p_country:ctx.country,
-    p_pseudo:ctx.pseudo,p_device:statsDevice(),p_version:"v11",
+    p_pseudo:ctx.pseudo,p_device:statsDevice(),p_version:"v11.5",
     p_seconds:seconds,p_actions:actions},keepalive)
   .catch(function(err){
     /* Serveur pas encore mis à jour ou hors ligne : on réessaie
@@ -21638,10 +22285,11 @@ function statsSetConsent(v){
   }else{
     STATS.pending={};
     if(typeof toast==="function")toast("🔒 Statistiques refusées",
-      "Aucune mesure d'audience ne sera envoyée depuis cet appareil. Tu peux changer d'avis avec le bouton Confidentialité de l'écran d'accueil.","good");
+      "Aucune mesure d'audience ne sera envoyée depuis cet appareil. Tu peux changer d'avis à tout moment dans les Paramètres, en haut de l'écran.","good");
   }
 }
 function statsPrivacyLabel(){
+  if(typeof refreshSettingsUI==="function")refreshSettingsUI();
   var b=document.getElementById("privacyBtn");if(!b)return;
   b.textContent=STATS.consent==="yes"
     ?"🔒 Confidentialité : statistiques anonymes activées (toucher pour refuser)"
