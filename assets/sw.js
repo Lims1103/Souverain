@@ -3,7 +3,7 @@
    d'installabilité de Chrome. Il ne met rien en cache : le jeu reste
    toujours servi en version fraîche depuis le réseau. Le nom de
    cache change à chaque version pour purger tout ancien cache. */
-var SOUVERAIN_CACHE = "souverain-v11.5-pseudo-solo";
+var SOUVERAIN_CACHE = "souverain-v11.6-parties-protegees";
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (event) {
   event.waitUntil(
