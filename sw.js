@@ -1,1 +1,20 @@
-const CACHE='souverain-v111';const ASSETS=["./", "./index.html", "./manifest.webmanifest", "./embleme-v85-192.png", "./embleme-v85-512.png", "./assets/souverain-embleme-192.png", "./assets/souverain-embleme-512.png", "./assets/souverain-embleme-apple-180.png", "./assets/souverain-embleme-maskable-512.png", "./assets/souverain-i18n-ar.js", "./assets/souverain-i18n-de.js", "./assets/souverain-i18n-en.js", "./assets/souverain-i18n-es.js", "./assets/souverain-i18n-hi.js", "./assets/souverain-i18n-it.js", "./assets/souverain-i18n-ja.js", "./assets/souverain-i18n-manifest-ar.webmanifest", "./assets/souverain-i18n-manifest-de.webmanifest", "./assets/souverain-i18n-manifest-en.webmanifest", "./assets/souverain-i18n-manifest-es.webmanifest", "./assets/souverain-i18n-manifest-hi.webmanifest", "./assets/souverain-i18n-manifest-it.webmanifest", "./assets/souverain-i18n-manifest-ja.webmanifest", "./assets/souverain-i18n-manifest-nl.webmanifest", "./assets/souverain-i18n-manifest-pt.webmanifest", "./assets/souverain-i18n-manifest-ru.webmanifest", "./assets/souverain-i18n-manifest-zh.webmanifest", "./assets/souverain-i18n-nl.js", "./assets/souverain-i18n-pt.js", "./assets/souverain-i18n-ru.js", "./assets/souverain-i18n-zh.js", "./assets/three.min.js"];self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request)))});
+/* Souverain v11.5 — service worker minimal.
+   Sa présence (avec un gestionnaire fetch) fait partie des critères
+   d'installabilité de Chrome. Il ne met rien en cache : le jeu reste
+   toujours servi en version fraîche depuis le réseau. Le nom de
+   cache change à chaque version pour purger tout ancien cache. */
+var SOUVERAIN_CACHE = "souverain-v11.6-parties-protegees";
+self.addEventListener("install", function () { self.skipWaiting(); });
+self.addEventListener("activate", function (event) {
+  event.waitUntil(
+    caches.keys().then(function (names) {
+      return Promise.all(names.map(function (name) {
+        return name === SOUVERAIN_CACHE ? null : caches.delete(name);
+      }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+self.addEventListener("fetch", function () {
+  /* Pas de respondWith : le navigateur va chercher la ressource
+     normalement sur le réseau, comme sans service worker. */
+});
