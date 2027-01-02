@@ -1,9 +1,9 @@
-/* Souverain v11.5 — service worker minimal.
+/* Souverain v11.9 (carte fluide et lisible, ligne de front claire) — service worker minimal.
    Sa présence (avec un gestionnaire fetch) fait partie des critères
    d'installabilité de Chrome. Il ne met rien en cache : le jeu reste
    toujours servi en version fraîche depuis le réseau. Le nom de
    cache change à chaque version pour purger tout ancien cache. */
-var SOUVERAIN_CACHE = "souverain-v11.6-parties-protegees";
+var SOUVERAIN_CACHE = "souverain-v11.9-carte-fluide-front";
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (event) {
   event.waitUntil(
